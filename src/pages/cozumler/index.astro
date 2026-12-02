@@ -175,16 +175,22 @@ const groups = [
 
   <section class="section">
     <div class="wrap">
-      <div class="grid grid--3 categories">
-        {groups.map((g) => (
-          <details class="category" id={g.id}>
-            <summary class="category__summary">
+      <div class="categories" data-categories>
+        {groups.map((g, i) => (
+          <div class="category" data-id={g.id}>
+            <button
+              type="button"
+              class="category__header"
+              id={`tab-${g.id}`}
+              aria-expanded="false"
+              aria-controls={`panel-${g.id}`}
+            >
               <img class="category__img" src={g.banner.thumb} alt={g.banner.imageAlt} width="480" height="270" loading="lazy" decoding="async" />
-              <div class="category__head">
+              <span class="category__label">
                 <span class="eyebrow eyebrow--accent">{g.eyebrow}</span>
                 <h2 class="h-sm">{g.title}</h2>
-                <p class="muted small">{g.intro}</p>
-              </div>
+                <p class="muted small category__intro">{g.intro}</p>
+              </span>
               <span class="category__toggle">
                 <span class="category__toggle-open">Detayları gör</span>
                 <span class="category__toggle-close">Kapat</span>
@@ -192,32 +198,32 @@ const groups = [
                   <path d="M3 5.5 7 9l4-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
                 </svg>
               </span>
-            </summary>
+            </button>
 
-            <div class="category__lines stack stack-6">
-              {g.lines.map((l) => (
-                <a class:list={['line', 'card--ray', { 'line--thumb': l.thumb }]} href={l.href}>
-                  <div class="line__code"><span class="eyebrow eyebrow--accent">{l.code}</span></div>
-                  {l.thumb && (
-                    <img class="line__thumb post-thumb" src={l.thumb} alt={l.thumbAlt} width="480" height="270" loading="lazy" decoding="async" />
-                  )}
-                  <div class="line__main">
+            <div class="category__panel" id={`panel-${g.id}`} role="region" aria-labelledby={`tab-${g.id}`} hidden={i !== 0 ? true : undefined}>
+              <div class="stack stack-4">
+                {g.lines.map((l) => (
+                  <a class="line card--ray" href={l.href}>
+                    <div class="line__top">
+                      <span class="eyebrow eyebrow--accent">{l.code}</span>
+                      <span class="arrow-link">
+                        Ayrıntılar
+                        <svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                          <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                        </svg>
+                      </span>
+                    </div>
+                    {l.thumb && (
+                      <img class="line__thumb post-thumb" src={l.thumb} alt={l.thumbAlt} width="480" height="270" loading="lazy" decoding="async" />
+                    )}
                     <h3 class="subheading">{l.title}</h3>
                     <p class="muted">{l.body}</p>
                     <p class="dim small">{l.fit}</p>
-                  </div>
-                  <div class="line__go">
-                    <span class="arrow-link">
-                      Ayrıntılar
-                      <svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                        <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
-                      </svg>
-                    </span>
-                  </div>
-                </a>
-              ))}
+                  </a>
+                ))}
+              </div>
             </div>
-          </details>
+          </div>
         ))}
       </div>
     </div>
@@ -225,6 +231,32 @@ const groups = [
 
   <SupportedTechnologies />
 </Base>
+
+<script>
+  const root = document.querySelector('[data-categories]');
+  if (root) {
+    const cats = Array.from(root.querySelectorAll('.category'));
+
+    function setOpen(cat, open) {
+      const btn = cat.querySelector('.category__header');
+      const panel = cat.querySelector('.category__panel');
+      cat.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+    }
+
+    // Başlangıçta ilk kategori açık, diğerleri kapalı (öntanımlı hidden'larla eşleştir).
+    cats.forEach((cat, i) => setOpen(cat, i === 0));
+
+    cats.forEach((cat) => {
+      const btn = cat.querySelector('.category__header');
+      btn.addEventListener('click', () => {
+        const willOpen = !cat.classList.contains('is-open');
+        cats.forEach((c) => setOpen(c, c === cat && willOpen));
+      });
+    });
+  }
+</script>
 
 <style>
   .lead-follow { margin-top: var(--space-4); }
@@ -250,27 +282,38 @@ const groups = [
   .aisoc__body { margin-top: var(--space-3); }
   .aisoc__go { flex-shrink: 0; }
 
-  /* Kategori kartları (tıklayınca açılır) */
-  .categories { align-items: start; }
+  /* Kategori kartları — tıklayınca yana doğru genişler */
+  .categories {
+    display: flex;
+    align-items: stretch;
+    gap: var(--space-6);
+  }
 
   .category {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
     background: var(--bg-surface-1);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-card);
     overflow: hidden;
+    transition: flex-grow 220ms ease, border-color 140ms ease;
   }
-  .category[open] { border-color: var(--border-strong); }
+  .category.is-open { flex-grow: 2.6; border-color: var(--border-strong); }
 
-  .category__summary {
-    list-style: none;
+  .category__header {
+    all: unset;
+    box-sizing: border-box;
+    width: 100%;
     cursor: pointer;
     padding: var(--card-padding);
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
   }
-  .category__summary::-webkit-details-marker { display: none; }
-  .category__summary:hover { background: var(--bg-surface-2); }
+  .category__header:hover { background: var(--bg-surface-2); }
+  .category__header:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
 
   .category__img {
     width: 100%;
@@ -280,7 +323,8 @@ const groups = [
     border-radius: var(--radius-card);
     border: 1px solid var(--border-subtle);
   }
-  .category__head { display: flex; flex-direction: column; gap: var(--space-2); }
+  .category__label { display: flex; flex-direction: column; gap: var(--space-2); }
+  .category__intro { max-width: 46ch; }
 
   .category__toggle {
     display: inline-flex;
@@ -291,20 +335,19 @@ const groups = [
   }
   .category__toggle .chev { transition: transform 140ms ease; }
   .category__toggle-close { display: none; }
-  .category[open] .category__toggle-open { display: none; }
-  .category[open] .category__toggle-close { display: inline; }
-  .category[open] .category__toggle .chev { transform: rotate(180deg); }
+  .category.is-open .category__toggle-open { display: none; }
+  .category.is-open .category__toggle-close { display: inline; }
+  .category.is-open .category__toggle .chev { transform: rotate(-90deg); }
 
-  .category__lines {
+  .category__panel {
     padding: 0 var(--card-padding) var(--card-padding);
   }
 
   .line {
     position: relative;
-    display: grid;
-    grid-template-columns: 70px 1fr auto;
-    gap: var(--space-6);
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
     background: var(--bg-surface-2);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-card);
@@ -314,11 +357,8 @@ const groups = [
     transition: background-color 140ms ease, border-color 140ms ease;
   }
   a.line:hover { background: var(--bg-surface-1); border-color: var(--border-strong); }
-  .line--thumb { grid-template-columns: 70px 160px 1fr auto; }
-  .line__thumb { width: 160px; height: auto; aspect-ratio: 16 / 9; }
-  .line__code { padding-top: 6px; }
-  .line__main { display: flex; flex-direction: column; gap: var(--space-3); }
-  .line__go { padding-top: 4px; }
+  .line__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .line__thumb { width: 100%; max-width: 320px; height: auto; aspect-ratio: 16 / 9; }
 
   .card--ray::before {
     content: "";
@@ -335,8 +375,9 @@ const groups = [
 
   @media (max-width: 900px) {
     .aisoc { padding: var(--space-8) var(--space-6); }
-    .line, .line--thumb { grid-template-columns: 1fr; gap: var(--space-4); }
-    .line__thumb { width: 100%; order: -1; }
-    .line__code { padding-top: 0; }
+
+    /* Dar ekranda yana açılma yerine klasik akordeon: kategoriler alt alta, tam genişlikte açılır. */
+    .categories { flex-direction: column; }
+    .category, .category.is-open { flex-grow: 0; }
   }
 </style>
