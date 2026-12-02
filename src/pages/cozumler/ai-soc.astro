@@ -1,0 +1,194 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Cta from '../../components/Cta.astro';
+
+const flow = [
+  {
+    code: '1',
+    title: 'Kaynak',
+    body: 'SIEM, EDR ve müşterinin tespit altyapısı sinyali üretir.',
+  },
+  {
+    code: '2',
+    title: 'L1 triyaj (AVA)',
+    body: 'Priam Cyber AI’ın AVA ürünü sinyali otonom değerlendirir; doğruluk ve güven skoru üretir.',
+  },
+  {
+    code: '3',
+    title: 'Eskalasyon kararı',
+    body: 'Skor eşiği aşılırsa L2 analist devreye girer; aşılmazsa doğrudan müşteri bildirimi yapılır.',
+  },
+  {
+    code: '4',
+    title: 'Örnekleme',
+    body: 'Doğrulama ve Takip Analisti (L1,5), AVA’nın kapattığı kayıtlardan örneklem denetimi yapar — AVA’nın işini tekrarlamadan kalite güvencesi sağlanır.',
+  },
+];
+
+const roles = [
+  {
+    code: 'L1',
+    title: 'AI SOC — Priam AVA',
+    body: 'Odak: otonom triyaj, ilk karar.',
+    fit: 'Karar yetkisi: yanlış pozitif kapatma, P3/P4 — AVA’nın kendi modelinde.',
+  },
+  {
+    code: 'L1,5',
+    title: 'Doğrulama ve Takip Analisti — Agent Validator',
+    body: 'Odak: AVA kararlarını örneklemle ve P2/INCONCLUSIVE kuyruğunda denetler; müşteriyle ilk temas; log kaynağı sağlığı.',
+    fit: 'Karar yetkisi: yanlış pozitif onayı, P2 bildirimi, P3/P4 kapanışı.',
+  },
+  {
+    code: 'L2',
+    title: 'Müdahale ve Tespit Mühendisi — Investigation Coordinator',
+    body: 'Odak: doğrulanmış olaya müdahale, tespit tuning, MITRE ATT&CK kapsam haritası, onboarding.',
+    fit: 'Karar yetkisi: müşterinin önceden onayladığı aksiyon listesi; tuning değişikliği müşteri prosedürüne göre.',
+  },
+  {
+    code: 'L3',
+    title: 'Incident Responder, SOC Manager',
+    body: 'Odak: kapsam ve müşteri kararları, olay müdahalesine geçiş onayı.',
+    fit: 'Karar yetkisi: nihai hesap verebilirlik.',
+  },
+];
+
+const rollout = [
+  { code: '1', title: 'Mevcut durumu değerlendirin', body: 'Veri kaynaklarını, kritik varlıkları, süreçleri ve uzmanlık eksiklerini belirleriz.' },
+  { code: '2', title: 'Düşük etkili bir senaryoyla başlayın', body: 'Alarm zenginleştirme ya da olay özeti gibi doğrudan müdahale içermeyen bir pilot seçilir.' },
+  { code: '3', title: 'Önce yalnızca öneri üretin', body: 'Sistem çıktısı analist değerlendirmesiyle karşılaştırılır; eksik ve yanlışlar incelenir.' },
+  { code: '4', title: 'Onaylı aksiyonları devreye alın', body: 'Yetki sınırları, onay sorumlusu, istisnalar ve geri alma yöntemi tanımlanır.' },
+  { code: '5', title: 'Ölçerek kapsamı genişletin', body: 'Kalite ve iş etkisi uygunsa otonomi artırılır; kritik kararlarda insan onayı korunur.' },
+];
+
+const boundaries = [
+  'En az ayrıcalık',
+  'Risk bazlı insan onayı',
+  'Kritik varlık istisnaları',
+  'Denetim izi',
+  'Geri alma / durdurma',
+  'Agent ve veri güvenliği',
+];
+---
+<Base
+  title="Deresys AI SOC — Yapay Zekâ Destekli SOC İşletim Modeli | DERESYS"
+  description="7/24 human-in-the-loop AI SOC işletim modeli: L1 triyaj Priam Cyber AI'ın AVA ürünüyle otonom yürütülür; doğrulama, müdahale ve karar yetkisi Deresys ekibinde kalır."
+>
+  <PageHead
+    eyebrow="AI SOC · OPERASYONEL HİZMETLER"
+    title="Deresys AI SOC"
+    lead="Yapay zekâ destekli, 7/24 human-in-the-loop çalışan bir SOC işletim modeli. L1 triyaj otonom yürütülür; doğrulama, müdahale ve karar yetkisi Deresys ekibinde kalır."
+  />
+
+  <section class="section">
+    <div class="wrap stack stack-12">
+      <div class="block" id="model">
+        <h2 class="h-sm block__title">Model</h2>
+        <p class="muted">
+          Kasım 2026’da Priam Cyber AI ile kurduğumuz teknik servis ortaklığı üzerine işlettiğimiz
+          bir AI SOC modelidir. L1 triyaj Priam’ın AVA ürünü tarafından otonom yürütülür; Deresys
+          ekibi AVA’nın üretmediği ya da müşterinin bilmesi gereken kısmı üstlenir — doğrulama,
+          müşteri iletişimi, olay müdahalesi ve tespit mühendisliği. Deresys bu modelde hem
+          Priam’ın teknik servis ortağı hem de müşteriye hizmeti veren taraftır. İlke basit: önce
+          yapay zekâ (Priam AVA), sonra insan.
+        </p>
+      </div>
+
+      <div class="block" id="akis">
+        <h2 class="h-sm block__title">Akış nasıl işliyor</h2>
+        <div class="stack stack-8 steps">
+          {flow.map((s) => (
+            <div class="step">
+              <span class="eyebrow eyebrow--accent">{s.code}</span>
+              <h3 class="subheading">{s.title}</h3>
+              <p class="muted">{s.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="block" id="roller">
+        <h2 class="h-sm block__title">Rol ve karar yetkisi</h2>
+        <div class="stack stack-8 steps">
+          {roles.map((r) => (
+            <div class="step">
+              <span class="eyebrow eyebrow--accent">{r.code}</span>
+              <h3 class="subheading">{r.title}</h3>
+              <p class="muted">{r.body}</p>
+              <p class="dim small">{r.fit}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="block" id="kapsama">
+        <h2 class="h-sm block__title">7/24 kapsama</h2>
+        <p class="muted">
+          L1 (AVA) her zaman aktif ve otonom. Mesai dışında gerekli durumlarda Deresys ekibine
+          eskalasyon yapılır. Mesai içinde (09:00–18:00) L1,5 ve L2 çalışır; P1/P2 her zaman
+          önceliklidir. “7/24 human-in-the-loop” dediğimizde kastettiğimiz sürekli bir insan
+          nöbeti değil — sürekli bir AI karar katmanı, mesai içi insan doğrulama/müdahalesi ve
+          mesai dışı nöbet sisteminde partner eskalasyonunun toplamıdır.
+        </p>
+      </div>
+
+      <div class="block" id="sinirlar">
+        <h2 class="h-sm block__title">Vazgeçilmeyecek sınırlar</h2>
+        <div class="stack stack-4">
+          <ul class="prose muted boundaries">
+            {boundaries.map((b) => <li>{b}</li>)}
+          </ul>
+          <p class="dim small">
+            Bağlantı veya veri eksikliğinde insan ekibine geçiş tanımlıdır. Hassas verilerin
+            işlenmesi KVKK ve ilgili sektörel yükümlülüklerle birlikte değerlendirilir.
+          </p>
+        </div>
+      </div>
+
+      <div class="block" id="gecis">
+        <h2 class="h-sm block__title">Kontrollü geçiş</h2>
+        <div class="stack stack-8 steps">
+          {rollout.map((s) => (
+            <div class="step">
+              <span class="eyebrow eyebrow--accent">{s.code}</span>
+              <h3 class="subheading">{s.title}</h3>
+              <p class="muted">{s.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="block" id="kimler-icin">
+        <h2 class="h-sm block__title">Kimler için uygun</h2>
+        <p class="muted">
+          SOC kurmayı planlayan ya da mevcut SOC/MSSP’sinin triyaj yükünü azaltmak isteyen;
+          otomasyonu insanı süreçten çıkarmadan, denetlenebilir ve geri alınabilir sınırlar
+          içinde devreye almak isteyen kurumlar için uygundur.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+  <Cta />
+</Base>
+
+<style>
+  .block { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-16); align-items: start; }
+  .block__title { padding-top: 2px; }
+  .steps { display: grid; gap: var(--space-8); }
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    background: var(--bg-surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: var(--card-padding);
+  }
+  .boundaries { padding-left: 1.1em; display: grid; gap: var(--space-2); }
+
+  @media (max-width: 900px) {
+    .block { grid-template-columns: 1fr; gap: var(--space-6); }
+  }
+</style>

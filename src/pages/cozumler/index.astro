@@ -4,6 +4,13 @@ import PageHead from '../../components/PageHead.astro';
 import SupportedTechnologies from '../../components/SupportedTechnologies.astro';
 import { siem, edrNdr, av, soar, tehdit, banners, groupBanners } from '../../data/services.mjs';
 
+const aisoc = {
+  eyebrow: 'YENİ · AI SOC',
+  title: 'Deresys AI SOC',
+  body: 'Yapay zekâ destekli, 7/24 human-in-the-loop çalışan bir SOC işletim modeli. L1 triyaj Priam Cyber AI’ın AVA ürünüyle otonom yürütülür; doğrulama, müdahale ve karar yetkisi Deresys ekibinde kalır.',
+  href: '/cozumler/ai-soc',
+};
+
 // Banner görseli olan hizmetler listede thumbnail olarak da gösterilir.
 // Görsel yolu ve alt metni services.mjs'ten gelir; başka hizmete banner eklenince
 // ilgili satıra thumb: x.thumb, thumbAlt: x.imageAlt eklemek yeterli.
@@ -134,7 +141,7 @@ const groups = [
 ---
 <Base
   title="Hizmetler — Siber Güvenlik Danışmanlık Hizmetleri | DERESYS"
-  description="Danışmanlık hizmetleri, operasyonel hizmetler ve siber güvenlik akademisi: olay müdahalesi, vCISO, olgunluk programı, MSS, SIEM, EDR/NDR, uç nokta koruma, SOAR, tehdit avcılığı ve olay müdahale eğitimi."
+  description="AI SOC, danışmanlık hizmetleri, operasyonel hizmetler ve siber güvenlik akademisi: olay müdahalesi, vCISO, olgunluk programı, MSS, SIEM, EDR/NDR, uç nokta koruma, SOAR, tehdit avcılığı ve olay müdahale eğitimi."
 >
   <PageHead
     eyebrow="HİZMETLER"
@@ -142,50 +149,79 @@ const groups = [
     lead="Hizmetlerimizi üç başlıkta topluyoruz: danışmanlık hizmetleri, operasyonel hizmetler ve siber güvenlik akademisi. Her biri ayrı alınabilir, birlikte alındığında da birbirini tekrar etmez."
   >
     <p class="muted prose lead-follow">
-      Aşağıdaki kısa tariflerden hangisinin durumunuza benzediğine bakabilirsiniz.
+      Bir kategoriye tıklayınca o başlığın altındaki hizmetler açılır.
     </p>
   </PageHead>
 
-  {groups.map((g) => (
-    <Fragment>
-    <section class="section group" id={g.id}>
-      <div class="wrap stack stack-6">
-        <div class="group__hero">
-          <img class="group__img" src={g.banner.image} alt={g.banner.imageAlt} width="1600" height="900" loading="lazy" decoding="async" />
-          <div class="group__shade" aria-hidden="true"></div>
-          <div class="group__head">
-            <span class="eyebrow eyebrow--accent">{g.eyebrow}</span>
-            <h2 class="h">{g.title}</h2>
-            <p class="muted prose group__intro">{g.intro}</p>
-          </div>
+  <section class="section section--tight">
+    <div class="wrap">
+      <a class="aisoc card--ray" href={aisoc.href}>
+        <div class="aisoc__main">
+          <span class="eyebrow eyebrow--accent">{aisoc.eyebrow}</span>
+          <h2 class="h-sm">{aisoc.title}</h2>
+          <p class="muted aisoc__body">{aisoc.body}</p>
         </div>
+        <span class="arrow-link aisoc__go">
+          Ayrıntılar
+          <svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+          </svg>
+        </span>
+      </a>
+    </div>
+  </section>
 
-        {g.lines.map((l) => (
-          <a class:list={['line', 'card--ray', { 'line--thumb': l.thumb }]} href={l.href}>
-            <div class="line__code"><span class="eyebrow eyebrow--accent">{l.code}</span></div>
-            {l.thumb && (
-              <img class="line__thumb post-thumb" src={l.thumb} alt={l.thumbAlt} width="480" height="270" loading="lazy" decoding="async" />
-            )}
-            <div class="line__main">
-              <h3 class="subheading">{l.title}</h3>
-              <p class="muted">{l.body}</p>
-              <p class="dim small">{l.fit}</p>
-            </div>
-            <div class="line__go">
-              <span class="arrow-link">
-                Ayrıntılar
+  <hr class="rule" />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid--3 categories">
+        {groups.map((g) => (
+          <details class="category" id={g.id}>
+            <summary class="category__summary">
+              <img class="category__img" src={g.banner.thumb} alt={g.banner.imageAlt} width="480" height="270" loading="lazy" decoding="async" />
+              <div class="category__head">
+                <span class="eyebrow eyebrow--accent">{g.eyebrow}</span>
+                <h2 class="h-sm">{g.title}</h2>
+                <p class="muted small">{g.intro}</p>
+              </div>
+              <span class="category__toggle">
+                <span class="category__toggle-open">Detayları gör</span>
+                <span class="category__toggle-close">Kapat</span>
                 <svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                  <path d="M3 5.5 7 9l4-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
                 </svg>
               </span>
+            </summary>
+
+            <div class="category__lines stack stack-6">
+              {g.lines.map((l) => (
+                <a class:list={['line', 'card--ray', { 'line--thumb': l.thumb }]} href={l.href}>
+                  <div class="line__code"><span class="eyebrow eyebrow--accent">{l.code}</span></div>
+                  {l.thumb && (
+                    <img class="line__thumb post-thumb" src={l.thumb} alt={l.thumbAlt} width="480" height="270" loading="lazy" decoding="async" />
+                  )}
+                  <div class="line__main">
+                    <h3 class="subheading">{l.title}</h3>
+                    <p class="muted">{l.body}</p>
+                    <p class="dim small">{l.fit}</p>
+                  </div>
+                  <div class="line__go">
+                    <span class="arrow-link">
+                      Ayrıntılar
+                      <svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                        <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                      </svg>
+                    </span>
+                  </div>
+                </a>
+              ))}
             </div>
-          </a>
+          </details>
         ))}
       </div>
-    </section>
-    <hr class="rule" />
-    </Fragment>
-  ))}
+    </div>
+  </section>
 
   <SupportedTechnologies />
 </Base>
@@ -193,39 +229,93 @@ const groups = [
 <style>
   .lead-follow { margin-top: var(--space-4); }
 
-  .group__hero {
-    position: relative; overflow: hidden; background: #000;
-    border: 1px solid var(--border-subtle); border-radius: var(--radius-card);
-    min-height: 260px; display: flex; align-items: center;
-  }
-  .group__img {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; object-position: right center;
-  }
-  .group__shade {
-    position: absolute; inset: 0;
-    background: linear-gradient(90deg, #000 0%, rgba(0,0,0,0.85) 35%, rgba(0,0,0,0) 70%);
-  }
-  .group__head { position: relative; max-width: 46ch; padding: var(--space-8); }
-  .group__intro { margin-top: var(--space-3); }
-
-  .line {
+  /* AISOC öne çıkan kart */
+  .aisoc {
     position: relative;
-    display: grid;
-    grid-template-columns: 90px 1fr auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     gap: var(--space-8);
-    align-items: start;
     background: var(--bg-surface-1);
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--border-strong);
     border-radius: var(--radius-card);
-    padding: var(--card-padding);
+    padding: var(--space-10) var(--card-padding);
     text-decoration: none;
     color: inherit;
     transition: background-color 140ms ease, border-color 140ms ease;
   }
-  a.line:hover { background: var(--bg-surface-2); border-color: var(--border-strong); }
-  .line--thumb { grid-template-columns: 90px 200px 1fr auto; }
-  .line__thumb { width: 200px; height: auto; aspect-ratio: 16 / 9; }
+  a.aisoc:hover { background: var(--bg-surface-2); border-color: var(--color-accent); }
+  .aisoc__main { max-width: 60ch; }
+  .aisoc__body { margin-top: var(--space-3); }
+  .aisoc__go { flex-shrink: 0; }
+
+  /* Kategori kartları (tıklayınca açılır) */
+  .categories { align-items: start; }
+
+  .category {
+    background: var(--bg-surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+  .category[open] { border-color: var(--border-strong); }
+
+  .category__summary {
+    list-style: none;
+    cursor: pointer;
+    padding: var(--card-padding);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .category__summary::-webkit-details-marker { display: none; }
+  .category__summary:hover { background: var(--bg-surface-2); }
+
+  .category__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-subtle);
+  }
+  .category__head { display: flex; flex-direction: column; gap: var(--space-2); }
+
+  .category__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-body-sm);
+    color: var(--color-accent);
+  }
+  .category__toggle .chev { transition: transform 140ms ease; }
+  .category__toggle-close { display: none; }
+  .category[open] .category__toggle-open { display: none; }
+  .category[open] .category__toggle-close { display: inline; }
+  .category[open] .category__toggle .chev { transform: rotate(180deg); }
+
+  .category__lines {
+    padding: 0 var(--card-padding) var(--card-padding);
+  }
+
+  .line {
+    position: relative;
+    display: grid;
+    grid-template-columns: 70px 1fr auto;
+    gap: var(--space-6);
+    align-items: start;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: var(--space-6);
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  a.line:hover { background: var(--bg-surface-1); border-color: var(--border-strong); }
+  .line--thumb { grid-template-columns: 70px 160px 1fr auto; }
+  .line__thumb { width: 160px; height: auto; aspect-ratio: 16 / 9; }
   .line__code { padding-top: 6px; }
   .line__main { display: flex; flex-direction: column; gap: var(--space-3); }
   .line__go { padding-top: 4px; }
@@ -243,15 +333,10 @@ const groups = [
   }
   a.card--ray:hover::before { opacity: 1; width: 72px; }
 
-  .excl { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-16); align-items: start; }
-  .excl .eyebrow { margin-bottom: var(--space-4); }
-
   @media (max-width: 900px) {
-    .group__img { opacity: 0.45; }
-    .group__shade { background: linear-gradient(180deg, rgba(0,0,0,0.6), #000 100%); }
+    .aisoc { padding: var(--space-8) var(--space-6); }
     .line, .line--thumb { grid-template-columns: 1fr; gap: var(--space-4); }
     .line__thumb { width: 100%; order: -1; }
     .line__code { padding-top: 0; }
-    .excl { grid-template-columns: 1fr; gap: var(--space-8); }
   }
 </style>
