@@ -135,3 +135,8 @@ Türkiye'deki kurumlar için çıkarılacak dersler:
 CISA'nın mesajı aslında basit: AOF'ler yeni bir saldırı türü icat etmiyor, mevcut zafiyetleri ve TTP'leri çok daha hızlı ve geniş ölçekte istismar ediyor. Bu da savunma tarafının defense-in-depth prensiplerini "yavaş bir saldırgana karşı yeterli" seviyesinden çıkarıp, otomasyon hızına dayanıklı hale getirmesini gerektiriyor. Bu da yine otonom stratejilerin önemini vurgulamakta.
 
 Kurumlar için en kritik adım, maruziyeti yönetmek ve azaltmak, tespit yeteneklerini otonom saldırılar için ölçeklemek ve otomasyon imzalarına göre güçlendirmek ve IR planlarını gerçekçi senaryolarla düzenli test etmek. Bu üç alanda hazırlıklı olan kurumlar, AOF destekli saldırıların getirdiği hız ve ölçek avantajını önemli ölçüde dengeleyebilir.
+
+
+## Kaynaklar
+
+1. CISA — [Defending Against Malicious Use of Agentic Offensive Frameworks](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), 30 Kasım 2026.
