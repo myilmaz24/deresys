@@ -18,7 +18,7 @@ AOF'ler, büyük dil modeli (LLM) tabanlı ve saldırı zincirinin büyük böl�
 
 Uyarıda isimleri geçen başlıca AOF'ler şunlar:
 
-- **ARTEX** -- FBI'ın ayrı bir Flash raporuyla da ele aldığı otonom sızma testi çerçevesi.
+- **ARTEX** — FBI'ın ayrı bir Flash raporuyla da ele aldığı otonom sızma testi çerçevesi.
 
 - **Cairn**
 
