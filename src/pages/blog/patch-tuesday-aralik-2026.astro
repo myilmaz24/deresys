@@ -1,0 +1,398 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+
+const zeroDays = [
+  {
+    id: 'CVE-2026-139934',
+    title: 'Azure API Management — Yetki Yükseltme',
+    cvss: '9.8',
+    note: 'Aktif istismar. Kimlik doğrulaması gerektirmeden ağ üzerinden istismar edilebiliyor. APIM ve Key Vault sırlarının rotasyonu gerekli.',
+  },
+  {
+    id: 'CVE-2026-145693',
+    title: 'Microsoft Exchange Server — Sahtecilik / XSS',
+    cvss: '9.3',
+    note: 'Aktif istismar. Özel hazırlanmış e-posta, Outlook on the Web oturumunda kod çalıştırıyor. Emergency Mitigation Service azaltımını doğrulayın.',
+  },
+  {
+    id: 'CVE-2026-135312',
+    title: 'Windows Narrator — Yetki Yükseltme (FastUnlock)',
+    cvss: '—',
+    note: 'Kamuya açık. Fiziksel erişimi olan saldırgan kilit ekranından oturum açma kısıtlamalarını atlayabiliyor.',
+  },
+  {
+    id: 'CVE-2026-20961',
+    title: 'Microsoft Entra Connect — Yetki Yükseltme (SyncJacking)',
+    cvss: '—',
+    note: 'Kamuya açık. Senkronize hesap üzerinde yazma yetkisi olan saldırgan Entra kiracısında yönetici yetkisine yükselebiliyor.',
+  },
+];
+
+const counts = [
+  { source: 'Microsoft Security Update Guide', count: '1.329' },
+  { source: 'SANS ISC', count: '1.329' },
+  { source: 'Tenable', count: '1.323' },
+  { source: 'CrowdStrike', count: '1.314' },
+  { source: 'BleepingComputer', count: '1.541' },
+];
+
+const products = [
+  { name: 'Microsoft Office Excel', count: '115' },
+  { name: 'SQL Server', count: '103' },
+  { name: 'Microsoft Office Word', count: '54' },
+  { name: 'Windows Hyper-V', count: '52' },
+  { name: 'Visual Studio', count: '43' },
+];
+---
+<Base
+  title="Patch Tuesday: Aralık 2026 — 1.329 CVE ve 4 zero-day | DERESYS Blog"
+  description="Aralık 2026 Patch Tuesday'de 1.329 CVE ve 4 zero-day yayınlandı. Exchange ve Azure API Management'ta aktif istismar, NemesIIS (.NET Framework) ve OpenSSH için öncelik planı."
+  image="/blog/patch-tuesday-aralik-2026/cover.png"
+>
+  <PageHead
+    eyebrow="BLOG — TEHDİT İSTİHBARATI"
+    title="Patch Tuesday: Aralık 2026 — 1.329 CVE ve 4 zero-day"
+    lead="Microsoft yılın son Patch Tuesday'inde dört zero-day yayınladı. İkisi Exchange Server ve Azure API Management'ta aktif olarak istismar ediliyor."
+  />
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <img
+        class="article__cover"
+        src="/blog/patch-tuesday-aralik-2026/cover.png"
+        alt="Aralık 2026 Patch Tuesday: 1.329 CVE ve 4 zero-day"
+      />
+      <article class="stack stack-8 prose">
+        <p class="muted small">
+          Yayın: 8 Aralık 2026 · Kategori: Yama Yönetimi, Tehdit İstihbaratı · Kaynak: Microsoft MSRC Security Update Guide, BleepingComputer, SANS Internet Storm Center, CrowdStrike, Tenable
+        </p>
+
+        <div class="tldr">
+          <span class="eyebrow eyebrow--accent">TL;DR</span>
+          <ul>
+            <li>Microsoft'un resmî Security Update Guide sayfasına göre 1.329 CVE yayınlandı: Windows 811, Office 220, SQL Server 104.</li>
+            <li>Aktif istismar edilen iki açık var: CVE-2026-139934 (Azure API Management, CVSS 9.8) ve CVE-2026-145693 (Exchange Server, CVSS 9.3).</li>
+            <li>Kamuya açık iki zero-day daha var: CVE-2026-135312 (Windows Narrator) ve CVE-2026-20961 (Entra Connect, SyncJacking).</li>
+            <li>CVE-2026-142748 (NemesIIS, .NET Framework RCE, CVSS 9.8) açıklamadan sonraki 24 saat içinde aktif istismar girişimleriyle karşılaştı.</li>
+            <li>Azure API Management Classic katmanlarını kullanan kurumlar, APIM ve Key Vault'taki tüm sır ve kimlik bilgilerini rotasyona almalı.</li>
+          </ul>
+        </div>
+
+        <p>
+          Microsoft, 2026'nın son Patch Tuesday'inde şimdiye kadarki en büyük güvenlik güncellemesini
+          (son zamanlarda her ay dediği gibi, hep en büyüğü) yayımladı ve dört zero-day ile dikkatleri
+          üzerine çekti. 8 Aralık 2026'da yayımlanan güncellemeler, Exchange Server ve Azure API
+          Management'ta aktif istismar edilen iki kritik açığı kapatırken, Windows Narrator ve Entra
+          Connect'teki kamuya açık zafiyetlere de çözüm getirdi. Türkiye'deki güvenlik ekiplerinin bu ay
+          önceliklendirme yapması gereken konuları aşağıda derledik.
+        </p>
+
+        <h2 class="h-sm">Aralık 2026 Patch Tuesday'de kaç güvenlik açığı yamalandı?</h2>
+        <p>
+          Microsoft'un resmî Security Update Guide sayfasına göre bu ayki paket 1.329 CVE içeriyor. Bu
+          sayı, Windows'ta 811, Office'te 220 ve SQL Server'da 104 zafiyeti kapsıyor.
+        </p>
+        <div class="cve-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Kaynak</th>
+                <th>Bildirilen CVE sayısı</th>
+              </tr>
+            </thead>
+            <tbody>
+              {counts.map((c) => (
+                <tr>
+                  <td>{c.source}</td>
+                  <td>{c.count}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Farklılığın nedeni, bazı kaynakların ay içinde ayrı yayımlanan Azure/Mariner zafiyetlerini de
+          toplam sayıya dahil etmesi, bazılarının ise yalnızca Patch Tuesday gününde açıklananları
+          saymasıdır. Kritik olarak sınıflandırılan zafiyet sayısı da kaynağa göre 102 ile 107 arasında
+          değişiyor; bu da yine sayım metodolojisi farkından kaynaklanıyor.
+        </p>
+        <p>
+          Sayı tartışmasından bağımsız olarak asıl mesaj net: Aralık ayı, 2026'nın en büyük Patch
+          Tuesday'i oldu ve BleepingComputer'a göre Microsoft'un yapay zekâ destekli zafiyet keşif
+          süreçlerinin bu artışta payı var.
+        </p>
+
+        <h2 class="h-sm">Bu ayın zero-day'leri</h2>
+        <p>
+          Bu ay iki zafiyet gerçek saldırılarda zaten kullanılıyordu ve kurumların en yüksek önceliği
+          bunlara vermesi gerekiyor. Aktif istismardan ayrı olarak iki zafiyet de yama öncesinde kamuya
+          açıklanmıştı.
+        </p>
+
+        <div class="cve-table">
+          <table>
+            <thead>
+              <tr>
+                <th>CVE</th>
+                <th>Etkilenen bileşen</th>
+                <th>CVSS</th>
+                <th>Not</th>
+              </tr>
+            </thead>
+            <tbody>
+              {zeroDays.map((c) => (
+                <tr>
+                  <td>
+                    <a href={`https://msrc.microsoft.com/update-guide/vulnerability/${c.id}`} target="_blank" rel="noopener noreferrer">
+                      {c.id}
+                    </a>
+                  </td>
+                  <td>{c.title}</td>
+                  <td>{c.cvss}</td>
+                  <td class="muted small">{c.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">
+          Narrator ve Entra Connect açıkları için CVSS puanı kaynak taslakta belirtilmediğinden tabloda
+          boş bırakıldı; Microsoft Security Update Guide'dan doğrulanabilir.
+        </p>
+
+        <h3 class="subheading">CVE-2026-139934 — Azure API Management yetki yükseltme (aktif istismar)</h3>
+        <p>
+          CVSS 9.8 puanlı bu zafiyet, kimlik doğrulaması olmayan bir saldırganın ağ üzerinden özel
+          hazırlanmış istekler göndererek APIM üzerinde yönetimsel işlemler (gizli anahtar yönetimi
+          dahil) yapmasına izin veriyor.
+        </p>
+        <ul>
+          <li>CrowdStrike'ın analizine göre açık, Norveçli enerji şirketleri Equinor ve Skagerak Energi'yi hedef alan saldırılarla ilişkilendirildi.</li>
+          <li>Microsoft, platform tarafındaki düzeltmeyi 19 Kasım'da yapmış olsa da daha önce sızdırılmış kimlik bilgilerini geçersiz kılmıyor.</li>
+          <li>Developer, Basic, Standard ve Premium (Classic) katmanlarını kullanan kurumların APIM ve ilişkili Key Vault'taki tüm gizli anahtarları ve kimlik bilgilerini rotasyona tabi tutması gerekiyor.</li>
+        </ul>
+
+        <h3 class="subheading">CVE-2026-145693 — Microsoft Exchange Server sahtecilik (aktif istismar)</h3>
+        <p>
+          CVSS 9.3 puanlı bu XSS zafiyeti, saldırganın özel hazırlanmış bir e-posta göndererek kurbanın
+          Outlook on the Web oturumunda kod çalıştırmasına olanak tanıyor.
+        </p>
+        <ul>
+          <li>Proofpoint'ten Gregory Lesnewich tarafından keşfedilen açık, kullanıcı mesajı görüntülediğinde tetikleniyor.</li>
+          <li>Microsoft, kalıcı yama henüz yayımlanmadan önce acil azaltım (mitigation) önlemleri yayımlamıştı; SANS ISC bu hafta sonu yayımlanan tavsiye niteliğindeki duyuruya dikkat çekiyor.</li>
+          <li>Şirket içi Exchange işleten kurumların Exchange Emergency Mitigation Service'in ilgili azaltımı otomatik uyguladığını doğrulaması ya da manuel olarak Exchange On-Premises Mitigation Tool ile uygulaması gerekiyor.</li>
+        </ul>
+
+        <h3 class="subheading">CVE-2026-135312 — Windows Narrator yetki yükseltme (kamuya açık)</h3>
+        <p>
+          Fiziksel erişimi olan bir saldırganın kilit ekranından Narrator'ı kullanarak oturum açma
+          kısıtlamalarını atlamasına izin veriyor.
+        </p>
+        <ul>
+          <li>Bu açık, "FastUnlock" adıyla bilinen ve "Nightmare Eclipse" takma adlı bir araştırmacı tarafından GitHub'da teknik detayları paylaşılan zafiyetle örtüşüyor.</li>
+          <li>Saldırının çalışması için cihazda Microsoft hesabıyla oturum açma seçeneğinin aktif olması gerekiyor.</li>
+          <li>Paylaşılan iş istasyonları ve kiosk kurulumları gibi fiziksel erişimin kontrol katmanı olarak kabul edildiği ortamlar özellikle risk altında.</li>
+        </ul>
+
+        <h3 class="subheading">CVE-2026-20961 — Microsoft Entra Connect yetki yükseltme (kamuya açık)</h3>
+        <p>
+          "SyncJacking" olarak adlandırılan saldırı tekniğiyle ilişkili bu açık, şirket içi Active
+          Directory ile Entra ID arasındaki senkronizasyon sürecini istismar ediyor.
+        </p>
+        <ul>
+          <li>Semperis araştırmacısı Tomer Nahum tarafından daha önce kamuya duyurulmuştu.</li>
+          <li>Senkronize edilmiş bir hesap üzerinde yazma yetkisine sahip bir saldırgan, Entra bulut kiracısında yönetici yetkisine yükselebiliyor.</li>
+          <li>Yama sonrası "InvalidHardMatch" senkronizasyon hataları görülebilir; Microsoft bu hataları çözmek için ayrı bir sorun giderme rehberi yayımladı.</li>
+        </ul>
+
+        <h2 class="h-sm">Hangi ürün aileleri en çok yama aldı?</h2>
+        <p>Bu ay en çok yama, beklendiği gibi Windows ve Office ailelerinde yoğunlaştı.</p>
+        <div class="cve-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Ürün</th>
+                <th>CVE sayısı</th>
+              </tr>
+            </thead>
+            <tbody>
+              {products.map((p) => (
+                <tr>
+                  <td>{p.name}</td>
+                  <td>{p.count}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>CrowdStrike'ın kategorizasyonuna göre Windows 804, Genişletilmiş Güvenlik Güncellemeleri (ESU) 706 ve Microsoft Office 281 zafiyetle öne çıktı.</li>
+          <li>Saldırı tekniği bazında bakıldığında yetki yükseltme (EoP) zafiyetleri toplamın yaklaşık %42,6'sını, uzaktan kod yürütme (RCE) ise %29,5–29,6'sını oluşturuyor.</li>
+        </ul>
+
+        <h2 class="h-sm">Kritik önem taşıyan diğer zafiyetler hangileri?</h2>
+        <p>
+          Zero-day'lerin dışında, saldırı yüzeyi açısından dikkat gerektiren birkaç kritik zafiyet daha
+          var.
+        </p>
+        <ul>
+          <li>
+            <strong>Windows Hyper-V:</strong> CrowdStrike, hipervizörü hedef alan RCE açıkları
+            (CVE-2026-116709, CVE-2026-116711) ile sanallaştırma sınırı içinde yetki yükseltmeye imkân
+            veren CVE-2026-116713 dahil toplam 38 kritik CVE bulunduğunu belirtiyor. Hyper-V, Azure
+            altyapısının yanı sıra Windows Sandbox ve Credential Guard gibi özellikleri de etkiliyor.
+          </li>
+          <li>
+            <strong>Microsoft Office SharePoint (CVE-2026-130196):</strong> CVSS 9.8 puanlı bu açık,
+            kimlik doğrulaması olmayan bir saldırganın güvenilmeyen veri deserileştirmesi yoluyla kod
+            çalıştırmasına izin veriyor ve "istismar daha olası" olarak değerlendiriliyor.
+          </li>
+          <li>
+            <strong>Önizleme bölmesi üzerinden saldırı yüzeyi:</strong> CrowdStrike, Visio, PowerPoint,
+            Outlook ve Windows Text Shaping'de önizleme penceresi üzerinden tetiklenebilen beş ayrı kod
+            çalıştırma zafiyetine dikkat çekiyor; bu durum phishing saldırıları için önemli bir risk
+            oluşturuyor.
+          </li>
+        </ul>
+
+        <h3 class="subheading">CVE-2026-142748 — .NET Framework uzaktan kod çalıştırma (NemesIIS), CVSS 9.8 / Kritik</h3>
+        <p>
+          "NemesIIS" olarak adlandırılan bu zafiyet, klasik .NET Framework'ün (System.Web) çalışma
+          zamanı derleme (runtime compilation) ardışık düzenindeki kod enjeksiyonu açığından
+          kaynaklanıyor. Kimlik doğrulaması olmayan bir saldırgan, özel hazırlanmış HTTP isteğindeki
+          karakterleri kullanarak ASP.NET dinamik derleyicisinden kaçabiliyor ve IIS worker process
+          yetkisiyle kod çalıştırabiliyor.
+        </p>
+        <ul>
+          <li>Etkilenen sürümler: .NET Framework 3.5, 4.6.2, 4.7, 4.7.1, 4.7.2, 4.8, 4.8.1. <strong>.NET 5+ ve .NET Core etkilenmiyor.</strong></li>
+          <li>Saldırı vektörü: Ağ üzerinden, kimlik doğrulaması ve kullanıcı etkileşimi gerektirmeden.</li>
+          <li>Zafiyet, 8 Aralık'taki açıklamanın ardından 24 saat içinde aktif istismar girişimleriyle karşılaştı; WatchTowr ve GreyNoise PoC ve tarama trafiği gözlemledi.</li>
+          <li>Acil yama yapılamayan ortamlar için Azure WAF (Front Door, Application Gateway) üzerinde Microsoft'un yayımladığı özel kural setleri devreye alınmalı.</li>
+          <li>Geçici ek önlem: Uygulama yapılandırma dosyasında <code>Switch.System.IO.UseLegacyPathHandling</code> değerini <code>false</code> olarak ayarlamak eski yol işleme mekanizmasını devre dışı bırakıyor.</li>
+        </ul>
+
+        <h3 class="subheading">CVE-2026-135353 — Windows OLE uzaktan kod çalıştırma, CVSS 9.8 / Kritik</h3>
+        <p>
+          "İstismar daha olası" kategorisinde yer alıyor; OLE nesnesi işleme sürecindeki açık üzerinden
+          uzaktan kod çalıştırmaya olanak tanıyor.
+        </p>
+
+        <h3 class="subheading">CVE-2026-125570 — Microsoft OpenSSH for Windows uzaktan kod çalıştırma, CVSS 9.8 / Kritik</h3>
+        <p>
+          Windows'a dahil olan OpenSSH sunucusu uygulamasındaki yığın tabanlı arabellek taşması
+          (stack-based buffer overflow) açığı, kimlik doğrulaması olmayan bir saldırganın ağ üzerinden
+          hedef sistem üzerinde kod çalıştırmasına izin veriyor.
+        </p>
+        <ul>
+          <li>Etkilenen platformlar: Windows 10 (1809, 21H2, 22H2), Windows 11 (24H2, 25H2, 26H1, 26H2), Windows Server 2019, 2022, 2025.</li>
+          <li>Saldırı vektörü: Ağ üzerinden, kimlik doğrulaması ve kullanıcı etkileşimi gerektirmeden (CVSS vektörü: <code>AV:N/AC:L/PR:N/UI:N</code>).</li>
+          <li>Aralık 2026 itibarıyla aktif istismar kanıtı yok; ancak exploit olgunluk değeri "kanıtlanmamış" (Unproven) olarak işaretlendiğinden saldırıların hazırlık aşamasında olduğu değerlendiriliyor.</li>
+          <li>SSH erişimini internete açık tutan sunucular, SSH port erişimini güvenilir kaynaklarla sınırlayan ağ katmanı kontrollerini gözden geçirmeli ve yamayı önceliklendirmeli.</li>
+        </ul>
+
+        <h2 class="h-sm">Exchange Server neden yine gündemde?</h2>
+        <p>
+          Exchange Server bu ay yalnızca aktif istismar edilen zero-day ile değil, birden fazla kritik
+          RCE açığıyla da öne çıktı.
+        </p>
+        <ul>
+          <li>CVE-2026-118158 ve CVE-2026-132575 use-after-free türünde CVSS 9.8 puanlı açıklar; CVE-2026-118158 için Microsoft, saldırganın yalnızca özel hazırlanmış ekli bir e-posta göndermesinin yeterli olduğunu, sunucunun ekleri indeksleme sırasında açığı tetiklediğini belirtiyor.</li>
+          <li>CVE-2026-132569 (heap tabanlı taşma) ve CVE-2026-132572 (use-after-free) CVSS 8,1 puanla kritik seviyede.</li>
+          <li>Tenable'a göre bu, Exchange Server'ın art arda yedinci ayda yama aldığı dönem ve ürün 2022'den bu yana toplam 58 CVE almış durumda.</li>
+        </ul>
+        <p>
+          İnternete açık olarak çalışan ve e-posta trafiğinin kimlik doğrulamasını üstlenen Exchange
+          sunucuları, bu profille saldırganlar için sürekli cazip bir hedef olmaya devam ediyor.
+        </p>
+
+        <h2 class="h-sm">Kurumlar bu ay neye öncelik vermeli?</h2>
+        <p>
+          Büyük hacim nedeniyle zafiyetleri tek tek değerlendirmeye çalışmak yerine hızlı ve kapsamlı
+          yama stratejisi izlemek gerekiyor; SANS ISC'nin de vurguladığı gibi "tartışmaya değil yamaya
+          zaman ayırın."
+        </p>
+        <ul>
+          <li><strong>Acil rotasyon:</strong> Azure API Management Classic katmanlarını (Developer, Basic, Standard, Premium) kullanan kurumlar, APIM ve Key Vault'taki tüm kimlik bilgilerini ve gizli anahtarları derhal rotasyona tabi tutmalı.</li>
+          <li><strong>Exchange azaltımını doğrulayın:</strong> Şirket içi Exchange işleten ekipler, Emergency Mitigation Service'in CVE-2026-145693 için azaltımı otomatik uyguladığını kontrol etmeli; uygulanmamışsa manuel olarak devreye almalı.</li>
+          <li><strong>NemesIIS yamasını (CVE-2026-142748) acil uygulayın:</strong> .NET Framework tabanlı ASP.NET uygulaması barındıran tüm Windows/IIS sunucularına Aralık güncellemesini yükleyin. Yama yapılamıyorsa Azure WAF kurallarını devreye alın ve <code>UseLegacyPathHandling</code> ayarını kontrol edin.</li>
+          <li><strong>OpenSSH sunucularını gözden geçirin (CVE-2026-125570):</strong> SSH açık olan Windows sistemleri yamayı almalı; ağ erişim kontrolü ile SSH'ı yalnızca güvenilen kaynaklardan kabul edecek şekilde yapılandırın.</li>
+          <li><strong>Fiziksel erişim kontrollerini gözden geçirin:</strong> Microsoft hesabıyla oturum açma seçeneği aktif cihazlarda Narrator zafiyeti nedeniyle kilit ekranı güvenliği yeniden değerlendirilmeli.</li>
+          <li><strong>Entra senkronizasyon loglarını izleyin:</strong> Yama sonrası oluşabilecek "InvalidHardMatch" hatalarını takip edip Microsoft'un rehberine göre çözümleyin.</li>
+          <li><strong>Hyper-V ve SharePoint sunucularını önceliklendirin:</strong> Kritik RCE/EoP açıkları nedeniyle sanallaştırma altyapısı ve SharePoint sunucuları test ortamlarında hızla doğrulanıp üretime alınmalı.</li>
+        </ul>
+
+        <h2 class="h-sm">Sonuç</h2>
+        <p>
+          Aralık 2026 Patch Tuesday, hem hacim hem de içerdiği aktif istismar edilen zero-day'lerle yılı
+          yoğun bir şekilde kapatıyor. Türkiye'deki kurumların öncelik sırası net: önce Exchange ve
+          Azure API Management'taki aktif istismarları kapatmak, ardından Entra Connect ve Narrator'daki
+          kamuya açık riskleri gidermek, son olarak da Hyper-V ve SharePoint gibi geniş saldırı
+          yüzeyine sahip bileşenleri kapsamlı test-prod döngüsüne almak olmalı.
+        </p>
+
+        <p class="muted small">
+          Bu yazı; Microsoft MSRC Security Update Guide, BleepingComputer, SANS Internet Storm Center,
+          CrowdStrike ve Tenable yayınları temel alınarak hazırlanmıştır. CVE sayıları ve CVSS değerleri,
+          kaynak metodolojilerine göre tedarikçiden tedarikçiye farklılık gösterebilir.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">İLETİŞİM</span>
+          <h2 class="h">Yama önceliklendirmesinde yardım mı lazım?</h2>
+        </div>
+        <div class="stack stack-8">
+          <p class="lead prose">
+            Envanterinizin ne kadarının bu CVE'lerden etkilendiğinden emin değilseniz kısa
+            bir görüşme genellikle yeterli oluyor.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/iletisim">Görüşme talep edin</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .tldr {
+    background: var(--bg-surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: var(--card-padding);
+  }
+  .tldr .eyebrow { display: block; margin-bottom: var(--space-4); }
+  .tldr ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-3); }
+
+  .cve-table { overflow-x: auto; }
+  .cve-table table { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .cve-table th, .cve-table td {
+    text-align: left;
+    padding: var(--space-4) var(--space-5, 16px);
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: top;
+  }
+  .cve-table th { font-weight: 600; }
+  .cve-table a { color: var(--color-accent); }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+  .split .eyebrow { margin-bottom: var(--space-4); }
+
+  @media (max-width: 900px) {
+    .split { grid-template-columns: 1fr; gap: var(--space-8); }
+  }
+</style>
