@@ -60,7 +60,7 @@ const customPosts = [
 const posts = [...collectionPosts, ...customPosts]
   .sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
 
-// İlk açılışta 2 sütun x 4 satır = 8 yazı; "Daha fazla göster" her seferinde 8 yazı daha açar.
+// İlk açılışta 4 sütun x 2 satır = 8 yazı (en yeni 8); "Daha fazla göster" her seferinde 8 yazı daha açar.
 const PAGE_SIZE = 8;
 
 const dateFmt = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -134,8 +134,8 @@ const dateFmt = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long'
 <style>
   .grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5, 20px);
   }
   .tile {
     position: relative;
@@ -145,7 +145,7 @@ const dateFmt = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long'
     background: var(--bg-surface-1);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-card);
-    padding: var(--card-padding);
+    padding: var(--space-5, 20px);
     text-decoration: none;
     color: inherit;
     transition: background-color 140ms ease, border-color 140ms ease;
@@ -177,7 +177,10 @@ const dateFmt = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long'
   .more { display: flex; justify-content: center; margin-top: var(--space-10, 40px); }
   .more[hidden], #blog-more[hidden] { display: none; }
 
-  @media (max-width: 760px) {
+  @media (max-width: 1100px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
     .grid { grid-template-columns: 1fr; }
   }
 </style>
