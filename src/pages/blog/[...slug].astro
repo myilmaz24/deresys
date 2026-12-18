@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+import BlogAbonelik from '../../components/BlogAbonelik.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -37,6 +38,8 @@ const dateFmt = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long'
         </p>
         <Content />
       </div>
+
+      <BlogAbonelik />
 
       <hr class="rule article__rule" />
 

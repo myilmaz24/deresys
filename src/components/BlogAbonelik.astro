@@ -1,0 +1,102 @@
+---
+// Blog bülteni aboneliği. Form, aynı origin'deki /api/abone Cloudflare Worker'ına
+// JSON olarak gider (worker/abone). Alan adı doğrulaması orada, sunucu tarafında
+// yapılır; buradaki kontrol yalnızca kullanıcıya hızlı geri bildirim içindir.
+// Harici script/iframe yok; CSP (script-src 'self', connect-src 'self') değişmez.
+---
+<section class="abonelik" aria-labelledby="abonelik-baslik">
+  <span class="eyebrow">BÜLTEN</span>
+  <h2 id="abonelik-baslik" class="h-sm">Yeni analizlerden haberdar olun</h2>
+  <p class="abonelik__lead">
+    Yeni blog yazıları ve tehdit istihbaratı notları e-postanıza gelsin.
+    Yalnızca kurumsal e-posta adresleri kabul edilir.
+  </p>
+
+  <form id="abonelik-form" class="inline-form" novalidate>
+    <div class="field">
+      <label for="abonelik-eposta">Kurumsal e-posta</label>
+      <input id="abonelik-eposta" name="eposta" type="email" autocomplete="email" placeholder="ad@sirketiniz.com" required />
+    </div>
+    <input type="text" name="website" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <button class="btn btn--primary" type="submit">Abone ol</button>
+  </form>
+
+  <p id="abonelik-durum" class="abonelik__durum" role="status" aria-live="polite" hidden></p>
+
+  <p class="form-note">
+    Abonelik, e-postanıza gönderilen onay bağlantısıyla tamamlanır. İstediğiniz zaman çıkabilirsiniz.
+    <a class="link" href="/kvkk">KVKK Aydınlatma Metni</a>
+  </p>
+</section>
+
+<script>
+  const form = document.getElementById('abonelik-form') as HTMLFormElement | null;
+  const status = document.getElementById('abonelik-durum');
+  const emailInput = document.getElementById('abonelik-eposta') as HTMLInputElement | null;
+
+  // Hızlı geri bildirim için; asıl kural sunucuda (worker/abone/domains.js).
+  const FREE = new Set([
+    'gmail.com', 'googlemail.com', 'hotmail.com', 'hotmail.com.tr', 'outlook.com', 'outlook.com.tr',
+    'live.com', 'msn.com', 'yahoo.com', 'yahoo.com.tr', 'yandex.com', 'yandex.com.tr', 'yandex.ru',
+    'icloud.com', 'me.com', 'mynet.com', 'proton.me', 'protonmail.com', 'gmx.com', 'aol.com',
+  ]);
+
+  function show(message: string, ok: boolean) {
+    if (!status) return;
+    status.textContent = message;
+    status.dataset.state = ok ? 'ok' : 'error';
+    status.hidden = false;
+  }
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const email = (emailInput?.value || '').trim().toLowerCase();
+    const honey = (form.elements.namedItem('website') as HTMLInputElement | null)?.value || '';
+    const domain = email.split('@')[1] || '';
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return show('Geçerli bir e-posta adresi girin.', false);
+    }
+    if (FREE.has(domain)) {
+      return show('Lütfen kurumsal e-posta adresinizi kullanın. Gmail, Hotmail gibi ücretsiz adresler kabul edilmiyor.', false);
+    }
+
+    const button = form.querySelector('button');
+    button?.setAttribute('disabled', '');
+    try {
+      const res = await fetch('/api/abone', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, website: honey }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        show(data.message || 'Onay bağlantısı e-postanıza gönderildi.', true);
+        form.reset();
+      } else {
+        show(data.message || 'İşlem tamamlanamadı. Lütfen daha sonra tekrar deneyin.', false);
+      }
+    } catch {
+      show('Bağlantı hatası. Lütfen daha sonra tekrar deneyin.', false);
+    } finally {
+      button?.removeAttribute('disabled');
+    }
+  });
+</script>
+
+<style>
+  .abonelik {
+    background: var(--bg-surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: var(--card-padding);
+    margin-top: var(--space-12);
+  }
+  .abonelik .eyebrow { display: block; margin-bottom: var(--space-3); }
+  .abonelik__lead { color: var(--text-secondary); margin: var(--space-3) 0 var(--space-6); max-width: 60ch; }
+  .abonelik .form-note { margin-top: var(--space-4); }
+  .abonelik__durum { margin-top: var(--space-4); font-size: var(--text-body-sm); }
+  .abonelik__durum[data-state='ok'] { color: var(--text-primary); border-left: 2px solid var(--color-accent); padding-left: var(--space-3); }
+  .abonelik__durum[data-state='error'] { color: var(--text-secondary); border-left: 2px solid var(--border-strong); padding-left: var(--space-3); }
+  .honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+</style>

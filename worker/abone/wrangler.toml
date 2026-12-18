@@ -1,0 +1,16 @@
+name = "deresys-abone"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+# Aynı origin üzerinden çalışır; böylece sitedeki CSP (connect-src 'self') değişmez.
+# Cloudflare'de deresys.com.tr zone'unda olmalı ve DNS kaydı proxied (turuncu bulut) olmalı.
+routes = [
+  { pattern = "deresys.com.tr/api/abone", zone_name = "deresys.com.tr" }
+]
+
+[vars]
+ALLOWED_ORIGIN = "https://deresys.com.tr"
+
+# Secret'lar dosyaya yazılmaz:
+#   npx wrangler secret put SELZY_API_KEY
+#   npx wrangler secret put SELZY_LIST_ID
