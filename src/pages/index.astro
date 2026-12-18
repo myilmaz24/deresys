@@ -48,20 +48,9 @@ const services = [
     <div class="wrap hero__inner">
       <h1 class="display hero__title">Güvenli, akıllı, sürekli</h1>
       <div class="stack stack-6 hero__body">
-        <p class="lead">
-          DERESYS, kurumların siber güvenlik yapısını değerlendiren ve geliştiren bir
-          danışmanlık şirketidir. Üç başlıkta çalışıyoruz: danışmanlık hizmetleri, operasyonel
-          hizmetler ve siber güvenlik akademisi.
-        </p>
-        <p class="muted">
-          Çalışmalarımız genellikle aynı soruyla başlıyor. Bir güvenlik yatırımı yapılmış,
-          araçlar kurulmuş, süreçler tanımlanmış oluyor; ama bunların gerçekte ne kadarının
-          efektif bir koruma sağladığı kurum içinden bakınca net görünmüyor.
-        </p>
-        <p class="muted">
-          Bu noktada DERESYS kendine özgü metodolojilerle, yapılan yatırımlardan en yüksek
-          faydayı ve korumayı sağlamak üzere planı çıkarır ve programı kurumla birlikte
-          uygulamaya koyar.
+        <p class="lead hero__lead">
+          Deresys Siber Güvenlik, kurumların siber güvenlik yatırımlarını daha etkin ve verimli
+          bir şekilde çalışmasını sağlamayı hedefler ve buna uygun hizmetler üretir.
         </p>
       </div>
     </div>
@@ -168,7 +157,13 @@ const services = [
     max-width: none;
     font-size: clamp(22px, 4.4vw, 44px);
   }
-  .hero__body { margin-top: var(--space-8); max-width: 62ch; }
+  .hero__body { margin-top: var(--space-8); max-width: none; }
+  .hero__lead {
+    max-width: none;
+    font-size: clamp(18px, 2vw, 24px);
+    line-height: 1.5;
+    text-wrap: balance;
+  }
 
   /* İmza: amblem ışınları sağ kenardan taşarak giriyor */
   .hero__mark {
