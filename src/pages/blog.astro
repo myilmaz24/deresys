@@ -60,6 +60,9 @@ const customPosts = [
 const posts = [...collectionPosts, ...customPosts]
   .sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
 
+// İlk açılışta 2 sütun x 4 satır = 8 yazı; "Daha fazla göster" her seferinde 8 yazı daha açar.
+const PAGE_SIZE = 8;
+
 const dateFmt = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <Base
@@ -73,31 +76,37 @@ const dateFmt = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long'
   />
 
   <section class="section">
-    <div class="wrap stack stack-6">
-      {posts.map((post) => (
-        <a class="line card--ray" href={post.href}>
-          {post.image && (
-            <img class="line__thumb post-thumb" src={post.image} alt={post.imageAlt || post.title} />
-          )}
-          <div class="line__main">
-            <span class="eyebrow eyebrow--accent">
-              <time datetime={post.pubDate.toISOString()}>{dateFmt.format(post.pubDate)}</time>
-              {post.tags?.length > 0 && <> · {post.tags.join(', ')}</>}
-            </span>
-            <h2 class="subheading">{post.title}</h2>
-            <p class="muted">{post.description}</p>
-          </div>
-          <div class="line__go">
-            <span class="arrow-link">
+    <div class="wrap">
+      <div class="grid" id="blog-grid" data-page-size={PAGE_SIZE}>
+        {posts.map((post, i) => (
+          <a class="tile card--ray" href={post.href} hidden={i >= PAGE_SIZE} data-extra={i >= PAGE_SIZE ? '' : undefined}>
+            {post.image && (
+              <img class="post-thumb" src={post.image} alt={post.imageAlt || post.title} loading={i < 2 ? 'eager' : 'lazy'} />
+            )}
+            <div class="tile__main">
+              <span class="eyebrow eyebrow--accent">
+                <time datetime={post.pubDate.toISOString()}>{dateFmt.format(post.pubDate)}</time>
+                {post.tags?.length > 0 && <> · {post.tags.join(', ')}</>}
+              </span>
+              <h2 class="subheading">{post.title}</h2>
+              <p class="muted tile__desc">{post.description}</p>
+            </div>
+            <span class="arrow-link tile__go">
               Oku
               <svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5"
                       stroke-linecap="square" />
               </svg>
             </span>
-          </div>
-        </a>
-      ))}
+          </a>
+        ))}
+      </div>
+
+      {posts.length > PAGE_SIZE && (
+        <div class="more">
+          <button id="blog-more" class="btn btn--secondary" type="button">Daha fazla göster</button>
+        </div>
+      )}
     </div>
   </section>
 
@@ -110,12 +119,29 @@ const dateFmt = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long'
   </section>
 </Base>
 
+<script>
+  const grid = document.getElementById('blog-grid');
+  const more = document.getElementById('blog-more');
+  const size = Number(grid?.dataset.pageSize) || 8;
+
+  more?.addEventListener('click', () => {
+    const hidden = grid?.querySelectorAll<HTMLElement>('[data-extra][hidden]') ?? [];
+    Array.from(hidden).slice(0, size).forEach((el) => el.removeAttribute('hidden'));
+    if (!grid?.querySelector('[data-extra][hidden]')) more.setAttribute('hidden', '');
+  });
+</script>
+
 <style>
-  .line {
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+  .tile {
     position: relative;
     display: flex;
-    gap: var(--space-8);
-    align-items: center;
+    flex-direction: column;
+    gap: var(--space-5, 20px);
     background: var(--bg-surface-1);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-card);
@@ -124,10 +150,16 @@ const dateFmt = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long'
     color: inherit;
     transition: background-color 140ms ease, border-color 140ms ease;
   }
-  a.line:hover { background: var(--bg-surface-2); border-color: var(--border-strong); }
-  .line__thumb { flex: 0 0 200px; width: 200px; height: auto; align-self: stretch; aspect-ratio: auto; }
-  .line__main { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
-  .line__go { flex: 0 0 auto; }
+  .tile[hidden] { display: none; }
+  a.tile:hover { background: var(--bg-surface-2); border-color: var(--border-strong); }
+  .tile__main { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .tile__desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .tile__go { align-self: flex-start; }
 
   .card--ray::before {
     content: "";
@@ -142,9 +174,10 @@ const dateFmt = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long'
   }
   a.card--ray:hover::before { opacity: 1; width: 72px; }
 
-  @media (max-width: 640px) {
-    .line { flex-wrap: wrap; gap: var(--space-4); }
-    .line__thumb { flex-basis: 100%; width: 100%; height: auto; aspect-ratio: 16 / 9; align-self: auto; }
-    .line__go { display: none; }
+  .more { display: flex; justify-content: center; margin-top: var(--space-10, 40px); }
+  .more[hidden], #blog-more[hidden] { display: none; }
+
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; }
   }
 </style>
