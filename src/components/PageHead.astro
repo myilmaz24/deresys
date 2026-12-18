@@ -1,7 +1,7 @@
 ---
-const { eyebrow, title, lead } = Astro.props;
+const { eyebrow, title, lead, compact = false } = Astro.props;
 ---
-<section class="phead">
+<section class:list={['phead', { 'phead--compact': compact }]}>
   <div class="wrap">
     {eyebrow && <span class="eyebrow">{eyebrow}</span>}
     <h1 class="h-lg phead__title">{title}</h1>
@@ -17,4 +17,9 @@ const { eyebrow, title, lead } = Astro.props;
   }
   .phead__title { margin-top: var(--space-5, 20px); max-width: 20ch; }
   .phead__lead { margin-top: var(--space-6); }
+
+  /* Liste sayfaları (blog): içerik ilk ekranda kalsın diye daha sıkı başlık */
+  .phead--compact { padding-block: var(--space-10, 40px) var(--space-6); }
+  .phead--compact .phead__title { margin-top: var(--space-3); }
+  .phead--compact .phead__lead { margin-top: var(--space-3); }
 </style>

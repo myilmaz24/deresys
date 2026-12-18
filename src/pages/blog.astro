@@ -72,11 +72,12 @@ const dateFmt = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long'
   <PageHead
     eyebrow="BLOG"
     title="Blog"
+    compact
     lead="Tespit kuralları, SIEM içerik yönetimi, olay müdahale pratiği ve uyum çerçeveleri üzerine yazıyoruz. Yazıların çoğu sahada karşılaştığımız somut problemlerden çıkıyor."
   />
 
-  <section class="section">
-    <div class="wrap">
+  <section class="section section--grid">
+    <div class="wrap wrap--wide">
       <div class="grid" id="blog-grid" data-page-size={PAGE_SIZE}>
         {posts.map((post, i) => (
           <a class="tile card--ray" href={post.href} hidden={i >= PAGE_SIZE} data-extra={i >= PAGE_SIZE ? '' : undefined}>
@@ -88,16 +89,9 @@ const dateFmt = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long'
                 <time datetime={post.pubDate.toISOString()}>{dateFmt.format(post.pubDate)}</time>
                 {post.tags?.length > 0 && <> · {post.tags.join(', ')}</>}
               </span>
-              <h2 class="subheading">{post.title}</h2>
+              <h2 class="tile__title">{post.title}</h2>
               <p class="muted tile__desc">{post.description}</p>
             </div>
-            <span class="arrow-link tile__go">
-              Oku
-              <svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5"
-                      stroke-linecap="square" />
-              </svg>
-            </span>
           </a>
         ))}
       </div>
@@ -132,40 +126,59 @@ const dateFmt = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long'
 </script>
 
 <style>
+  /* Izgara bölümü: daha geniş kapsayıcı ve daha az dikey boşluk, 8 kutu tek ekrana sığsın */
+  .section--grid { padding-block: var(--space-6); }
+  .wrap--wide { max-width: min(1440px, 100%); }
+
   .grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-5, 20px);
+    gap: var(--space-3);
   }
   .tile {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--space-5, 20px);
+    gap: var(--space-2);
     background: var(--bg-surface-1);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-card);
-    padding: var(--space-5, 20px);
+    padding: var(--space-3);
     text-decoration: none;
     color: inherit;
     transition: background-color 140ms ease, border-color 140ms ease;
   }
   .tile[hidden] { display: none; }
   a.tile:hover { background: var(--bg-surface-2); border-color: var(--border-strong); }
-  .tile__main { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
-  .tile__desc {
+
+  .tile .post-thumb { aspect-ratio: 5 / 2; }
+  .tile__main { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+  .tile .eyebrow { font-size: 10px; line-height: 1.4; }
+  .tile__title {
+    font-family: var(--font-display);
+    font-weight: var(--weight-medium);
+    font-size: 15px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
     display: -webkit-box;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .tile__go { align-self: flex-start; }
+  .tile__desc {
+    font-size: 13px;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 
   .card--ray::before {
     content: "";
     position: absolute;
     top: -1px;
-    left: var(--space-8);
+    left: var(--space-3);
     width: 40px;
     height: 2px;
     background: var(--color-accent);
@@ -174,7 +187,7 @@ const dateFmt = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long'
   }
   a.card--ray:hover::before { opacity: 1; width: 72px; }
 
-  .more { display: flex; justify-content: center; margin-top: var(--space-10, 40px); }
+  .more { display: flex; justify-content: center; margin-top: var(--space-8); }
   .more[hidden], #blog-more[hidden] { display: none; }
 
   @media (max-width: 1100px) {
