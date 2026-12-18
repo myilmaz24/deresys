@@ -23,7 +23,7 @@ const { image, imageAlt, eyebrow, title, lead } = Astro.props;
     background: linear-gradient(90deg, #000 0%, rgba(0,0,0,0.85) 35%, rgba(0,0,0,0) 70%);
   }
   .hero__text { position: relative; }
-  .hero__text :global(.phead__lead) { max-width: 46ch; }
+  .hero__text :global(.phead__lead) { max-width: none; }
   @media (max-width: 900px) {
     .hero__img { opacity: 0.45; }
     .hero__shade { background: linear-gradient(180deg, rgba(0,0,0,0.6), #000 100%); }
