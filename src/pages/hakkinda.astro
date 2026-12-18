@@ -2,54 +2,42 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 
-const principles = [
-  { t: 'Kapsamı baştan yazıyoruz.', b: 'Ne yapılacağı, ne teslim edileceği ve neyin kapsam dışı olduğu sözleşme öncesinde netleşir. Proje ortasında kapsam tartışması yaşanmasını kimse istemiyor.' },
-  { t: 'Çıktı üzerinden ilerliyoruz.', b: 'Bir programın sonunda elinizde ölçülmüş bir durum, üzerinde anlaşılmış bir hedef ve ikisi arasındaki adımlar olur. İlerlemeyi bu tablo üzerinden takip edebilirsiniz.' },
+const items = [
+  {
+    h: 'Misyon',
+    p: 'Kurumların siber güvenlik ihtiyacını, teknik gücümüz ve hizmet anlayışımızla karşılıyoruz. Risklerin doğru tespit edilmesi, olayların hızlı yönetilmesi ve güvenlik süreçlerinin sürdürülebilir şekilde işletilmesi için müşterilerimizin yanında çalışıyoruz. Yalnızca ürün sunmuyoruz; ürünü de, süreci de, sonucu da sahipleniyoruz.',
+  },
+  {
+    h: 'Vizyon',
+    p: 'Siber güvenlikte hizmet kalitesi ve teknik derinlikle fark yaratan; kurumların her ölçekte ve her koşulda güvenebileceği, küresel ölçeği hedefleyen, yerli bir güvenlik ortağı olmak.',
+  },
 ];
 ---
-<Base title="Hakkında | DERESYS" description="DERESYS Siber Güvenlik ve Teknoloji Ltd. Şti. — çalışma modeli ve yaklaşım.">
+<Base title="Hakkında | DERESYS" description="DERESYS Siber Güvenlik ve Teknoloji Ltd. Şti. — misyon ve vizyon.">
   <PageHead
     eyebrow="HAKKINDA"
     title="DERESYS hakkında"
-    lead="DERESYS Siber Güvenlik ve Teknoloji Ltd. Şti., kurumların güvenlik olgunluğunu ölçen, SOC yapılarını kuran ve denetleyen, olay müdahale kabiliyeti geliştiren bir danışmanlık şirketidir."
+    lead="Deresys Siber Güvenlik, 2026 yılında Ankara'da kurulmuştur. Kurucusunun 20 yıldan uzun süredir biriktirdiği tecrübeyi, siber güvenlik bakış açısını, doğru ve sürdürülebilir hizmet metodolojilerini ve müşteri memnuniyetini önceleyen hizmet anlayışını kurumlara sunar."
   />
 
   <section class="section">
-    <div class="wrap">
-      <div class="block">
-        <h2 class="h-sm">Nasıl çalışıyoruz</h2>
-        <ul class="prin">
-          {principles.map((p, i) => (
-            <li class="prin__item">
-              <span class="prin__icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-                  <circle cx="11" cy="11" r="10" stroke="currentColor" stroke-width="1.3" opacity="0.35" />
-                  <path d="M6.2 11.3l3.2 3.2 6.4-6.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="round" />
-                </svg>
-              </span>
-              <div class="stack stack-3">
-                <h3 class="subheading">{p.t}</h3>
-                <p class="muted">{p.b}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <div class="wrap stack-16">
+      {items.map((it) => (
+        <div class="block">
+          <h2 class="h-sm">{it.h}</h2>
+          <p class="statement">{it.p}</p>
+        </div>
+      ))}
     </div>
   </section>
 </Base>
 
 <style>
+  .wrap { display: grid; gap: var(--space-16); }
   .block { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-16); align-items: start; }
-  .prin { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-10); }
-  .prin__item { display: grid; grid-template-columns: 22px 1fr; gap: var(--space-5, 20px); align-items: start; }
-  .prin__icon {
-    display: flex;
-    color: var(--color-accent);
-    margin-top: 2px;
-  }
+  .statement { margin: 0; font-size: 1.25rem; line-height: 1.7; color: var(--color-text, inherit); max-width: 60ch; }
   @media (max-width: 900px) {
-    .block { grid-template-columns: 1fr; gap: var(--space-8); }
-    .prin__item { grid-template-columns: 22px 1fr; gap: var(--space-4); }
+    .block { grid-template-columns: 1fr; gap: var(--space-4); }
+    .statement { font-size: 1.125rem; }
   }
 </style>
