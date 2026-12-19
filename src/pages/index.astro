@@ -18,9 +18,9 @@ const slogans = [
 
 // TODO: kaynak doğrulanmadan yayınlanmamalı
 const stats = [
-  { value: 63, text: 'kuruluş geçen yıl önemli bir siber güvenlik olayı yaşadı' },
-  { value: 56, text: 'yapay zekâ destekli saldırılarda bir önceki yıla göre artış' },
-  { value: 25, text: 'kötü niyetli ihlallerin artık çeşitli biçimlerde yapay zekâ içermesi' },
+  { value: 63, text: "Dünya genelinde kuruluşların %63'ü geçen yıl önemli bir siber güvenlik olayı yaşadı." },
+  { value: 56, text: 'Dünya genelinde yapay zekâ tabanlı saldırılar bir önceki yıla göre %56 oranında arttı.' },
+  { value: 25, text: 'Kötü niyetli saldırganlar en az %25 oranında yapay zekâyı kendi metodlarına dahil etti.' },
 ];
 
 const services = [
@@ -86,7 +86,7 @@ const services = [
       <ul class="stats" aria-label="Sektör verileri">
         {stats.map((st) => (
           <li class="stat">
-            <span class="stat__num"><span data-count={st.value}>{st.value}</span>%</span>
+            <span class="stat__num">%<span data-count={st.value}>{st.value}</span></span>
             <span class="stat__txt">{st.text}</span>
           </li>
         ))}
@@ -207,7 +207,7 @@ const services = [
         i = (i + 1) % items.length;
         items[i].classList.add('is-active');
         items[i].removeAttribute('aria-hidden');
-      }, 5200);
+      }, 3600);
     }
 
     // Sayaç + vurgu: görünür olunca tetiklenir
@@ -360,7 +360,7 @@ const services = [
     font-family: var(--font-display); font-size: clamp(40px, 5vw, 64px); line-height: 1;
     letter-spacing: -0.03em; color: var(--color-accent); font-variant-numeric: tabular-nums;
   }
-  .stat__txt { color: var(--text-secondary); font-size: var(--text-body-sm); max-width: 32ch; }
+  .stat__txt { color: var(--text-secondary); font-size: var(--text-body-sm); max-width: 38ch; }
 
   @media (max-width: 900px) {
     .hero__grid { grid-template-columns: 1fr; }
