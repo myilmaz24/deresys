@@ -3,11 +3,25 @@ import Base from '../layouts/Base.astro';
 import emblem from '../assets/emblem-orange.svg?raw';
 import { getCollection } from 'astro:content';
 import { groupBanners } from '../data/services.mjs';
+import { technologies } from '../data/technologies.mjs';
 
 const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 const dateFmt = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const slogans = [
+  'Her Ölçekte İşletmeye, Kurumsal Siber Güvenlik.',
+  'İnsan, Yapay Zekâ ve Teknoloji İçin Daha Akıllı Güvenlik Kararları.',
+  'Daha İyi Anlayın. Daha Hızlı Karar Verin. Daha Güvende Kalın.',
+];
+
+// TODO: kaynak doğrulanmadan yayınlanmamalı
+const stats = [
+  { value: 63, text: 'kuruluş geçen yıl önemli bir siber güvenlik olayı yaşadı' },
+  { value: 56, text: 'yapay zekâ destekli saldırılarda bir önceki yıla göre artış' },
+  { value: 25, text: 'kötü niyetli ihlallerin artık çeşitli biçimlerde yapay zekâ içermesi' },
+];
 
 const services = [
   {
@@ -46,13 +60,37 @@ const services = [
   <section class="hero">
     <div class="hero__mark" aria-hidden="true" set:html={emblem} />
     <div class="wrap hero__inner">
-      <h1 class="display hero__title">Güvenli, akıllı, sürekli</h1>
-      <div class="stack stack-6 hero__body">
-        <p class="lead hero__lead">
-          Deresys Siber Güvenlik, kurumların siber güvenlik yatırımlarını daha etkin ve verimli
-          bir şekilde çalışmasını sağlamayı hedefler ve buna uygun hizmetler üretir.
-        </p>
+      <div class="hero__grid">
+        <div class="hero__text">
+          <span class="eyebrow eyebrow--accent">GÜVENLİ, AKILLI, SÜREKLİ</span>
+          <h1 class="display hero__title">
+            <span class="rotator" data-rotator>
+              {slogans.map((t, i) => (
+                <span class={`rotator__item${i === 0 ? ' is-active' : ''}`} aria-hidden={i === 0 ? undefined : 'true'}>{t}</span>
+              ))}
+            </span>
+          </h1>
+          <p class="lead hero__lead">
+            Deresys Siber Güvenlik, kurumların siber güvenlik yatırımlarını <mark class="hl">daha etkin ve verimli</mark>
+            çalıştırmayı hedefler ve buna uygun hizmetler üretir.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/iletisim">Görüşme talep edin</a>
+          </div>
+        </div>
+        <figure class="hero__figure">
+          <img src="/gorseller/hero-analist.webp" alt="Gece ekranının başında analiz yapan güvenlik uzmanı" width="740" height="493" fetchpriority="high" decoding="async" />
+        </figure>
       </div>
+
+      <ul class="stats" aria-label="Sektör verileri">
+        {stats.map((st) => (
+          <li class="stat">
+            <span class="stat__num"><span data-count={st.value}>{st.value}</span>%</span>
+            <span class="stat__txt">{st.text}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -60,15 +98,17 @@ const services = [
 
   <section class="section">
     <div class="wrap">
-      <div class="grid grid--3">
+      <div class="svc-list">
         {services.map((s) => (
-          <a class="card card--ray" href={s.href}>
-            <img class="card__thumb post-thumb" src={s.thumb} alt={s.thumbAlt} width="480" height="270" loading="lazy" decoding="async" />
-            <span class="eyebrow eyebrow--accent">{s.code}</span>
-            <h2 class="h-sm">{s.title}</h2>
-            <p class="muted small">{s.body}</p>
-            <p class="dim small">{s.note}</p>
-            <span class="card__foot arrow-link">
+          <a class="card card--ray svc" href={s.href}>
+            <img class="svc__thumb post-thumb" src={s.thumb} alt={s.thumbAlt} width="480" height="270" loading="lazy" decoding="async" />
+            <div class="svc__body">
+              <span class="eyebrow eyebrow--accent">{s.code}</span>
+              <h2 class="h-sm">{s.title}</h2>
+              <p class="muted small">{s.body}</p>
+              <p class="dim small">{s.note}</p>
+            </div>
+            <span class="svc__foot arrow-link">
               Ayrıntılar
               <svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5"
@@ -77,6 +117,16 @@ const services = [
             </span>
           </a>
         ))}
+      </div>
+
+      <div class="vendors" aria-label="Destek verdiğimiz teknolojiler">
+        <div class="vendors__track">
+          {[0, 1].map((n) => (
+            <ul class="vendors__row" aria-hidden={n === 1 ? 'true' : undefined}>
+              {technologies.map((t) => <li>{t.name}</li>)}
+            </ul>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -142,6 +192,51 @@ const services = [
       </div>
     </div>
   </section>
+
+  <script>
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Dönen slogan
+    const rot = document.querySelector<HTMLElement>('[data-rotator]');
+    if (rot && !reduce) {
+      const items = Array.from(rot.querySelectorAll<HTMLElement>('.rotator__item'));
+      let i = 0;
+      setInterval(() => {
+        items[i].classList.remove('is-active');
+        items[i].setAttribute('aria-hidden', 'true');
+        i = (i + 1) % items.length;
+        items[i].classList.add('is-active');
+        items[i].removeAttribute('aria-hidden');
+      }, 5200);
+    }
+
+    // Sayaç + vurgu: görünür olunca tetiklenir
+    const stats = document.querySelector('.stats');
+    const hl = document.querySelector('.hl');
+    const run = () => {
+      stats?.classList.add('is-in');
+      hl?.classList.add('is-in');
+      if (reduce) return;
+      stats?.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+        const target = Number(el.dataset.count);
+        const t0 = performance.now();
+        const dur = 1400;
+        const tick = (t: number) => {
+          const k = Math.min(1, (t - t0) / dur);
+          el.textContent = String(Math.round(target * (1 - Math.pow(1 - k, 3))));
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        el.textContent = '0';
+        requestAnimationFrame(tick);
+      });
+    };
+    if ('IntersectionObserver' in window && stats) {
+      const io = new IntersectionObserver((es) => {
+        if (es.some((e) => e.isIntersecting)) { io.disconnect(); run(); }
+      }, { threshold: 0.4 });
+      io.observe(stats);
+    } else run();
+  </script>
 </Base>
 
 <style>
@@ -152,18 +247,133 @@ const services = [
     background-image: radial-gradient(circle at 72% 34%, rgba(255, 68, 0, 0.06), transparent 58%);
   }
   .hero__inner { position: relative; z-index: 1; }
-  .hero__title {
-    margin-top: 0;
-    max-width: none;
-    font-size: clamp(22px, 4.4vw, 44px);
+  /* Hizmetler: alt alta, geniş ve kısa kartlar */
+  .svc-list { display: flex; flex-direction: column; gap: var(--space-4); }
+  .svc {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) auto;
+    gap: var(--space-8);
+    align-items: center;
+    padding: var(--space-4) var(--space-8) var(--space-4) var(--space-4);
   }
-  .hero__body { margin-top: var(--space-8); max-width: none; }
-  .hero__lead {
-    max-width: none;
-    font-size: clamp(18px, 2vw, 24px);
-    line-height: 1.5;
-    text-wrap: balance;
+  .svc__thumb { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .svc__body { display: flex; flex-direction: column; gap: var(--space-2); }
+  .svc__body p { margin: 0; }
+  .svc__foot { white-space: nowrap; }
+  @media (max-width: 900px) {
+    .svc { grid-template-columns: 120px minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4); }
+    .svc__foot { display: none; }
+    .svc__body .dim { display: none; }
   }
+  @media (max-width: 520px) {
+    .svc { grid-template-columns: 1fr; }
+    .svc__thumb { display: none; }
+  }
+
+  /* Üreticiler: gri, kayan yazı */
+  .vendors {
+    margin-top: var(--space-8);
+    overflow: hidden;
+    border-block: 1px solid var(--border-subtle);
+    padding-block: var(--space-4);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .vendors__track { display: flex; width: max-content; animation: vendors-scroll 32s linear infinite; }
+  .vendors:hover .vendors__track { animation-play-state: paused; }
+  .vendors__row { display: flex; flex: none; list-style: none; margin: 0; padding: 0; }
+  .vendors__row li {
+    font-family: var(--font-display);
+    font-weight: var(--weight-semibold);
+    font-size: 20px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    padding-inline: var(--space-8);
+  }
+  .vendors__row li::after { content: '·'; margin-left: calc(var(--space-8) * 2); color: var(--border-strong); }
+  @keyframes vendors-scroll { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .vendors__track { animation: none; width: auto; flex-wrap: wrap; }
+    .vendors__row[aria-hidden] { display: none; }
+    .vendors { -webkit-mask-image: none; mask-image: none; }
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: var(--space-12);
+    align-items: center;
+  }
+  .hero__text { display: flex; flex-direction: column; gap: var(--space-6); align-items: flex-start; }
+  .hero__title { font-size: clamp(26px, 3.4vw, 46px); line-height: 1.12; }
+  .hero__lead { font-size: clamp(16px, 1.5vw, 19px); }
+
+  /* Dönen slogan: tüm metinler aynı hücrede üst üste, yükseklik en uzununa göre sabit */
+  .rotator { display: grid; }
+  .rotator__item {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 600ms ease, transform 600ms ease;
+    pointer-events: none;
+  }
+  .rotator__item.is-active { opacity: 1; transform: none; pointer-events: auto; }
+
+  /* Fosforlu vurgu */
+  .hl {
+    color: #000;
+    background: linear-gradient(var(--color-accent), var(--color-accent)) no-repeat left center / 0% 100%;
+    padding: 0 0.2em;
+    margin: 0 -0.2em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background-size 900ms cubic-bezier(.2,.7,.2,1) 300ms, color 300ms ease 300ms;
+    color: var(--text-primary);
+  }
+  .hl.is-in { background-size: 100% 100%; color: #000; }
+
+  /* Görsel: çerçevesiz, kenarları yumuşakça siyaha eriyen */
+  .hero__figure { position: relative; margin: 0; }
+  .hero__figure img {
+    display: block; width: 100%; height: auto; filter: brightness(.95);
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 0%, #000 45%, #000 85%, transparent 100%),
+      linear-gradient(0deg, transparent 0%, #000 40%, #000 85%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(90deg, transparent 0%, #000 45%, #000 85%, transparent 100%),
+      linear-gradient(0deg, transparent 0%, #000 40%, #000 85%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  /* Rakam şeridi */
+  .stats {
+    list-style: none; margin: var(--space-16) 0 0; padding: var(--space-8) 0 0;
+    border-top: 1px solid var(--border-subtle);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8);
+  }
+  .stat { display: flex; flex-direction: column; gap: var(--space-2); opacity: 0; transform: translateY(12px); transition: opacity 600ms ease, transform 600ms ease; }
+  .stats.is-in .stat { opacity: 1; transform: none; }
+  .stats.is-in .stat:nth-child(2) { transition-delay: 150ms; }
+  .stats.is-in .stat:nth-child(3) { transition-delay: 300ms; }
+  .stat__num {
+    font-family: var(--font-display); font-size: clamp(40px, 5vw, 64px); line-height: 1;
+    letter-spacing: -0.03em; color: var(--color-accent); font-variant-numeric: tabular-nums;
+  }
+  .stat__txt { color: var(--text-secondary); font-size: var(--text-body-sm); max-width: 32ch; }
+
+  @media (max-width: 900px) {
+    .hero__grid { grid-template-columns: 1fr; }
+    .hero__figure { display: none; }
+    .stats { grid-template-columns: 1fr; gap: var(--space-6); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rotator__item, .stat, .hl { transition: none; }
+    .stat { opacity: 1; transform: none; }
+    .hl { background-size: 100% 100%; color: #000; }
+  }
+
+  .hero__lead { max-width: none; line-height: 1.5; }
 
   /* İmza: amblem ışınları sağ kenardan taşarak giriyor */
   .hero__mark {
