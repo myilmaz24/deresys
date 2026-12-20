@@ -333,7 +333,7 @@ const services = [
   .hl.is-in { background-size: 100% 100%; color: #000; }
 
   /* Görsel: çerçevesiz, kenarları yumuşakça siyaha eriyen */
-  .hero__figure { position: relative; margin: 0; }
+  .hero__figure { position: relative; margin: 0; transform: translateX(clamp(-140px, -9vw, -48px)); }
   .hero__figure img {
     display: block; width: 100%; height: auto; filter: brightness(.95);
     -webkit-mask-image:
@@ -364,7 +364,7 @@ const services = [
 
   @media (max-width: 900px) {
     .hero__grid { grid-template-columns: 1fr; }
-    .hero__figure { display: none; }
+    .hero__figure { display: none; transform: none; }
     .stats { grid-template-columns: 1fr; gap: var(--space-6); }
   }
   @media (prefers-reduced-motion: reduce) {
