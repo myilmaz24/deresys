@@ -296,6 +296,10 @@ article.prose, .prose.article { max-width: var(--article-max-width); }
 }
 .article th { font-weight: 600; color: var(--text-primary); }
 .article td { color: var(--text-secondary); }
+@media (max-width: 640px) {
+  .article table { display: block; overflow-x: auto; }
+  .article th, .article td { padding: var(--space-2); min-width: 8.5rem; }
+}
 
 /* ---------- Kartlar ---------- */
 
