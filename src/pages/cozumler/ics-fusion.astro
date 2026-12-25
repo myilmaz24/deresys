@@ -1,0 +1,30 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+
+const service = {
+  "metaTitle": "ICS Fusion — OT ve IoT Güvenliği",
+  "description": "Endüstriyel ve siber-fiziksel ortamlar için varlık görünürlüğü, risk ve uyum platformları.",
+  "eyebrow": "TEKNOLOJİ ÇÖZÜMLERİ",
+  "title": "ICS Fusion",
+  "lead": "OT, ICS ve IoT ortamları için varlık görünürlüğü, risk istihbaratı ve uyum yönetimi.",
+  "componentsTitle": "Ürünler",
+  "components": [
+    {
+      "code": "CORE",
+      "title": "ICSFusion CORE",
+      "body": "Pasif ve aktif varlık keşfi, endüstriyel protokol incelemesi, anomali tespiti, zafiyet ve risk bağlamı. SOC ve SIEM entegrasyonu."
+    },
+    {
+      "code": "SMART",
+      "title": "FusionSMART",
+      "body": "Ajansız, güvenli aktif tarama ile bağlı cihazların keşfi ve profillenmesi; zafiyet, yanlış yapılandırma ve zayıf kimlik doğrulama tespiti."
+    },
+    {
+      "code": "GRC",
+      "title": "FusionGRC",
+      "body": "Siber-fiziksel ortamlar için risk kaydı, kontrol eşleme ve sürekli uyum izleme (IEC 62443, NIS2, ISO 27001)."
+    }
+  ]
+};
+---
+<ServicePage service={service} />

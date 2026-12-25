@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import SupportedTechnologies from '../../components/SupportedTechnologies.astro';
-import { siem, edrNdr, av, soar, tehdit, banners, groupBanners } from '../../data/services.mjs';
+import { solutions } from '../../data/menu.mjs';
 
 const aisoc = {
   eyebrow: 'YENİ · AI SOC',
@@ -10,148 +10,16 @@ const aisoc = {
   body: 'Yapay zekâ destekli, 7/24 human-in-the-loop çalışan bir SOC işletim modeli. L1 triyaj Priam Cyber AI’ın AVA ürünüyle otonom yürütülür; doğrulama, müdahale ve karar yetkisi Deresys ekibinde kalır.',
   href: '/cozumler/ai-soc',
 };
-
-// Banner görseli olan hizmetler listede thumbnail olarak da gösterilir.
-// Görsel yolu ve alt metni services.mjs'ten gelir; başka hizmete banner eklenince
-// ilgili satıra thumb: x.thumb, thumbAlt: x.imageAlt eklemek yeterli.
-const groups = [
-  {
-    id: 'danismanlik',
-    banner: groupBanners.danismanlik,
-    eyebrow: 'DANIŞMANLIK HİZMETLERİ',
-    title: 'Danışmanlık Hizmetleri',
-    intro: 'Kurumunuzun güvenlik yapısını değerlendirir, hazırlar ve yönetişimini üstleniriz.',
-    lines: [
-      {
-        code: 'OM',
-        title: 'Olay Müdahalesi',
-        body: 'Hazırlık projesi, masabaşı tatbikat ve müdahale hattıyla ekibinizin olay anında ne yapacağını önceden bilmesini sağlarız.',
-        fit: 'Şu durumda uygun: bir olay planınız var ama hiç denenmedi; ya da ekipte müdahale deneyimi sınırlı ve bunu olay anında keşfetmek istemiyorsunuz.',
-        href: '/cozumler/olay-mudahalesi',
-        thumb: banners.olayMudahalesi.thumb,
-        thumbAlt: banners.olayMudahalesi.imageAlt,
-      },
-      {
-        code: 'vCISO',
-        title: 'vCISO',
-        body: 'İhtiyacınıza göre üç modelde çalışırız: şirketinizin fiilen CISO’su gibi görev alırız, mevcut ekibinize ikinci göz sağlarız ya da doğrudan yönetim kurulunuza brifing veririz.',
-        fit: 'Şu durumda uygun: tam zamanlı bir CISO’ya bütçeniz yok, ama SPK, BDDK, Siber Güvenlik Kanunu veya EPDK gibi bir düzenleme sizi bilgi güvenliğinden üst yönetim seviyesinde sorumlu tutuyor.',
-        href: '/cozumler/vciso',
-        thumb: banners.vciso.thumb,
-        thumbAlt: banners.vciso.imageAlt,
-      },
-      {
-        code: 'OP',
-        title: 'Siber Güvenlik Olgunluk Programı',
-        body: 'Güvenlik kontrollerinizin mevcut durumunu ölçer, puanlar ve önceliklendirilmiş bir iyileştirme planı üretiriz.',
-        fit: 'Şu durumda uygun: yatırım yapılmış ama bütünsel resim yok; ya da yönetime mevcut durumu ve gidilecek yeri ölçülebilir biçimde anlatmanız gerekiyor.',
-        href: '/cozumler/olgunluk-programi',
-        thumb: banners.olgunluk.thumb,
-        thumbAlt: banners.olgunluk.imageAlt,
-      },
-      {
-        code: 'SOC',
-        title: 'SOC Danışmanlığı',
-        body: 'SOC kurmayı planlıyorsanız kurulum danışmanlığıyla, mevcut bir SOC/MSSP’niz varsa bağımsız etkinlik denetimiyle, SOC bütçeniz yoksa periyodik sağlık kontrolüyle yanınızda oluruz.',
-        fit: 'Şu durumda uygun: SOC kurmayı planlıyorsunuz, mevcut bir SOC/MSSP’nin ürettiği tespitlerin kapsamını bağımsız bir gözle görmek istiyorsunuz ya da SOC bütçeniz yokken periyodik bir sağlık kontrolü arıyorsunuz.',
-        href: '/cozumler/soc-danismanligi',
-        thumb: banners.socDanismanligi.thumb,
-        thumbAlt: banners.socDanismanligi.imageAlt,
-      },
-      {
-        code: 'TH',
-        title: 'Tehdit Avcılığı ve Compromise Assessment',
-        body: 'Mevcut kontrollerin yakalamadığı aktif ya da geçmiş bir ihlalin izini adli veri toplama ve hipotez bazlı aramayla ararız.',
-        fit: 'Şu durumda uygun: ortamınızda bir ihlal olup olmadığını kanıta dayalı olarak doğrulamak ya da tespit kapsamınızı proaktif aramalarla sınamak istiyorsunuz.',
-        href: '/cozumler/tehdit-avciligi-compromise-assessment',
-        thumb: tehdit.thumb,
-        thumbAlt: tehdit.imageAlt,
-      },
-    ],
-  },
-  {
-    id: 'operasyonel',
-    banner: groupBanners.operasyonel,
-    eyebrow: 'OPERASYONEL HİZMETLER',
-    title: 'Operasyonel Hizmetler',
-    intro: 'Güvenlik çözümlerinizin gün geçtikçe sağlıklı ve güncel kalmasını sürekli hâle getiririz.',
-    lines: [
-      {
-        code: 'MSS',
-        title: 'MSS — Güvenlik Teknolojileri Yönetim ve Takip Hizmeti',
-        body: 'Splunk ve IBM QRadar gibi SIEM ortamlarınızı periyodik olarak kontrol eder, işletimsel sağlığını ve MITRE ATT&CK’e göre tespit kapsamını düzenli raporlarla size sunarız.',
-        fit: 'Şu durumda uygun: kurumsal bir SIEM’e yatırım yaptınız ama bunu sürekli sağlıklı tutacak uzmanlık kapasiteniz sınırlı; ya da hizmet aldığınız bir MSSP’nin ürettiği tespitlerin kapsamını bağımsız bir gözle görmek istiyorsunuz.',
-        href: '/cozumler/mss',
-      },
-      {
-        code: 'SIEM',
-        title: 'SIEM Kurulum, İşletim ve Kural Geliştirme',
-        body: 'Kurumsal SIEM platformunuzu kurar, sağlıklı ve güncel tutar, tespit kurallarınızı MITRE ATT&CK kapsamına göre geliştiririz.',
-        fit: 'Şu durumda uygun: SIEM kullanıyorsunuz ya da kurmaya karar verdiniz, ama platformu işletecek ve kural içeriğini geliştirecek uzmanlık kapasiteniz sınırlı.',
-        href: '/cozumler/siem',
-        thumb: siem.thumb,
-        thumbAlt: siem.imageAlt,
-      },
-      {
-        code: 'EDR',
-        title: 'EDR / NDR Kurulum ve İşletim',
-        body: 'Uç nokta ve ağ tespit platformlarınızı devreye alır, politika ve kapsamını yönetir, tespit kalitesini ayarlarız.',
-        fit: 'Şu durumda uygun: EDR veya NDR yatırımınız var ama konsolu ve kapsamı sürekli yönetecek ayrılmış bir ekibiniz yok.',
-        href: '/cozumler/edr-ndr',
-        thumb: edrNdr.thumb,
-        thumbAlt: edrNdr.imageAlt,
-      },
-      {
-        code: 'AV',
-        title: 'Uç Nokta Koruma Kurulum, Bakım ve İşletim',
-        body: 'Kurumsal antivirüs platformunuzun kurulumunu, sürüm ve güncelleme bakımını, politika ve koruma kapsamı işletimini yaparız.',
-        fit: 'Şu durumda uygun: uç nokta koruma ürününüzü sürekli güncel ve eksiksiz kapsamda tutacak bir ekibiniz yok ya da destek süresi dolan sürümler kullanıyorsunuz.',
-        href: '/cozumler/av-uc-nokta-koruma',
-        thumb: av.thumb,
-        thumbAlt: av.imageAlt,
-      },
-      {
-        code: 'SOAR',
-        title: 'SOAR ve Güvenlik Otomasyonu',
-        body: 'Tekrarlayan güvenlik operasyon işlerini playbook’lara dönüştürür, SOAR platformunu kurar ve işletiriz.',
-        fit: 'Şu durumda uygun: ekibiniz phishing analizi, IOC zenginleştirme ve ticket yönetimi gibi tekrarlayan işlere çok zaman harcıyor.',
-        href: '/cozumler/soar-otomasyon',
-        thumb: soar.thumb,
-        thumbAlt: soar.imageAlt,
-      },
-    ],
-  },
-  {
-    id: 'akademi',
-    banner: groupBanners.akademi,
-    eyebrow: 'SİBER GÜVENLİK AKADEMİSİ',
-    title: 'Siber Güvenlik Akademisi',
-    intro: 'Ekibinizi olay müdahalesinde uygulamalı eğitimle hazırlarız.',
-    lines: [
-      {
-        code: 'OM-1',
-        title: 'Olay Müdahale Eğitimi',
-        body: 'Bilgi işlem ve güvenlik ekibiniz için 3 günlük, laboratuvar ağırlıklı uygulamalı eğitim; delil bozmadan hareket etme, doğru sırayla toplama, zaman çizelgesi çıkarma ve raporlama.',
-        fit: 'Şu durumda uygun: ekibinizin olay anında ilk 60 dakikada ne yapacağını netleştirmek istiyorsunuz; adli inceleme deneyimi aranmaz.',
-        href: '/cozumler/olay-mudahale-egitimi',
-      },
-    ],
-  },
-];
 ---
 <Base
-  title="Hizmetler — Siber Güvenlik Danışmanlık Hizmetleri | DERESYS"
-  description="AI SOC, danışmanlık hizmetleri, operasyonel hizmetler ve siber güvenlik akademisi: olay müdahalesi, vCISO, olgunluk programı, MSS, SIEM, EDR/NDR, uç nokta koruma, SOAR, tehdit avcılığı ve olay müdahale eğitimi."
+  title="Çözümler — Siber Güvenlik Hizmet ve Çözümleri | DERESYS"
+  description="Danışmanlık hizmetleri, mühendislik hizmetleri, siber güvenlik özel servisleri ve teknoloji çözümleri."
 >
   <PageHead
-    eyebrow="HİZMETLER"
-    title="Siber güvenlik danışmanlık hizmetleri"
-    lead="Hizmetlerimizi üç başlıkta topluyoruz: danışmanlık hizmetleri, operasyonel hizmetler ve siber güvenlik akademisi. Her biri ayrı alınabilir, birlikte alındığında da birbirini tekrar etmez."
-  >
-    <p class="muted prose lead-follow">
-      Bir kategoriye tıklayınca o başlığın altındaki hizmetler açılır.
-    </p>
-  </PageHead>
+    eyebrow="ÇÖZÜMLER"
+    title="Siber güvenlik çözümleri"
+    lead="Çözümlerimizi dört başlıkta topluyoruz: danışmanlık hizmetleri, mühendislik hizmetleri, siber güvenlik özel servisleri ve teknoloji çözümleri."
+  />
 
   <section class="section section--tight">
     <div class="wrap">
@@ -174,93 +42,48 @@ const groups = [
   <hr class="rule" />
 
   <section class="section">
-    <div class="wrap">
-      <div class="categories" data-categories>
-        {groups.map((g, i) => (
-          <div class="category" data-id={g.id}>
-            <button
-              type="button"
-              class="category__header"
-              id={`tab-${g.id}`}
-              aria-expanded="false"
-              aria-controls={`panel-${g.id}`}
-            >
-              <img class="category__img" src={g.banner.thumb} alt={g.banner.imageAlt} width="480" height="270" loading="lazy" decoding="async" />
-              <span class="category__label">
-                <span class="eyebrow eyebrow--accent">{g.eyebrow}</span>
-                <h2 class="h-sm">{g.title}</h2>
-                <p class="muted small category__intro">{g.intro}</p>
-              </span>
-              <span class="category__toggle">
-                <span class="category__toggle-open">Detayları gör</span>
-                <span class="category__toggle-close">Kapat</span>
-                <svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path d="M3 5.5 7 9l4-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
-                </svg>
-              </span>
-            </button>
-
-            <div class="category__panel" id={`panel-${g.id}`} role="region" aria-labelledby={`tab-${g.id}`} hidden={i !== 0 ? true : undefined}>
-              <div class="stack stack-4">
-                {g.lines.map((l) => (
-                  <a class="line card--ray" href={l.href}>
-                    <div class="line__top">
-                      <span class="eyebrow eyebrow--accent">{l.code}</span>
-                      <span class="arrow-link">
-                        Ayrıntılar
-                        <svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                          <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
-                        </svg>
-                      </span>
-                    </div>
-                    {l.thumb && (
-                      <img class="line__thumb post-thumb" src={l.thumb} alt={l.thumbAlt} width="480" height="270" loading="lazy" decoding="async" />
-                    )}
-                    <h3 class="subheading">{l.title}</h3>
-                    <p class="muted">{l.body}</p>
-                    <p class="dim small">{l.fit}</p>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+    <div class="wrap stack stack-12">
+      {solutions.map((g) => (
+        <div class="group" id={g.id}>
+          <h2 class="h-sm group__title">{g.title}</h2>
+          {g.id === 'teknoloji' && <p class="dim small">Ürün tedariki, danışmanlık hizmetlerimizden ayrı yürüyen bir iş koludur.</p>}
+          <ul class="grid">
+            {g.items.map((it) => it.points ? (
+              <li class="tile" id={it.id}>
+                <h3 class="subheading">{it.title}</h3>
+                <span class="eyebrow eyebrow--accent">{it.sub}</span>
+                <ul class="tile__points muted small">
+                  {it.points.map((t) => <li>{t}</li>)}
+                </ul>
+                <span class="tile__more">
+                  {it.detail && <a href={it.detail.href}>{it.detail.label}</a>}
+                  {it.site && <a href={`https://${it.site}`} target="_blank" rel="noopener noreferrer">{it.site}</a>}
+                  <a href="/iletisim">Bilgi alın</a>
+                </span>
+              </li>
+            ) : (
+              <li class="tile">
+                <a class="tile__main" href={it.href}>
+                  <span class="subheading">{it.title}</span>
+                  <span class="muted small">{it.sub}</span>
+                </a>
+                {it.more && (
+                  <span class="tile__more">
+                    {it.more.map((m) => <a href={m.href}>{m.label}</a>)}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   </section>
 
   <SupportedTechnologies />
 </Base>
 
-<script>
-  const root = document.querySelector('[data-categories]');
-  if (root) {
-    const cats = Array.from(root.querySelectorAll('.category'));
-
-    function setOpen(cat, open) {
-      const btn = cat.querySelector('.category__header');
-      const panel = cat.querySelector('.category__panel');
-      cat.classList.toggle('is-open', open);
-      btn.setAttribute('aria-expanded', String(open));
-      panel.hidden = !open;
-    }
-
-    // Başlangıçta ilk kategori açık, diğerleri kapalı (öntanımlı hidden'larla eşleştir).
-    cats.forEach((cat, i) => setOpen(cat, i === 0));
-
-    cats.forEach((cat) => {
-      const btn = cat.querySelector('.category__header');
-      btn.addEventListener('click', () => {
-        const willOpen = !cat.classList.contains('is-open');
-        cats.forEach((c) => setOpen(c, c === cat && willOpen));
-      });
-    });
-  }
-</script>
-
 <style>
-  .lead-follow { margin-top: var(--space-4); }
-
   /* AISOC öne çıkan kart */
   .aisoc {
     position: relative;
@@ -282,102 +105,22 @@ const groups = [
   .aisoc__body { margin-top: var(--space-3); }
   .aisoc__go { flex-shrink: 0; }
 
-  /* Kategori kartları — tıklayınca yana doğru genişler */
-  .categories {
-    display: flex;
-    align-items: stretch;
-    gap: var(--space-6);
+  .group { display: flex; flex-direction: column; gap: var(--space-4); }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--grid-gap); }
+  .tile {
+    display: flex; flex-direction: column; gap: var(--space-3);
+    background: var(--bg-surface-1); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card); padding: var(--space-6);
   }
-
-  .category {
-    flex: 1 1 0;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    background: var(--bg-surface-1);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-card);
-    overflow: hidden;
-    transition: flex-grow 220ms ease, border-color 140ms ease;
-  }
-  .category.is-open { flex-grow: 2.6; border-color: var(--border-strong); }
-
-  .category__header {
-    all: unset;
-    box-sizing: border-box;
-    width: 100%;
-    cursor: pointer;
-    padding: var(--card-padding);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-  .category__header:hover { background: var(--bg-surface-2); }
-  .category__header:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
-
-  .category__img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border-radius: var(--radius-card);
-    border: 1px solid var(--border-subtle);
-  }
-  .category__label { display: flex; flex-direction: column; gap: var(--space-2); }
-  .category__intro { max-width: none; }
-
-  .category__toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    font-size: var(--text-body-sm);
-    color: var(--color-accent);
-  }
-  .category__toggle .chev { transition: transform 140ms ease; }
-  .category__toggle-close { display: none; }
-  .category.is-open .category__toggle-open { display: none; }
-  .category.is-open .category__toggle-close { display: inline; }
-  .category.is-open .category__toggle .chev { transform: rotate(-90deg); }
-
-  .category__panel {
-    padding: 0 var(--card-padding) var(--card-padding);
-  }
-
-  .line {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    background: var(--bg-surface-2);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-card);
-    padding: var(--space-6);
-    text-decoration: none;
-    color: inherit;
-    transition: background-color 140ms ease, border-color 140ms ease;
-  }
-  a.line:hover { background: var(--bg-surface-1); border-color: var(--border-strong); }
-  .line__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
-  .line__thumb { width: 100%; max-width: 320px; height: auto; aspect-ratio: 16 / 9; }
-
-  .card--ray::before {
-    content: "";
-    position: absolute;
-    top: -1px;
-    left: var(--space-8);
-    width: 40px;
-    height: 2px;
-    background: var(--color-accent);
-    opacity: 0;
-    transition: opacity 140ms ease, width 140ms ease;
-  }
-  a.card--ray:hover::before { opacity: 1; width: 72px; }
+  .tile__points { margin: 0; padding-left: 1.1em; display: grid; gap: var(--space-2); }
+  .tile__more { margin-top: auto; }
+  .tile:target { border-color: var(--color-accent); }
+  .tile:hover { border-color: var(--color-accent); }
+  .tile__main { display: flex; flex-direction: column; gap: var(--space-2); text-decoration: none; }
+  .tile__more { display: flex; flex-wrap: wrap; gap: var(--space-3); font-size: var(--text-body-sm); color: var(--text-secondary); }
 
   @media (max-width: 900px) {
     .aisoc { padding: var(--space-8) var(--space-6); }
-
-    /* Dar ekranda yana açılma yerine klasik akordeon: kategoriler alt alta, tam genişlikte açılır. */
-    .categories { flex-direction: column; }
-    .category, .category.is-open { flex-grow: 0; }
+    .grid { grid-template-columns: 1fr; }
   }
 </style>

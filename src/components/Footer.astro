@@ -1,5 +1,6 @@
 ---
 import emblem from '../assets/emblem-orange.svg?raw';
+import { solutions } from '../data/menu.mjs';
 const year = new Date().getFullYear();
 ---
 <footer class="foot">
@@ -11,27 +12,14 @@ const year = new Date().getFullYear();
       </div>
 
       <div class="foot__cols">
-        <div>
-          <h2 class="foot__head">Danışmanlık Hizmetleri</h2>
-          <ul>
-            <li><a href="/cozumler/olay-mudahalesi">Olay Müdahalesi</a></li>
-            <li><a href="/cozumler/vciso">vCISO</a></li>
-            <li><a href="/cozumler/olgunluk-programi">Olgunluk Programı</a></li>
-            <li><a href="/cozumler/tehdit-avciligi-compromise-assessment">Tehdit Avcılığı ve Compromise Assessment</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="foot__head">Operasyonel · Akademi</h2>
-          <ul>
-            <li><a href="/cozumler/ai-soc">AI SOC</a></li>
-            <li><a href="/cozumler/mss">MSS</a></li>
-            <li><a href="/cozumler/siem">SIEM</a></li>
-            <li><a href="/cozumler/edr-ndr">EDR / NDR</a></li>
-            <li><a href="/cozumler/av-uc-nokta-koruma">Uç Nokta Koruma</a></li>
-            <li><a href="/cozumler/soar-otomasyon">SOAR ve Otomasyon</a></li>
-            <li><a href="/cozumler/olay-mudahale-egitimi">Olay Müdahale Eğitimi</a></li>
-          </ul>
-        </div>
+        {solutions.map((g) => (
+          <div>
+            <h2 class="foot__head">{g.title}</h2>
+            <ul>
+              {g.items.map((it) => <li><a href={it.href}>{it.title}</a></li>)}
+            </ul>
+          </div>
+        ))}
         <div>
           <h2 class="foot__head">Şirket</h2>
           <ul>
@@ -63,8 +51,8 @@ const year = new Date().getFullYear();
   }
   .foot__top {
     display: grid;
-    grid-template-columns: 1fr 3fr;
-    gap: var(--space-16);
+    grid-template-columns: 1fr 5fr;
+    gap: var(--space-8);
     padding-bottom: var(--space-12);
   }
   .foot__emblem :global(svg) { height: 34px; width: auto; }
@@ -77,7 +65,7 @@ const year = new Date().getFullYear();
   }
   .foot__cols {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: var(--space-8);
   }
   .foot__head {

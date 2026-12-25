@@ -1,10 +1,11 @@
 ---
 import emblem from '../assets/emblem-orange.svg?raw';
 import wordmark from '../assets/word-dark.svg?raw';
+import { solutions } from '../data/menu.mjs';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
-  { href: '/cozumler', label: 'Hizmetler' },
+  { href: '/cozumler', label: 'Çözümler', mega: true },
   { href: '/hakkinda', label: 'Hakkında' },
   { href: '/blog', label: 'Blog' },
   { href: '/iletisim', label: 'İletişim' },
@@ -30,9 +31,42 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     <nav id="nav-menu" class="nav__menu" aria-label="Ana menü">
       <ul class="nav__list">
         {links.map((l) => (
-          <li>
+          <li class:list={{ 'has-mega': l.mega }}>
             <a href={l.href} class:list={['nav__link', { 'is-active': isActive(l.href) }]}
                aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
+            {l.mega && (
+              <>
+                <button type="button" class="mega__toggle" aria-expanded="false" aria-controls="mega-panel" aria-label="Çözümler alt menüsü">
+                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5.5 7 9l4-3.5" stroke="currentColor" stroke-width="1.6" /></svg>
+                </button>
+                <div class="mega" id="mega-panel">
+                  <div class="wrap">
+                    <div class="mega__grid">
+                      {solutions.map((g) => (
+                        <div class="mega__col">
+                          <a class="mega__head" href={`/cozumler#${g.id}`}>{g.title}</a>
+                          <ul>
+                            {g.items.map((it) => (
+                              <li>
+                                <a class="mega__item" href={it.href}>
+                                  <span class="mega__title">{it.title}</span>
+                                  {it.sub && <span class="mega__sub">{it.sub}</span>}
+                                </a>
+                                {it.more && (
+                                  <span class="mega__more">
+                                    {it.more.map((m) => <a href={m.href}>{m.label}</a>)}
+                                  </span>
+                                )}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </>
+            )}
           </li>
         ))}
       </ul>
@@ -162,6 +196,61 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     .nav__ctas { flex-direction: column; align-items: stretch; gap: var(--space-3); }
     .nav__cta { justify-content: center; }
   }
+  /* Çözümler mega menüsü */
+  .mega__toggle {
+    background: transparent; border: 0; padding: 6px 2px; margin-left: 2px;
+    color: var(--text-muted); cursor: pointer; vertical-align: middle;
+  }
+  .mega__toggle svg { display: inline-block; transition: transform 140ms ease; }
+  .mega__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .mega ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+  .mega__head {
+    display: block; min-height: 3.2em; margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3); border-bottom: 1px solid var(--border-subtle);
+    font-family: var(--font-mono); font-size: var(--text-eyebrow); letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase; color: var(--text-primary); text-decoration: none;
+  }
+  .mega__item { display: block; text-decoration: none; }
+  .mega__title {
+    display: block; font-size: var(--text-body-sm); font-weight: var(--weight-semibold);
+    line-height: 1.35; color: var(--color-accent);
+  }
+  .mega__sub { display: block; font-size: 13px; line-height: 1.4; color: var(--text-secondary); margin-top: 2px; }
+  .mega__item:hover .mega__title, .mega__item:hover .mega__sub { color: var(--text-primary); }
+  .mega__more { display: flex; flex-wrap: wrap; gap: 4px var(--space-3); margin-top: 4px; }
+  .mega__more a { font-size: 13px; color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; }
+  .mega__more a:hover { color: var(--color-accent); }
+  .mega__head:hover { color: var(--color-accent); }
+
+  @media (min-width: 901px) {
+    .has-mega { display: flex; align-items: center; min-height: var(--nav-height); }
+    .mega {
+      position: absolute; left: 0; right: 0; top: 100%;
+      background: var(--bg-surface-1);
+      border-bottom: 1px solid var(--color-accent);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+      max-height: calc(100vh - var(--nav-height)); overflow-y: auto;
+      visibility: hidden; opacity: 0;
+      transition: opacity 140ms ease, visibility 0s linear 160ms;
+    }
+    .has-mega:hover .mega, .has-mega.is-open .mega {
+      visibility: visible; opacity: 1; transition: opacity 140ms ease;
+    }
+    .has-mega.is-dismissed .mega { visibility: hidden; opacity: 0; }
+    .mega__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-8); padding-block: var(--space-8); }
+  }
+
+  @media (max-width: 900px) {
+    .has-mega { display: flex; flex-wrap: wrap; align-items: center; }
+    .has-mega > .nav__link { flex: 1; }
+    .mega__toggle { padding: var(--space-4); color: var(--text-primary); }
+    .mega { display: none; width: 100%; }
+    .has-mega.is-open .mega { display: block; }
+    .mega :global(.wrap), .mega .wrap { padding: 0; }
+    .mega__grid { display: grid; gap: var(--space-8); padding-bottom: var(--space-6); }
+    .mega__head { min-height: 0; }
+    .nav__list .mega li { border-top: 0; }
+  }
 </style>
 
 <script>
@@ -172,4 +261,25 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
   });
+
+  // Çözümler menüsü: üzerine gelince CSS açar; ok düğmesi dokunmatik ve klavye içindir.
+  const mega = document.querySelector('.has-mega');
+  const megaBtn = mega?.querySelector('.mega__toggle');
+  const setMega = (open) => {
+    mega.classList.toggle('is-open', open);
+    megaBtn.setAttribute('aria-expanded', String(open));
+  };
+  if (mega && megaBtn) {
+    megaBtn.addEventListener('click', () => {
+      mega.classList.remove('is-dismissed');
+      setMega(!mega.classList.contains('is-open'));
+    });
+    mega.addEventListener('mouseleave', () => { mega.classList.remove('is-dismissed'); setMega(false); });
+    mega.addEventListener('focusout', (e) => { if (!mega.contains(e.relatedTarget)) setMega(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      setMega(false);
+      mega.classList.add('is-dismissed');
+    });
+  }
 </script>

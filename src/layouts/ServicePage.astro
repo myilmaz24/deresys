@@ -1,6 +1,7 @@
 ---
 import Base from './Base.astro';
 import HeroBanner from '../components/HeroBanner.astro';
+import PageHead from '../components/PageHead.astro';
 import Cta from '../components/Cta.astro';
 import SupportedTechnologies from '../components/SupportedTechnologies.astro';
 
@@ -8,7 +9,9 @@ const { service } = Astro.props;
 const { metaTitle, description, eyebrow, title, lead, componentsTitle, components, outputs, fit, note, image, imageAlt, figure } = service;
 ---
 <Base title={`${metaTitle} | DERESYS`} description={description} image={image}>
-  <HeroBanner image={image} imageAlt={imageAlt} eyebrow={eyebrow} title={title} lead={lead} />
+  {image
+    ? <HeroBanner image={image} imageAlt={imageAlt} eyebrow={eyebrow} title={title} lead={lead} />
+    : <PageHead eyebrow={eyebrow} title={title} lead={lead} />}
 
   <section class="section">
     <div class="wrap stack stack-12">

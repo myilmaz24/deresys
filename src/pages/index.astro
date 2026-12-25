@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import emblem from '../assets/emblem-orange.svg?raw';
 import { getCollection } from 'astro:content';
-import { groupBanners } from '../data/services.mjs';
+import { groupBanners, tehdit, edrNdr } from '../data/services.mjs';
 import { technologies } from '../data/technologies.mjs';
 
 const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
@@ -30,32 +30,41 @@ const services = [
     thumbAlt: groupBanners.danismanlik.imageAlt,
     title: 'Danışmanlık Hizmetleri',
     body: 'Güvenlik olgunluğunuzu ölçer, olay müdahale hazırlığınızı kurar ve vCISO olarak bilgi güvenliği yönetişimini üstleniriz.',
-    note: 'Olay Müdahalesi, vCISO, Olgunluk Programı, SOC Danışmanlığı ile Tehdit Avcılığı ve Compromise Assessment bu başlık altında.',
+    note: 'Olay müdahale hazırlığı, strateji ve yol haritası, SOC, vCISO, yapay zekâ güvenliği ve YZ SOC danışmanlığı.',
     href: '/cozumler#danismanlik',
   },
   {
-    code: 'OH',
+    code: 'MH',
     thumb: groupBanners.operasyonel.thumb,
     thumbAlt: groupBanners.operasyonel.imageAlt,
-    title: 'Operasyonel Hizmetler',
-    body: 'SIEM, EDR/NDR, uç nokta koruma ve SOAR platformlarınızın kurulumunu, işletimsel sağlığını ve tespit kapsamını sürekli hâle getiririz.',
-    note: 'MSS, SIEM, EDR/NDR, Uç Nokta Koruma ve SOAR bu başlık altında.',
-    href: '/cozumler#operasyonel',
+    title: 'Mühendislik Hizmetleri',
+    body: 'Güvenlik platformlarınızı kurar, entegre eder, işletir ve tespit kapsamınızı testle doğrularız.',
+    note: 'SIEM / SOAR, tespit ve algılama, SOC kurulum ve entegrasyon, tespit ve müdahale hizmetleri.',
+    href: '/cozumler#muhendislik',
   },
   {
-    code: 'SGA',
-    thumb: groupBanners.akademi.thumb,
-    thumbAlt: groupBanners.akademi.imageAlt,
-    title: 'Siber Güvenlik Akademisi',
-    body: 'Bilgi işlem ve güvenlik ekibinizi olay müdahalesinde uygulamalı, laboratuvar ağırlıklı eğitimle hazırlarız.',
-    note: 'Olay Müdahale Eğitimi bu başlık altında.',
-    href: '/cozumler#akademi',
+    code: 'ÖS',
+    thumb: tehdit.thumb,
+    thumbAlt: tehdit.imageAlt,
+    title: 'Siber Güvenlik Özel Servisleri',
+    body: 'İhlal izini arar, tehdit avlar ve olay müdahalesinde yanınızda oluruz.',
+    note: 'Compromise Assessment, Incident Response ve Threat Hunting.',
+    href: '/cozumler#ozel',
+  },
+  {
+    code: 'TÇ',
+    thumb: edrNdr.thumb,
+    thumbAlt: edrNdr.imageAlt,
+    title: 'Teknoloji Çözümleri',
+    body: 'Danışmanlıktan ayrı yürüyen iş kolumuzda üçüncü taraf siber güvenlik çözümleri.',
+    note: 'Apire, Binalyze AIR, CyberFortress, ICS Fusion, OctoXLabs, OSM ve Priam AVA.',
+    href: '/cozumler#teknoloji',
   },
 ];
 ---
 <Base
   title="DERESYS — Siber Güvenlik Danışmanlığı"
-  description="Danışmanlık hizmetleri, operasyonel hizmetler ve siber güvenlik akademisi ile siber güvenlik yapınızı değerlendirir ve geliştiririz."
+  description="Danışmanlık, mühendislik ve özel güvenlik servisleriyle siber güvenlik yapınızı değerlendirir ve geliştiririz."
 >
   <section class="hero">
     <div class="hero__mark" aria-hidden="true" set:html={emblem} />

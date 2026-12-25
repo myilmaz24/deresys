@@ -1,0 +1,36 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+
+const service = {
+  "metaTitle": "Siber Tespit ve Algılama (Detection Engineering)",
+  "description": "Tespit kurallarının değerlendirilmesi, geliştirilmesi, testle doğrulanması ve iyileştirilmesi.",
+  "eyebrow": "MÜHENDİSLİK HİZMETLERİ",
+  "title": "Siber tespit ve algılama",
+  "lead": "Test edilmemiş kuralı çalışmayan kural sayarız. Tespit kurallarınızı öncelikli saldırı tekniklerine göre yazar, kontrollü testle doğrular ve sonucu kanıtıyla raporlarız.",
+  "componentsTitle": "Hizmet bileşenleri",
+  "components": [
+    {
+      "code": "1",
+      "title": "Assessment",
+      "body": "Mevcut kuralların MITRE ATT&CK’e eşlenmesi, öncelikli teknik listesi, log kaynaklarında parsing kontrolü ve ilk test turu."
+    },
+    {
+      "code": "2",
+      "title": "Development",
+      "body": "Öncelikli senaryolardan başlayarak kural yazımı, playbook eşlemesi ve kabul testleri."
+    },
+    {
+      "code": "3",
+      "title": "Validation",
+      "body": "Onaylı test penceresinde kontrollü testler; sonuç, gecikme ve alarm kalitesinin puanlanması."
+    },
+    {
+      "code": "4",
+      "title": "Optimization",
+      "body": "Yanlış pozitif oranı, alarm hacmi ve analist yükünün izlenmesi; eşik ve istisna iyileştirmesi, değişen kuralın yeniden testi."
+    }
+  ],
+  "note": "Hizmet tam görünürlük ya da sıfır ihlal vaat etmez; kapsama yalnızca test edilebilen teknikler için raporlanır."
+};
+---
+<ServicePage service={service} />

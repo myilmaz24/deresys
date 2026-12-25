@@ -1,0 +1,41 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+
+const service = {
+  "metaTitle": "Yapay Zekâ Güvenlik Danışmanlığı",
+  "description": "Makine öğrenmesi ve LLM tabanlı sistemlerin yönetişim, risk ve güvenlik değerlendirmesi.",
+  "eyebrow": "DANIŞMANLIK HİZMETLERİ",
+  "title": "Yapay zekâ güvenlik danışmanlığı",
+  "lead": "Klasik makine öğrenmesi modellerinizin ve LLM tabanlı uygulamalarınızın yönetişim, risk ve güvenlik durumunu değerlendiririz.",
+  "componentsTitle": "Hizmet kapsamı",
+  "components": [
+    {
+      "code": "H1",
+      "title": "Yönetişim ve risk değerlendirmesi",
+      "body": "Yönetişim kontrollerinin değerlendirilmesi, risk ve etki değerlendirmesi."
+    },
+    {
+      "code": "H2",
+      "title": "Mimari, veri ve model incelemesi",
+      "body": "Mimari, veri ve model kontrolleri; LLM uygulamalarında RAG ve ajan yetkileri."
+    },
+    {
+      "code": "H3",
+      "title": "Sızma testi",
+      "body": "Altyapı, API, kimlik doğrulama ve sır yönetimi; LLM uygulamalarında enjeksiyon testleri. Deresys denetiminde alt yüklenici ile yürütülür."
+    },
+    {
+      "code": "H4",
+      "title": "Red team",
+      "body": "Senaryo tabanlı prompt injection, jailbreak, veri çıkarma, ajan yetki aşımı ve adversarial girdi testleri."
+    },
+    {
+      "code": "H5",
+      "title": "Eşleme ve raporlama",
+      "body": "Bulguların MITRE ATLAS ve OWASP ile eşlenmesi, rapor, aksiyon planı ve değerlendirme toplantısı."
+    }
+  ],
+  "note": "Hizmet bir sertifikasyon denetimi ya da hukuki görüş değildir. Bulguların düzeltilmesi kapsam dışıdır; düzeltme önerisi sunulur."
+};
+---
+<ServicePage service={service} />
