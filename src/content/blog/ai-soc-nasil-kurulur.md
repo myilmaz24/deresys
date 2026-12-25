@@ -86,7 +86,7 @@ SOC agent’ta ilk ikisi neredeyse her zaman olmak zorunda. Üçüncüsü bu yü
 
 Her karar; bakılan veriler, çalıştırılan sorgular ve gerekçesiyle beraber kayda geçmelidir. “Sonuçsuz” (inconclusive) da geçerli bir çıktı olmalıdır. Emin olmadığını söyleyemeyen bir agent, yanlışını doğruymuş gibi yüksek bir özgüvenle savunabilir.
 
-## Kurulum: platformdan önce yapılması gereken
+## Kurulum: platformdan önce yapılması gerekenler
 
 AI SOC projeleri çoğu zaman model yüzünden değil, hazırlık eksikliğinden tıkanacak: etiketsiz alarmlar, yazılmamış runbook’lar, herkesin farklı kullandığı kapanış kodları.
 
@@ -140,7 +140,7 @@ AI SOC danışmanlığında iki aşamada çalışıyoruz:
 
 - **Dönüşüm Danışmanlığı:** İşletim modelini, politika kurallarını, gölge modu ve yetki geçişlerini sizinle birlikte kurarız.
 
-Modelimizin ayrıntıları için [Deresys AI SOC](/cozumler/ai-soc) sayfasına bakabilir, kendi ortamınızı değerlendirmek için [bizimle iletişime geçebilirsiniz](/iletisim).
+Kendi ortamınızı değerlendirmek için [bizimle iletişime geçebilirsiniz](/iletisim).
 
 ## Kaynaklar
 
