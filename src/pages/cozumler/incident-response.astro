@@ -6,7 +6,7 @@ import JsonLd from '../../components/JsonLd.astro';
 import { banners } from '../../data/services.mjs';
 
 // Kaynak: OM Kapsam Dokümanı ve Metodoloji (Cozumler/Incident Response).
-// Fiyat, yanıt süresi ve 7/24 taahhüdü bilinçli olarak yazılmadı (hat henüz açık değil).
+// Fiyat ve yanıt süresi yazılmaz. Hat: 7/24 telefon, olay başı ücret.
 const phases = [
   { code: '1', title: 'Tespit ve triyaj', body: 'Olayı doğrular, kritiklik seviyesini ve ilk kapsamı belirler, delil kaybını durduracak acil izolasyon yönlendirmesini veririz.' },
   { code: '2', title: 'Kapsam tespiti ve delil toplama', body: 'Uçucu veriden kalıcıya doğru delil toplar; giriş noktasını, ele geçirilen hesapları, yayılmayı ve veri çıkışını zaman çizelgesine dökeriz.' },
@@ -69,7 +69,7 @@ const whatsapp = `https://wa.me/905521238956?text=${encodeURIComponent('Merhaba,
       <div class="block">
         <h2 class="h-sm">Olay yaşıyorsanız</h2>
         <div class="stack stack-4">
-          <p class="muted">Bize yazın ya da arayın: <a class="link" href="tel:+905521238956">0552 123 89 56</a></p>
+          <p class="muted"><a class="link" href="/hotline/">Olay müdahale hattımız</a> 7/24 açık: <a class="link" href="tel:+905521238956">0552 123 89 56</a></p>
           <div class="btn-row">
             <a class="btn btn--primary" href={whatsapp} target="_blank" rel="noopener">Olay müdahale talebi</a>
           </div>

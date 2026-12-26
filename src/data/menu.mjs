@@ -30,7 +30,7 @@ export const solutions = [
     title: 'Siber Güvenlik Özel Servisleri',
     items: [
       { title: 'Compromise Assessment', sub: 'İhlal izi incelemesi', href: '/cozumler/tehdit-avciligi-compromise-assessment' },
-      { title: 'Incident Response', sub: 'Olay müdahalesi', href: '/cozumler/incident-response' },
+      { title: 'Incident Response', sub: 'Olay müdahalesi', href: '/cozumler/incident-response', more: [{ label: '7/24 Olay Müdahale Hattı', href: '/hotline' }] },
       { title: 'Threat Hunting', sub: 'Hipotez bazlı tehdit avcılığı', href: '/cozumler/tehdit-avciligi-compromise-assessment' },
     ],
   },

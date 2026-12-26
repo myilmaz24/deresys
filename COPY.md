@@ -873,37 +873,9 @@ Adres: Deresys Siber Güvenlik - Gölbaşı/Ankara
 
 ## 14. Olay Müdahale Hattı — `/hotline`
 
-*(E-posta formu info@deresys.com.tr'ye bağlandı — bkz. sürüm 3. VPS
-entegrasyonu artık gerekmiyor, FormSubmit.co kullanılıyor; bkz. İletişim
-sayfasındaki aynı desen.)*
-
-**Title:** Olay Müdahale Hattı | DERESYS
-**Meta description:** Abonelik modeliyle sunulacak olay müdahale hattı. Hazırlık aşamasında.
-
-### H1
-Olay müdahale hattı
-
-### Açılış
-Abonelik modeliyle sunulacak olay müdahale hattı üzerinde çalışıyoruz.
-Hat henüz açık değil.
-
-Bunu açıkça yazıyoruz, çünkü olay anında arayacağınız bir numaranın
-cevap verip vermeyeceği tahmin edilebilecek bir konu değil. Bu arada
-bize doğrudan yazmak isterseniz info@deresys.com.tr adresinden
-ulaşabilirsiniz.
-
-### H2 — Hat açıldığında haber verelim
-Hizmet devreye girdiğinde bilgilendirilmek isterseniz e-posta adresinizi
-bırakabilirsiniz.
-
-[E-posta formu — info@deresys.com.tr'ye gönderir, FormSubmit.co]
-[Buton: Haberdar et]
-
-### H2 — Bu arada
-Bir müdahale hattı, kurum içi hazırlığın yerini tutmuyor. Süreçler ve
-roller tanımlı değilse hattan alınacak fayda da sınırlı kalıyor. Hazırlık
-tarafında bugün yapılabilecekler için:
-[Bağlantı: Olay Müdahalesi]
+Karar (26.12.2026): hat açık. 7/24 telefon (0552 123 89 56), abonelik şartı
+yok, olay başı ücret. Sayfa metni: `src/pages/hotline.astro`.
+Bekleme listesi formu kaldırıldı.
 
 ---
 
@@ -941,7 +913,7 @@ Aradığınız sayfa taşınmış veya adres yanlış yazılmış olabilir.
 **Gerçeklik**
 - Referans, müşteri sayısı, proje sayısı, deneyim yılı veya benzeri metrik
   yazılmaz. Bu veriler CONTEXT.md'de doğrulanmamıştır.
-- Hotline için yanıt süresi, 7/24 erişim veya SLA taahhüdü yazılmaz.
+- Hotline 7/24 telefonla açıktır; yanıt süresi veya SLA taahhüdü yazılmaz.
 - Ekip büyüklüğü veya eşzamanlı kapasite ima edilmez. "Ekibimiz" yerine
   "DERESYS" öznesi ya da birinci çoğul fiil kullanılır.
 - Kamu kurumları ve kritik altyapı hedef segment olarak yazılmaz; sektör

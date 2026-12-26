@@ -1,91 +1,106 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import JsonLd from '../components/JsonLd.astro';
+
+// Karar (26.12.2026): 7/24 telefon, abonelik şartı yok, olay başı ücret.
+// Yanıt süresi ve fiyat yazılmaz.
+const phone = '0552 123 89 56';
+const tel = '+905521238956';
+const whatsapp = `https://wa.me/905521238956?text=${encodeURIComponent('Merhaba, olay müdahale desteği talep ediyorum.')}`;
+
+const first = [
+  'Etkilenen sistemleri kapatmadan ya da yeniden kurmadan önce arayın; bellek ve kayıtlardaki deliller kaybolabilir.',
+  'Yetkili karar vericiyi bilgilendirin.',
+  'Ne gördüğünüzü, ne zaman fark ettiğinizi ve o ana kadar ne yapıldığını not edin.',
+  'Kurum e-postasının ele geçirildiğinden şüpheleniyorsanız iletişim için başka bir kanal kullanın.',
+];
+
+const faq = [
+  { q: 'Hat ne zaman açık?', a: '7 gün 24 saat telefonla ulaşabilirsiniz.' },
+  { q: 'Abone olmak gerekiyor mu?', a: 'Hayır. Hattı her kurum arayabilir; müdahale olay başı ücretlendirilir.' },
+  { q: 'Hangi olaylar için arayabilirim?', a: 'Fidye yazılımı, e-posta ve hesap ele geçirme, sunucu ve uç nokta ihlali, veri sızıntısı ve internete açık sistem ihlali.' },
+];
+
+const siteUrl = Astro.site.href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'Deresys 7/24 Olay Müdahale Hattı',
+      url: `${siteUrl}hotline/`,
+      serviceType: 'Siber olay müdahalesi',
+      provider: { '@type': 'Organization', '@id': `${siteUrl}#org`, name: 'Deresys Siber Güvenlik', url: siteUrl },
+      areaServed: 'TR',
+      availableChannel: {
+        '@type': 'ServiceChannel',
+        servicePhone: { '@type': 'ContactPoint', telephone: tel, contactType: 'emergency', availableLanguage: 'tr', hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' } },
+      },
+    },
+    { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ],
+};
 ---
 <Base
-  title="Olay Müdahale Hattı | DERESYS"
-  description="Abonelik modeliyle sunulacak olay müdahale hattı. Hazırlık aşamasında."
+  title="7/24 Siber Olay Müdahale Hattı · 0552 123 89 56 | DERESYS"
+  description="Saldırı mı yaşıyorsunuz? Deresys olay müdahale hattı 7/24 açık: 0552 123 89 56. Abonelik şartı yok, olay başı ücretlendirilir."
 >
-  <PageHead eyebrow="OM-4 · HAZIRLIK AŞAMASINDA" title="Olay müdahale hattı"
-    lead="Abonelik modeliyle sunulacak olay müdahale hattı üzerinde çalışıyoruz. Hat henüz açık değil.">
-    <p class="muted prose head-follow">
-      Bunu açıkça yazıyoruz, çünkü olay anında arayacağınız bir numaranın cevap verip
-      vermeyeceği tahmin edilebilecek bir konu değil. Bu arada bize doğrudan yazmak isterseniz
-      <a class="link" href="mailto:info@deresys.com.tr">info@deresys.com.tr</a> adresinden ulaşabilirsiniz.
-    </p>
+  <JsonLd slot="head" data={schema} />
+  <PageHead eyebrow="7/24 · OLAY MÜDAHALE HATTI" title="Saldırı mı yaşıyorsunuz?"
+    lead="Olay müdahale hattımız 7 gün 24 saat açık. Abonelik şartı yoktur; müdahale olay başı ücretlendirilir.">
+    <div class="head-follow call">
+      <a class="call__number" href={`tel:${tel}`}>{phone}</a>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={`tel:${tel}`}>Hemen arayın</a>
+        <a class="btn btn--secondary" href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp’tan yazın</a>
+      </div>
+      <p class="dim small">Acil durumda telefonu kullanın.</p>
+    </div>
   </PageHead>
 
   <section class="section">
     <div class="wrap stack stack-12">
       <div class="block">
-        <h2 class="h-sm">Hat açıldığında haber verelim</h2>
+        <h2 class="h-sm">İlk dakikalarda</h2>
+        <ul class="prose muted">{first.map((f) => <li>{f}</li>)}</ul>
+      </div>
+
+      <div class="block">
+        <h2 class="h-sm">Sık sorulan sorular</h2>
         <div class="stack stack-6">
-          <p id="h-success" class="form-success" hidden>
-            Talebiniz alındı. Hat devreye girdiğinde size haber vereceğiz.
-          </p>
-          <p class="muted prose">
-            Hizmet devreye girdiğinde bilgilendirilmek isterseniz e-posta adresinizi bırakabilirsiniz.
-          </p>
-          <form
-            id="h-form"
-            class="inline-form"
-            method="post"
-            action="https://formsubmit.co/info@deresys.com.tr"
-          >
-            <input type="hidden" name="_subject" value="Olay müdahale hattı — bilgilendirme talebi" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_next" value="https://deresys.com.tr/hotline?bildirim=1" />
-            <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <div class="field">
-              <label for="h-email">E-posta</label>
-              <input id="h-email" name="email" type="email" autocomplete="email" placeholder="ad@kurum.com.tr" required />
+          {faq.map((f) => (
+            <div>
+              <h3 class="subheading">{f.q}</h3>
+              <p class="muted">{f.a}</p>
             </div>
-            <button class="btn btn--primary" type="submit">Haberdar et</button>
-          </form>
+          ))}
         </div>
       </div>
 
       <div class="block">
-        <h2 class="h-sm">Bu arada</h2>
-        <div class="stack stack-6">
-          <p class="muted prose">
-            Bir müdahale hattı, kurum içi hazırlığın yerini tutmuyor. Süreçler ve roller tanımlı
-            değilse hattan alınacak fayda da sınırlı kalıyor. Hazırlık tarafında bugün
-            yapılabilecekler için:
-          </p>
-          <a class="arrow-link" href="/cozumler/olay-mudahalesi">
-            Olay Müdahalesi
-            <svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
-            </svg>
-          </a>
-        </div>
+        <h2 class="h-sm">Ayrıntılar</h2>
+        <p class="muted">
+          Müdahalenin adımları için <a class="link" href="/cozumler/incident-response/">olay müdahalesi</a>,
+          olaydan önce yapılacaklar için <a class="link" href="/cozumler/olay-mudahalesi/">hazırlık programı</a> sayfasına bakın.
+        </p>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .head-follow { margin-top: var(--space-4); }
+  .head-follow { margin-top: var(--space-6); }
+  .call { display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; }
+  .call__number {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.1;
+    color: var(--color-accent);
+    text-decoration: none;
+    white-space: nowrap;
+  }
   .block { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-16); align-items: start; }
+  ul.prose { padding-left: 1.1em; display: grid; gap: var(--space-2); }
   @media (max-width: 900px) { .block { grid-template-columns: 1fr; gap: var(--space-6); } }
-  /* Spam tuzağı — bkz. iletisim.astro */
-  .honey { display: none; }
-  .form-success {
-    margin: 0;
-    padding: var(--space-4);
-    border: 1px solid var(--color-accent);
-    border-radius: var(--radius-control);
-    color: var(--text-primary);
-    font-size: var(--text-body-sm);
-  }
 </style>
-
-<script>
-  // FormSubmit, gönderimden sonra _next ile ?bildirim=1 parametresine döner.
-  if (new URLSearchParams(window.location.search).has('bildirim')) {
-    document.getElementById('h-success')?.removeAttribute('hidden');
-    document.getElementById('h-form')?.setAttribute('hidden', '');
-    window.history.replaceState({}, '', window.location.pathname);
-  }
-</script>
