@@ -21,6 +21,7 @@ export async function GET({ site }) {
     '# Deresys Siber Güvenlik',
     "> Deresys Siber Güvenlik ve Teknoloji Ltd. Şti., 2026 yılında Ankara'da kurulmuş bir siber güvenlik şirketidir. Danışmanlık, mühendislik ve özel güvenlik servisleri verir.",
     ...groups,
+    `## Olay müdahalesi\n${link('Incident Response', '/cozumler/incident-response')}: fidye yazılımı, hesap ele geçirme, sunucu ve uç nokta ihlali, veri sızıntısı olaylarında triyaj, delil toplama, kontrol altına alma, temizleme ve raporlama.`,
     `## Operasyonel hizmet\n${link('Deresys AI SOC', '/cozumler/ai-soc')}: L1 triyajı Priam AVA ile otonom yürütülen; doğrulama, müdahale ve karar yetkisi Deresys ekibinde kalan SOC işletim modeli. Deresys ekibi mesai içinde (09:00-18:00) çalışır; mesai dışında gerekli durumlarda eskalasyon yapılır.`,
     `## Blog\n${posts.join('\n')}`,
     `## Kurumsal\n${link('Hakkında', '/hakkinda')}\n${link('İletişim', '/iletisim')}`,

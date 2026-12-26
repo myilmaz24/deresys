@@ -1,0 +1,142 @@
+---
+import Base from '../../layouts/Base.astro';
+import HeroBanner from '../../components/HeroBanner.astro';
+import Cta from '../../components/Cta.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import { banners } from '../../data/services.mjs';
+
+// Kaynak: OM Kapsam Dokümanı ve Metodoloji (Cozumler/Incident Response).
+// Fiyat, yanıt süresi ve 7/24 taahhüdü bilinçli olarak yazılmadı (hat henüz açık değil).
+const phases = [
+  { code: '1', title: 'Tespit ve triyaj', body: 'Olayı doğrular, kritiklik seviyesini ve ilk kapsamı belirler, delil kaybını durduracak acil izolasyon yönlendirmesini veririz.' },
+  { code: '2', title: 'Kapsam tespiti ve delil toplama', body: 'Uçucu veriden kalıcıya doğru delil toplar; giriş noktasını, ele geçirilen hesapları, yayılmayı ve veri çıkışını zaman çizelgesine dökeriz.' },
+  { code: '3', title: 'Kontrol altına alma', body: 'İzolasyon, hesap sıfırlama ve saldırgan erişimini kesme seçeneklerini iş etkisiyle birlikte sunarız. Karar kurum yönetimindedir.' },
+  { code: '4', title: 'Temizleme ve normale dönüş', body: 'Kalıcılık mekanizmalarını tespit eder, bir sistemin hangi koşulda temiz sayılacağını belirleriz.' },
+  { code: '5', title: 'Kapanış', body: 'Kök nedeni raporlar, ders çıkarma oturumuyla playbook’ları güncelleriz.' },
+];
+
+const types = [
+  'Fidye yazılımı ve yıkıcı zararlı yazılım',
+  'E-posta ve hesap ele geçirme',
+  'Sunucu ve uç nokta ihlali',
+  'Veri sızıntısı ve KVKK bildirim süreci',
+  'İnternete açık sistem ihlali',
+  'İçeriden kaynaklı olaylarda teknik tespit ve delillendirme',
+];
+
+const outputs = ['Teknik olay raporu', 'Kök neden analizi', 'Yönetici özeti', 'Saldırı göstergeleri ve tespit kuralı paketi', 'Delil envanteri'];
+
+const faq = [
+  { q: 'Saldırı şüphesinde ilk ne yapılmalı?', a: 'Sistemleri aceleyle temizlemeyin ya da yeniden kurmayın; bellek ve kayıtlardaki deliller kaybolabilir. Yetkili karar vericiyi bilgilendirin ve müdahale ekibine ulaşın.' },
+  { q: 'Müdahaleyi kim uygular?', a: 'Delil toplama, analiz ve yönlendirme Deresys’tedir. Sistemlerdeki değişiklikleri kurum ekibi uygular; izolasyon ve iş etkisi kararı kurum yönetimindedir.' },
+  { q: 'Kapsam dışında ne var?', a: 'Fidye müzakeresi ve ödeme aracılığı, sistemlerin yeniden kurulması ve yedekten dönüş operasyonu, mahkeme bilirkişilik mütalaası ve sürekli izleme hizmeti kapsam dışıdır.' },
+];
+
+const siteUrl = Astro.site.href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'Deresys Olay Müdahalesi (Incident Response)',
+      url: `${siteUrl}cozumler/incident-response/`,
+      serviceType: 'Siber olay müdahalesi',
+      provider: { '@type': 'Organization', '@id': `${siteUrl}#org`, name: 'Deresys Siber Güvenlik', url: siteUrl },
+      areaServed: 'TR',
+    },
+    { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ],
+};
+
+const whatsapp = `https://wa.me/905521238956?text=${encodeURIComponent('Merhaba, olay müdahale desteği talep ediyorum.')}`;
+---
+<Base
+  image={banners.olayMudahalesi.image}
+  title="Siber Olay Müdahalesi (Incident Response) | DERESYS"
+  description="Fidye yazılımı, hesap ele geçirme ve veri sızıntısında olay müdahalesi: triyaj, delil toplama, kontrol altına alma, temizleme ve raporlama."
+>
+  <JsonLd slot="head" data={schema} />
+  <HeroBanner
+    image={banners.olayMudahalesi.image}
+    imageAlt={banners.olayMudahalesi.imageAlt}
+    eyebrow="SİBER GÜVENLİK ÖZEL SERVİSLERİ"
+    title="Olay müdahalesi"
+    lead="Bir saldırı şüphesinde olayı doğrular, kapsamını çıkarır, kontrol altına alınmasını ve normale dönüşü yönlendiririz. Önce delil, sonra temizlik."
+  />
+
+  <section class="section">
+    <div class="wrap stack stack-12">
+      <div class="block">
+        <h2 class="h-sm">Olay yaşıyorsanız</h2>
+        <div class="stack stack-4">
+          <p class="muted">Bize yazın ya da arayın: <a class="link" href="tel:+905521238956">0552 123 89 56</a></p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href={whatsapp} target="_blank" rel="noopener">Olay müdahale talebi</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="block" id="surec">
+        <h2 class="h-sm">Müdahale süreci</h2>
+        <div class="steps">
+          {phases.map((p) => (
+            <div class="step">
+              <span class="eyebrow eyebrow--accent">{p.code}</span>
+              <h3 class="subheading">{p.title}</h3>
+              <p class="muted">{p.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="block" id="olay-tipleri">
+        <h2 class="h-sm">Kapsanan olay tipleri</h2>
+        <ul class="prose muted">{types.map((t) => <li>{t}</li>)}</ul>
+      </div>
+
+      <div class="block" id="ciktilar">
+        <h2 class="h-sm">Çıktılar</h2>
+        <ul class="prose muted">{outputs.map((o) => <li>{o}</li>)}</ul>
+      </div>
+
+      <div class="block" id="sss">
+        <h2 class="h-sm">Sık sorulan sorular</h2>
+        <div class="steps">
+          {faq.map((f) => (
+            <div class="step">
+              <h3 class="subheading">{f.q}</h3>
+              <p class="muted">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="block">
+        <h2 class="h-sm">Olaydan önce</h2>
+        <p class="muted">
+          Politika, rol matrisi, playbook ve tatbikat için
+          <a class="link" href="/cozumler/olay-mudahalesi/">olay müdahale hazırlığı</a> sayfasına bakın.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+  <Cta />
+</Base>
+
+<style>
+  .block { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-16); align-items: start; }
+  .steps { display: grid; gap: var(--space-8); }
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    background: var(--bg-surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: var(--card-padding);
+  }
+  ul.prose { padding-left: 1.1em; display: grid; gap: var(--space-2); }
+  @media (max-width: 900px) { .block { grid-template-columns: 1fr; gap: var(--space-6); } }
+</style>
