@@ -27,5 +27,5 @@ export async function GET({ site }) {
     `## Kurumsal\n${link('Hakkında', '/hakkinda')}\n${link('İletişim', '/iletisim')}`,
   ].join('\n\n');
 
-  return new Response(body + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  return new Response('\uFEFF' + body + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }
