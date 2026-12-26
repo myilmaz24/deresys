@@ -21,7 +21,7 @@ export const solutions = [
     items: [
       { title: 'SIEM / SOAR Yapılandırma ve İşletim', sub: 'Kurulum, işletim, otomasyon', href: '/cozumler/siem', more: [{ label: 'SOAR', href: '/cozumler/soar-otomasyon' }, { label: 'MSS', href: '/cozumler/mss' }] },
       { title: 'Siber Tespit ve Algılama', sub: 'Detection Engineering', href: '/cozumler/tespit-muhendisligi' },
-      { title: 'SOC Kurulum ve Entegrasyon', sub: 'AI SOC onboarding', href: '/cozumler/soc-kurulum-entegrasyon' },
+      { title: 'SOC Kurulum ve Entegrasyon', sub: 'AI SOC onboarding', href: '/cozumler/soc-kurulum-entegrasyon', more: [{ label: 'Deresys AI SOC', href: '/cozumler/ai-soc' }] },
       { title: 'Tespit ve Müdahale Hizmetleri', sub: 'EDR / NDR işletimi', href: '/cozumler/edr-ndr', more: [{ label: 'Uç Nokta Koruma', href: '/cozumler/av-uc-nokta-koruma' }] },
     ],
   },

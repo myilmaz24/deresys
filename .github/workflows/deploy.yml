@@ -35,7 +35,8 @@ jobs:
         run: |
           test -f dist/index.html || { echo "dist/index.html yok"; exit 1; }
           # Satır içi script/style CSP'yi bozar — derleme ayarı bozulmuşsa burada dur
-          if grep -rqE '<script[^>]*>[^<]' dist --include='*.html'; then
+          # JSON-LD veri bloğudur, çalıştırılmaz; kontrol dışında tutulur
+          if grep -rohE '<script[^>]*>[^<]' dist --include='*.html' | grep -qv 'type="application/ld+json"'; then
             echo "HATA: satır içi <script> bulundu, CSP script-src 'self' ile çakışır"; exit 1
           fi
           if grep -rq '<style' dist --include='*.html'; then

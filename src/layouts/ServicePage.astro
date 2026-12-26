@@ -6,7 +6,7 @@ import Cta from '../components/Cta.astro';
 import SupportedTechnologies from '../components/SupportedTechnologies.astro';
 
 const { service } = Astro.props;
-const { metaTitle, description, eyebrow, title, lead, componentsTitle, components, outputs, fit, note, image, imageAlt, figure } = service;
+const { metaTitle, description, eyebrow, title, lead, componentsTitle, components, outputs, fit, note, related, image, imageAlt, figure } = service;
 ---
 <Base title={`${metaTitle} | DERESYS`} description={description} image={image}>
   {image
@@ -48,6 +48,13 @@ const { metaTitle, description, eyebrow, title, lead, componentsTitle, component
         <div class="block" id="kimler-icin">
           <h2 class="h-sm block__title">Kimler için uygun</h2>
           <p class="muted">{fit}</p>
+        </div>
+      )}
+
+      {related && (
+        <div class="block">
+          <span class="block__title"></span>
+          <p class="muted">{related.text} <a class="link" href={related.href}>{related.label}</a></p>
         </div>
       )}
 

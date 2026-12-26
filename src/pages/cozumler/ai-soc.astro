@@ -2,6 +2,29 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Cta from '../../components/Cta.astro';
+import JsonLd from '../../components/JsonLd.astro';
+
+const faq = [
+  { q: 'Deresys AI SOC nedir?', a: 'L1 triyajı Priam Cyber AI’ın AVA ürünüyle otonom yürütülen; doğrulama, müdahale ve karar yetkisi Deresys ekibinde kalan bir SOC işletim modelidir.' },
+  { q: '7/24 sürekli insan nöbeti var mı?', a: 'Hayır. Yapay zekâ karar katmanı sürekli çalışır. Deresys ekibi mesai içinde (09:00–18:00) çalışır; mesai dışında gerekli durumlarda eskalasyon yapılır.' },
+  { q: 'Kimler için uygundur?', a: 'SOC kurmayı planlayan ya da mevcut SOC veya MSSP’sinin triyaj yükünü azaltmak isteyen kurumlar için uygundur.' },
+];
+
+const siteUrl = Astro.site.href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'Deresys AI SOC',
+      url: `${siteUrl}cozumler/ai-soc/`,
+      serviceType: 'Yapay zekâ destekli SOC işletimi',
+      provider: { '@type': 'Organization', '@id': `${siteUrl}#org`, name: 'Deresys Siber Güvenlik', url: siteUrl },
+      areaServed: 'TR',
+    },
+    { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ],
+};
 
 const flow = [
   {
@@ -74,6 +97,7 @@ const boundaries = [
   title="Deresys AI SOC — Yapay Zekâ Destekli SOC İşletim Modeli | DERESYS"
   description="7/24 human-in-the-loop AI SOC işletim modeli: L1 triyaj Priam Cyber AI'ın AVA ürünüyle otonom yürütülür; doğrulama, müdahale ve karar yetkisi Deresys ekibinde kalır."
 >
+  <JsonLd slot="head" data={schema} />
   <PageHead
     eyebrow="AI SOC · OPERASYONEL HİZMETLER"
     title="Deresys AI SOC"
@@ -91,6 +115,8 @@ const boundaries = [
           müşteri iletişimi, olay müdahalesi ve tespit mühendisliği. Deresys bu modelde hem
           Priam’ın teknik servis ortağı hem de müşteriye hizmeti veren taraftır. İlke basit: önce
           yapay zekâ (Priam AVA), sonra insan.
+          Bu sayfa işletim hizmetini anlatır; kendi SOC’unuzu dönüştürmek istiyorsanız
+          <a class="link" href="/cozumler/yz-soc-danismanligi/">YZ SOC danışmanlığı</a> sayfasına bakın.
         </p>
       </div>
 
@@ -165,6 +191,18 @@ const boundaries = [
           otomasyonu insanı süreçten çıkarmadan, denetlenebilir ve geri alınabilir sınırlar
           içinde devreye almak isteyen kurumlar için uygundur.
         </p>
+      </div>
+
+      <div class="block" id="sss">
+        <h2 class="h-sm block__title">Sık sorulan sorular</h2>
+        <div class="stack stack-8 steps">
+          {faq.map((f) => (
+            <div class="step">
+              <h3 class="subheading">{f.q}</h3>
+              <p class="muted">{f.a}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </section>

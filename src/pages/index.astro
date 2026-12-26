@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import JsonLd from '../components/JsonLd.astro';
 import emblem from '../assets/emblem-orange.svg?raw';
 import { getCollection } from 'astro:content';
 import { groupBanners, tehdit, edrNdr } from '../data/services.mjs';
@@ -9,6 +10,28 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 const dateFmt = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const siteUrl = Astro.site.href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${siteUrl}#org`,
+      name: 'Deresys Siber Güvenlik',
+      legalName: 'Deresys Siber Güvenlik ve Teknoloji Ltd. Şti.',
+      url: siteUrl,
+      logo: `${siteUrl}apple-touch-icon.png`,
+      email: 'info@deresys.com.tr',
+      telephone: '+905521238956',
+      address: { '@type': 'PostalAddress', addressLocality: 'Gölbaşı', addressRegion: 'Ankara', addressCountry: 'TR' },
+      areaServed: 'TR',
+      foundingDate: '2026',
+      knowsAbout: ['SOC danışmanlığı', 'AI SOC', 'Olay müdahalesi', 'Tehdit avcılığı', 'Tespit mühendisliği', 'SIEM', 'SOAR', 'vCISO'],
+    },
+    { '@type': 'WebSite', '@id': `${siteUrl}#site`, url: siteUrl, name: 'Deresys', inLanguage: 'tr', publisher: { '@id': `${siteUrl}#org` } },
+  ],
+};
 
 const slogans = [
   'Her Ölçekte İşletmeye, Kurumsal Siber Güvenlik.',
@@ -63,9 +86,10 @@ const services = [
 ];
 ---
 <Base
-  title="DERESYS — Siber Güvenlik Danışmanlığı"
-  description="Danışmanlık, mühendislik ve özel güvenlik servisleriyle siber güvenlik yapınızı değerlendirir ve geliştiririz."
+  title="Deresys Siber Güvenlik · SOC, AI SOC ve Olay Müdahalesi"
+  description="Ankara merkezli Deresys; SOC danışmanlığı, AI SOC, olay müdahalesi ve tespit mühendisliği hizmetleri verir."
 >
+  <JsonLd slot="head" data={schema} />
   <section class="hero">
     <div class="hero__mark" aria-hidden="true" set:html={emblem} />
     <div class="wrap hero__inner">
