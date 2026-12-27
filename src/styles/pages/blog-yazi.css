@@ -8,7 +8,6 @@
   .article :global(h2) {
     font-size: var(--text-heading-sm);
     line-height: var(--leading-heading-sm);
-    letter-spacing: -0.01em;
     margin-top: var(--space-12);
     margin-bottom: var(--space-4);
   }
@@ -17,7 +16,7 @@
     font-size: var(--text-subheading);
     line-height: var(--leading-subheading);
     font-family: var(--font-display);
-    font-weight: var(--weight-medium);
+    font-weight: var(--weight-regular);
     margin-top: var(--space-8);
     margin-bottom: var(--space-3);
   }
@@ -38,7 +37,7 @@
   }
   .article :global(li) { padding-left: var(--space-2); }
   .article :global(code) {
-    font-family: var(--font-mono);
+    font-family: var(--font-code);
     font-size: 0.9em;
     background: var(--bg-surface-2);
     border: 1px solid var(--border-subtle);

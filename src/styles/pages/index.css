@@ -41,8 +41,8 @@
   .vendors:hover .vendors__track { animation-play-state: paused; }
   .vendors__row { display: flex; flex: none; list-style: none; margin: 0; padding: 0; }
   .vendors__row li {
-    font-family: var(--font-display);
-    font-weight: var(--weight-semibold);
+    font-family: var(--font-body);
+    font-weight: var(--weight-medium);
     font-size: 20px;
     color: var(--text-muted);
     white-space: nowrap;
@@ -63,7 +63,7 @@
     align-items: center;
   }
   .hero__text { display: flex; flex-direction: column; gap: var(--space-6); align-items: flex-start; }
-  .hero__title { font-size: clamp(26px, 3.4vw, 46px); line-height: 1.12; }
+  .hero__title { font-size: clamp(32px, 4.2vw, 58px); line-height: 1.12; }
   .hero__lead { font-size: clamp(16px, 1.5vw, 19px); }
 
   /* Dönen slogan: tüm metinler aynı hücrede üst üste, yükseklik en uzununa göre sabit */
@@ -115,8 +115,8 @@
   .stats.is-in .stat:nth-child(2) { transition-delay: 150ms; }
   .stats.is-in .stat:nth-child(3) { transition-delay: 300ms; }
   .stat__num {
-    font-family: var(--font-display); font-size: clamp(40px, 5vw, 64px); line-height: 1;
-    letter-spacing: -0.03em; color: var(--color-accent); font-variant-numeric: tabular-nums;
+    font-family: var(--font-display); font-size: clamp(50px, 6.2vw, 80px); line-height: 1;
+    color: var(--color-accent); font-variant-numeric: tabular-nums;
   }
   .stat__txt { color: var(--text-secondary); font-size: var(--text-body-sm); max-width: 38ch; }
 

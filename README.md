@@ -30,6 +30,7 @@ Astro + Cloudflare Pages. Kaynaklar: `CONTEXT.md` (doğrulanmış gerçekler),
 
 ## Fontlar
 
+Başlıklar Jersey 25, metin ve etiketler Ubuntu, kod Ubuntu Mono.
 `@fontsource` paketlerinden self-host edilir. latin-ext alt kümesi
 Türkçe glifler (ş ğ İ ı ö ü ç) için zorunludur, kaldırılmamalıdır.
 
