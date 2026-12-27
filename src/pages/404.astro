@@ -12,10 +12,11 @@ import Base from '../layouts/Base.astro';
         <a class="btn btn--secondary" href="/cozumler">Çözümler</a>
         <a class="btn btn--secondary" href="/blog">Blog</a>
       </div>
+      <p class="muted" lang="en">Page not found. <a class="link" href="/en/">Go to the English site</a></p>
     </div>
   </section>
 </Base>
 
 <style>
-  .nf { padding-block: calc(var(--section-gap) * 1.2); }
+  @import '../styles/pages/404.css';
 </style>

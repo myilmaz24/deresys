@@ -1,0 +1,31 @@
+---
+import ServicePage from '../../../layouts/ServicePage.astro';
+
+const service = {
+  "metaTitle": "SOC Deployment and Integration",
+  "description": "Analysis, deployment, integration and calibration services for AI SOC platforms.",
+  "eyebrow": "ENGINEERING SERVICES",
+  "title": "SOC deployment and integration",
+  "lead": "Commissioning your AI SOC platform with prerequisites completed, integrations verified and calibration done on your own alerts.",
+  "componentsTitle": "Service scope",
+  "components": [
+    {
+      "code": "Onboarding",
+      "title": "Analysis, deployment and integration",
+      "body": "Identification of prerequisites, platform installation, integrations and acceptance. Automated actions are enabled only with deliberate approval."
+    },
+    {
+      "code": "Continuity",
+      "title": "Calibration and technical support",
+      "body": "For the contract term: weekly calibration, analyst adoption, resolution of inconclusive cases and product technical support."
+    },
+    {
+      "code": "Option",
+      "title": "L2 and L3 support",
+      "body": "Inconclusive and low-confidence alerts handled by an L2 analyst; L3 incident response and digital forensics for real incidents."
+    }
+  ],
+  "note": "If you are still planning to build a SOC, see our SOC Consulting service."
+};
+---
+<ServicePage service={service} />

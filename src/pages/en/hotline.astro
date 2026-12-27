@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import JsonLd from '../../components/JsonLd.astro';
+
+const phone = '+90 552 123 89 56';
+const tel = '+905521238956';
+const whatsapp = `https://wa.me/905521238956?text=${encodeURIComponent('Hello, I would like to request incident response support.')}`;
+
+const first = [
+  'Call before you shut down or rebuild affected systems; evidence in memory and logs can be lost.',
+  'Inform the authorised decision maker.',
+  'Note what you saw, when you noticed it and what has been done so far.',
+  'If you suspect corporate email has been compromised, use another channel to communicate.',
+];
+
+const faq = [
+  { q: 'When is the line open?', a: 'You can reach us by phone 24 hours a day, 7 days a week.' },
+  { q: 'Do I need a subscription?', a: 'No. Any organisation can call the line; response is charged per incident.' },
+  { q: 'Which incidents can I call about?', a: 'Ransomware, email and account compromise, server and endpoint breach, data leakage and compromise of internet-facing systems.' },
+];
+
+const siteUrl = Astro.site.href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'Deresys 24/7 Incident Response Line',
+      url: `${siteUrl}en/hotline/`,
+      serviceType: 'Cyber incident response',
+      provider: { '@type': 'Organization', '@id': `${siteUrl}#org`, name: 'Deresys Siber Güvenlik', url: siteUrl },
+      areaServed: 'TR',
+      availableChannel: {
+        '@type': 'ServiceChannel',
+        servicePhone: { '@type': 'ContactPoint', telephone: tel, contactType: 'emergency', availableLanguage: 'tr', hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' } },
+      },
+    },
+    { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ],
+};
+---
+<Base
+  title="24/7 Cyber Incident Response Line · +90 552 123 89 56 | DERESYS"
+  description="Under attack? The Deresys incident response line is open 24/7: +90 552 123 89 56. No subscription required, charged per incident."
+>
+  <JsonLd slot="head" data={schema} />
+  <PageHead eyebrow="24/7 · INCIDENT RESPONSE LINE" title="Are you under attack?"
+    lead="Our incident response line is open 24 hours a day, 7 days a week. No subscription is required; response is charged per incident.">
+    <div class="head-follow call">
+      <a class="call__number" href={`tel:${tel}`}>{phone}</a>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={`tel:${tel}`}>Call now</a>
+        <a class="btn btn--secondary" href={whatsapp} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+      </div>
+      <p class="dim small">In an emergency, use the phone.</p>
+    </div>
+  </PageHead>
+
+  <section class="section">
+    <div class="wrap stack stack-12">
+      <div class="block">
+        <h2 class="h-sm">In the first minutes</h2>
+        <ul class="prose muted">{first.map((f) => <li>{f}</li>)}</ul>
+      </div>
+
+      <div class="block">
+        <h2 class="h-sm">Frequently asked questions</h2>
+        <div class="stack stack-6">
+          {faq.map((f) => (
+            <div>
+              <h3 class="subheading">{f.q}</h3>
+              <p class="muted">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="block">
+        <h2 class="h-sm">Details</h2>
+        <p class="muted">
+          For the response steps see <a class="link" href="/en/solutions/incident-response/">incident response</a>;
+          for what to do before an incident see the <a class="link" href="/en/solutions/incident-readiness/">readiness program</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  @import '../../styles/pages/hotline.css';
+</style>

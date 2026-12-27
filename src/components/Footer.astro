@@ -1,6 +1,10 @@
 ---
 import emblem from '../assets/emblem-orange.svg?raw';
-import { solutions } from '../data/menu.mjs';
+import { solutions as solutionsTr } from '../data/menu.mjs';
+import { solutions as solutionsEn } from '../data/menu.en.mjs';
+import { isEnglish } from '../i18n/index.mjs';
+const en = isEnglish(Astro.url.pathname);
+const solutions = en ? solutionsEn : solutionsTr;
 const year = new Date().getFullYear();
 ---
 <footer class="foot">
@@ -8,7 +12,7 @@ const year = new Date().getFullYear();
     <div class="foot__top">
       <div class="foot__brand">
         <span class="foot__emblem" set:html={emblem} />
-        <p class="foot__tagline">Siber Güvenlik ve Teknoloji</p>
+        <p class="foot__tagline">{en ? 'Cyber Security and Technology' : 'Siber Güvenlik ve Teknoloji'}</p>
       </div>
 
       <div class="foot__cols">
@@ -21,13 +25,12 @@ const year = new Date().getFullYear();
           </div>
         ))}
         <div>
-          <h2 class="foot__head">Şirket</h2>
+          <h2 class="foot__head">{en ? 'Company' : 'Şirket'}</h2>
           <ul>
-            <li><a href="/hakkinda">Hakkında</a></li>
-            <li><a href="/blog">Blog</a></li>
-            <li><a href="/urunler">Ürünler</a></li>
-            <li><a href="/kariyer">Kariyer</a></li>
-            <li><a href="/iletisim">İletişim</a></li>
+            {(en
+              ? [['/en/about/', 'About'], ['/en/blog/', 'Blog'], ['/en/products/', 'Products'], ['/en/careers/', 'Careers'], ['/en/contact/', 'Contact']]
+              : [['/hakkinda', 'Hakkında'], ['/blog', 'Blog'], ['/urunler', 'Ürünler'], ['/kariyer', 'Kariyer'], ['/iletisim', 'İletişim']]
+            ).map(([href, label]) => <li><a href={href}>{label}</a></li>)}
           </ul>
         </div>
       </div>
@@ -37,7 +40,7 @@ const year = new Date().getFullYear();
 
     <div class="foot__bottom">
       <p class="dim small">Deresys Siber Güvenlik ve Teknoloji Ltd. Şti.</p>
-      <p class="small"><a class="link" href="/hotline/">7/24 Olay Müdahale Hattı</a> · <a class="link" href="tel:+905521238956">0552 123 89 56</a></p>
+      <p class="small"><a class="link" href={en ? '/en/hotline/' : '/hotline/'}>{en ? '24/7 Incident Response Line' : '7/24 Olay Müdahale Hattı'}</a> · <a class="link" href="tel:+905521238956">{en ? '+90 552 123 89 56' : '0552 123 89 56'}</a></p>
       <p class="dim small">© {year}</p>
     </div>
   </div>

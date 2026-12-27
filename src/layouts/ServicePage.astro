@@ -1,10 +1,12 @@
 ---
 import Base from './Base.astro';
+import { isEnglish } from '../i18n/index.mjs';
 import HeroBanner from '../components/HeroBanner.astro';
 import PageHead from '../components/PageHead.astro';
 import Cta from '../components/Cta.astro';
 import SupportedTechnologies from '../components/SupportedTechnologies.astro';
 
+const en = isEnglish(Astro.url.pathname);
 const { service } = Astro.props;
 const { metaTitle, description, eyebrow, title, lead, componentsTitle, components, outputs, fit, note, related, image, imageAlt, figure } = service;
 ---
@@ -37,7 +39,7 @@ const { metaTitle, description, eyebrow, title, lead, componentsTitle, component
 
       {outputs && outputs.length > 0 && (
         <div class="block" id="ciktilar">
-          <h2 class="h-sm block__title">Çıktılar</h2>
+          <h2 class="h-sm block__title">{en ? 'Deliverables' : 'Çıktılar'}</h2>
           <ul class="prose muted">
             {outputs.map((o) => <li><strong>{o.name}</strong> — {o.body}</li>)}
           </ul>
@@ -46,7 +48,7 @@ const { metaTitle, description, eyebrow, title, lead, componentsTitle, component
 
       {fit && (
         <div class="block" id="kimler-icin">
-          <h2 class="h-sm block__title">Kimler için uygun</h2>
+          <h2 class="h-sm block__title">{en ? 'Who it is for' : 'Kimler için uygun'}</h2>
           <p class="muted">{fit}</p>
         </div>
       )}

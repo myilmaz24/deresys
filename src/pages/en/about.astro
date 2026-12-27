@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+
+const items = [
+  { h: 'Mission', p: 'We meet organisations’ cyber security needs with our technical strength and service approach. We work alongside our customers so that risks are identified correctly, incidents are handled quickly and security processes are run sustainably. We do not just offer products; we take ownership of the product, the process and the result.' },
+  { h: 'Vision', p: 'To be a home-grown security partner with global ambitions that stands out for service quality and technical depth in cyber security, and that organisations of every size can rely on in any circumstances.' },
+];
+---
+<Base title="About Deresys · Cyber Security Company in Ankara" description="Deresys Siber Güvenlik was founded in Ankara in 2026. Our mission, vision and service approach.">
+  <PageHead
+    eyebrow="ABOUT"
+    title="About DERESYS"
+    lead="Deresys Siber Güvenlik was founded in Ankara, Türkiye, in 2026. It brings organisations more than 20 years of its founder’s experience, a cyber security perspective, sound and sustainable service methodologies and a service approach that puts customer satisfaction first."
+  />
+
+  <section class="section">
+    <div class="wrap stack-16">
+      {items.map((it) => (
+        <div class="block">
+          <h2 class="h-sm">{it.h}</h2>
+          <p class="statement">{it.p}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  @import '../../styles/pages/hakkinda.css';
+</style>

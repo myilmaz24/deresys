@@ -1,8 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 
-const blog = defineCollection({
-  type: 'content',
-  schema: z.object({
+const postSchema = z.object({
     title: z.string(),
     description: z.string(),
     pubDate: z.date(),
@@ -12,7 +10,14 @@ const blog = defineCollection({
     draft: z.boolean().default(false),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
-  }),
 });
 
-export const collections = { blog };
+const blog = defineCollection({ type: 'content', schema: postSchema });
+
+// İngilizce yazılar. `tr`: Türkçe karşılığının slug'ı.
+const blogEn = defineCollection({
+  type: 'content',
+  schema: postSchema.extend({ tr: z.string() }),
+});
+
+export const collections = { blog, blogEn };

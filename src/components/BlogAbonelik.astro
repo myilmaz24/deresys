@@ -3,29 +3,31 @@
 // JSON olarak gider (worker/abone). Alan adı doğrulaması orada, sunucu tarafında
 // yapılır; buradaki kontrol yalnızca kullanıcıya hızlı geri bildirim içindir.
 // Harici script/iframe yok; CSP (script-src 'self', connect-src 'self') değişmez.
+import { isEnglish } from '../i18n/index.mjs';
+const en = isEnglish(Astro.url.pathname);
+const t = en
+  ? { eyebrow: 'NEWSLETTER', title: 'Get notified about new analyses', lead: 'Receive new blog posts and threat intelligence notes by email. Only corporate email addresses are accepted.', label: 'Corporate email', ph: 'name@yourcompany.com', button: 'Subscribe', note: 'You complete the subscription through the confirmation link sent to your email. You can unsubscribe at any time.', privacy: 'Privacy Notice', privacyHref: '/en/privacy/' }
+  : { eyebrow: 'BÜLTEN', title: 'Yeni analizlerden haberdar olun', lead: 'Yeni blog yazıları ve tehdit istihbaratı notları e-postanıza gelsin. Yalnızca kurumsal e-posta adresleri kabul edilir.', label: 'Kurumsal e-posta', ph: 'ad@sirketiniz.com', button: 'Abone ol', note: 'Abonelik, e-postanıza gönderilen onay bağlantısıyla tamamlanır. İstediğiniz zaman çıkabilirsiniz.', privacy: 'KVKK Aydınlatma Metni', privacyHref: '/kvkk' };
 ---
 <section class="abonelik" aria-labelledby="abonelik-baslik">
-  <span class="eyebrow">BÜLTEN</span>
-  <h2 id="abonelik-baslik" class="h-sm">Yeni analizlerden haberdar olun</h2>
-  <p class="abonelik__lead">
-    Yeni blog yazıları ve tehdit istihbaratı notları e-postanıza gelsin.
-    Yalnızca kurumsal e-posta adresleri kabul edilir.
-  </p>
+  <span class="eyebrow">{t.eyebrow}</span>
+  <h2 id="abonelik-baslik" class="h-sm">{t.title}</h2>
+  <p class="abonelik__lead">{t.lead}</p>
 
-  <form id="abonelik-form" class="inline-form" novalidate>
+  <form id="abonelik-form" class="inline-form" data-lang={en ? 'en' : 'tr'} novalidate>
     <div class="field">
-      <label for="abonelik-eposta">Kurumsal e-posta</label>
-      <input id="abonelik-eposta" name="eposta" type="email" autocomplete="email" placeholder="ad@sirketiniz.com" required />
+      <label for="abonelik-eposta">{t.label}</label>
+      <input id="abonelik-eposta" name="eposta" type="email" autocomplete="email" placeholder={t.ph} required />
     </div>
     <input type="text" name="website" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
-    <button class="btn btn--primary" type="submit">Abone ol</button>
+    <button class="btn btn--primary" type="submit">{t.button}</button>
   </form>
 
   <p id="abonelik-durum" class="abonelik__durum" role="status" aria-live="polite" hidden></p>
 
   <p class="form-note">
-    Abonelik, e-postanıza gönderilen onay bağlantısıyla tamamlanır. İstediğiniz zaman çıkabilirsiniz.
-    <a class="link" href="/kvkk">KVKK Aydınlatma Metni</a>
+    {t.note}
+    <a class="link" href={t.privacyHref}>{t.privacy}</a>
   </p>
 </section>
 
@@ -41,6 +43,10 @@
     'icloud.com', 'me.com', 'mynet.com', 'proton.me', 'protonmail.com', 'gmx.com', 'aol.com',
   ]);
 
+  // Worker mesajları Türkçedir; İngilizce sayfada sabit İngilizce metin gösterilir.
+  const EN = form?.dataset.lang === 'en';
+  const msg = (tr: string, en: string) => (EN ? en : tr);
+
   function show(message: string, ok: boolean) {
     if (!status) return;
     status.textContent = message;
@@ -55,10 +61,10 @@
     const domain = email.split('@')[1] || '';
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return show('Geçerli bir e-posta adresi girin.', false);
+      return show(msg('Geçerli bir e-posta adresi girin.', 'Enter a valid email address.'), false);
     }
     if (FREE.has(domain)) {
-      return show('Lütfen kurumsal e-posta adresinizi kullanın. Gmail, Hotmail gibi ücretsiz adresler kabul edilmiyor.', false);
+      return show(msg('Lütfen kurumsal e-posta adresinizi kullanın. Gmail, Hotmail gibi ücretsiz adresler kabul edilmiyor.', 'Please use your corporate email address. Free addresses such as Gmail or Hotmail are not accepted.'), false);
     }
 
     const button = form.querySelector('button');
@@ -71,13 +77,13 @@
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
-        show(data.message || 'Onay bağlantısı e-postanıza gönderildi.', true);
+        show(msg(data.message || 'Onay bağlantısı e-postanıza gönderildi.', 'A confirmation link has been sent to your email. Click it to complete your subscription.'), true);
         form.reset();
       } else {
-        show(data.message || 'İşlem tamamlanamadı. Lütfen daha sonra tekrar deneyin.', false);
+        show(msg(data.message || 'İşlem tamamlanamadı. Lütfen daha sonra tekrar deneyin.', res.status === 422 ? 'This email address is not accepted. Please use a valid corporate address.' : 'The request could not be completed. Please try again later.'), false);
       }
     } catch {
-      show('Bağlantı hatası. Lütfen daha sonra tekrar deneyin.', false);
+      show(msg('Bağlantı hatası. Lütfen daha sonra tekrar deneyin.', 'Connection error. Please try again later.'), false);
     } finally {
       button?.removeAttribute('disabled');
     }

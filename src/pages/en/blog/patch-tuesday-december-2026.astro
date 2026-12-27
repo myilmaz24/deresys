@@ -1,0 +1,378 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import BlogAbonelik from '../../../components/BlogAbonelik.astro';
+
+const zeroDays = [
+  {
+    id: 'CVE-2026-139934',
+    title: 'Azure API Management — Elevation of Privilege',
+    cvss: '9.8',
+    note: 'Actively exploited. Exploitable over the network without authentication. Rotation of APIM and Key Vault secrets is required.',
+  },
+  {
+    id: 'CVE-2026-145693',
+    title: 'Microsoft Exchange Server — Spoofing / XSS',
+    cvss: '9.3',
+    note: 'Actively exploited. A specially crafted email runs code in the Outlook on the Web session. Verify the Emergency Mitigation Service mitigation.',
+  },
+  {
+    id: 'CVE-2026-135312',
+    title: 'Windows Narrator — Elevation of Privilege (FastUnlock)',
+    cvss: '—',
+    note: 'Publicly disclosed. An attacker with physical access can bypass sign-in restrictions from the lock screen.',
+  },
+  {
+    id: 'CVE-2026-20961',
+    title: 'Microsoft Entra Connect — Elevation of Privilege (SyncJacking)',
+    cvss: '—',
+    note: 'Publicly disclosed. An attacker with write access to a synchronised account can elevate to administrator in the Entra tenant.',
+  },
+];
+
+const counts = [
+  { source: 'Microsoft Security Update Guide', count: '1,329' },
+  { source: 'SANS ISC', count: '1,329' },
+  { source: 'Tenable', count: '1,323' },
+  { source: 'CrowdStrike', count: '1,314' },
+  { source: 'BleepingComputer', count: '1,541' },
+];
+
+const products = [
+  { name: 'Microsoft Office Excel', count: '115' },
+  { name: 'SQL Server', count: '103' },
+  { name: 'Microsoft Office Word', count: '54' },
+  { name: 'Windows Hyper-V', count: '52' },
+  { name: 'Visual Studio', count: '43' },
+];
+---
+<Base
+  title="Patch Tuesday: December 2026 — 1,329 CVEs and 4 zero-days | DERESYS Blog"
+  description="The December 2026 Patch Tuesday released 1,329 CVEs and 4 zero-days. Active exploitation in Exchange and Azure API Management, and a priority plan for NemesIIS (.NET Framework) and OpenSSH."
+  image="/blog/patch-tuesday-aralik-2026/cover.png"
+>
+  <PageHead
+    eyebrow="BLOG — THREAT INTELLIGENCE"
+    title="Patch Tuesday: December 2026 — 1,329 CVEs and 4 zero-days"
+    lead="Microsoft released four zero-days in the final Patch Tuesday of the year. Two are being actively exploited, in Exchange Server and Azure API Management."
+  />
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <img
+        class="article__cover"
+        src="/blog/patch-tuesday-aralik-2026/cover.png"
+        alt="December 2026 Patch Tuesday: 1,329 CVEs and 4 zero-days"
+      />
+      <article class="stack stack-8 prose">
+        <p class="muted small">
+          Published: 8 December 2026 · Category: Patch Management, Threat Intelligence · Sources: Microsoft MSRC Security Update Guide, BleepingComputer, SANS Internet Storm Center, CrowdStrike, Tenable
+        </p>
+
+        <div class="tldr">
+          <span class="eyebrow eyebrow--accent">TL;DR</span>
+          <ul>
+            <li>According to Microsoft's official Security Update Guide, 1,329 CVEs were released: Windows 811, Office 220, SQL Server 104.</li>
+            <li>Two flaws are actively exploited: CVE-2026-139934 (Azure API Management, CVSS 9.8) and CVE-2026-145693 (Exchange Server, CVSS 9.3).</li>
+            <li>There are two more publicly disclosed zero-days: CVE-2026-135312 (Windows Narrator) and CVE-2026-20961 (Entra Connect, SyncJacking).</li>
+            <li>CVE-2026-142748 (NemesIIS, .NET Framework RCE, CVSS 9.8) met active exploitation attempts within 24 hours of disclosure.</li>
+            <li>Organisations using Azure API Management Classic tiers should rotate all secrets and credentials in APIM and Key Vault.</li>
+          </ul>
+        </div>
+
+        <p>
+          In the last Patch Tuesday of 2026, Microsoft released its largest security update so far
+          (as it has been saying every month lately, always the largest) and drew attention with
+          four zero-days. The updates released on 8 December 2026 close two actively exploited
+          critical flaws in Exchange Server and Azure API Management and also resolve publicly
+          disclosed vulnerabilities in Windows Narrator and Entra Connect. Below we set out what
+          security teams in Turkey need to prioritise this month.
+        </p>
+
+        <h2 class="h-sm">How many vulnerabilities did the December 2026 Patch Tuesday fix?</h2>
+        <p>
+          According to Microsoft's official Security Update Guide, this month's package contains
+          1,329 CVEs. That figure includes 811 vulnerabilities in Windows, 220 in Office and 104 in
+          SQL Server.
+        </p>
+        <div class="cve-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Source</th>
+                <th>Reported CVE count</th>
+              </tr>
+            </thead>
+            <tbody>
+              {counts.map((c) => (
+                <tr>
+                  <td>{c.source}</td>
+                  <td>{c.count}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The difference arises because some sources also include in their total the Azure/Mariner
+          vulnerabilities published separately during the month, while others count only those
+          disclosed on Patch Tuesday itself. The number of vulnerabilities classed as critical also
+          ranges between 102 and 107 depending on the source, again because of differences in
+          counting methodology.
+        </p>
+        <p>
+          Whatever one makes of the numbers, the real message is clear: December was the largest
+          Patch Tuesday of 2026, and according to BleepingComputer, Microsoft's AI-assisted
+          vulnerability discovery processes played a part in the increase.
+        </p>
+
+        <h2 class="h-sm">This month's zero-days</h2>
+        <p>
+          Two vulnerabilities this month were already being used in real attacks, and organisations
+          need to give them the highest priority. Separately from the active exploitation, two
+          vulnerabilities had been publicly disclosed before the patch.
+        </p>
+
+        <div class="cve-table">
+          <table>
+            <thead>
+              <tr>
+                <th>CVE</th>
+                <th>Affected component</th>
+                <th>CVSS</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              {zeroDays.map((c) => (
+                <tr>
+                  <td>
+                    <a href={`https://msrc.microsoft.com/update-guide/vulnerability/${c.id}`} target="_blank" rel="noopener noreferrer">
+                      {c.id}
+                    </a>
+                  </td>
+                  <td>{c.title}</td>
+                  <td>{c.cvss}</td>
+                  <td class="muted small">{c.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">
+          CVSS scores for the Narrator and Entra Connect flaws are left blank in the table because
+          they were not stated in the draft source; they can be checked in the Microsoft Security
+          Update Guide.
+        </p>
+
+        <h3 class="subheading">CVE-2026-139934 — Azure API Management elevation of privilege (actively exploited)</h3>
+        <p>
+          This vulnerability, scored CVSS 9.8, lets an unauthenticated attacker perform
+          administrative operations on APIM (including secret management) by sending specially
+          crafted requests over the network.
+        </p>
+        <ul>
+          <li>According to CrowdStrike's analysis, the flaw has been linked to attacks targeting the Norwegian energy companies Equinor and Skagerak Energi.</li>
+          <li>Although Microsoft made the platform-side fix on 19 November, it does not invalidate credentials leaked earlier.</li>
+          <li>Organisations using the Developer, Basic, Standard and Premium (Classic) tiers need to rotate all secrets and credentials in APIM and the associated Key Vault.</li>
+        </ul>
+
+        <h3 class="subheading">CVE-2026-145693 — Microsoft Exchange Server spoofing (actively exploited)</h3>
+        <p>
+          This XSS vulnerability, scored CVSS 9.3, allows an attacker to run code in the victim's
+          Outlook on the Web session by sending a specially crafted email.
+        </p>
+        <ul>
+          <li>Discovered by Gregory Lesnewich of Proofpoint, the flaw is triggered when the user views the message.</li>
+          <li>Microsoft had published emergency mitigation measures before a permanent patch was released; SANS ISC draws attention to the advisory published this weekend.</li>
+          <li>Organisations running on-premises Exchange need to verify that the Exchange Emergency Mitigation Service has applied the relevant mitigation automatically, or apply it manually with the Exchange On-Premises Mitigation Tool.</li>
+        </ul>
+
+        <h3 class="subheading">CVE-2026-135312 — Windows Narrator elevation of privilege (publicly disclosed)</h3>
+        <p>
+          It allows an attacker with physical access to bypass sign-in restrictions by using
+          Narrator from the lock screen.
+        </p>
+        <ul>
+          <li>The flaw overlaps with the vulnerability known as “FastUnlock”, whose technical details were shared on GitHub by a researcher using the alias “Nightmare Eclipse”.</li>
+          <li>For the attack to work, the option to sign in with a Microsoft account must be enabled on the device.</li>
+          <li>Environments where physical access is treated as a control layer, such as shared workstations and kiosk setups, are particularly at risk.</li>
+        </ul>
+
+        <h3 class="subheading">CVE-2026-20961 — Microsoft Entra Connect elevation of privilege (publicly disclosed)</h3>
+        <p>
+          Related to the attack technique called “SyncJacking”, this flaw abuses the
+          synchronisation process between on-premises Active Directory and Entra ID.
+        </p>
+        <ul>
+          <li>It had previously been made public by Semperis researcher Tomer Nahum.</li>
+          <li>An attacker with write access to a synchronised account can elevate to administrator in the Entra cloud tenant.</li>
+          <li>“InvalidHardMatch” synchronisation errors may appear after patching; Microsoft published a separate troubleshooting guide to resolve them.</li>
+        </ul>
+
+        <h2 class="h-sm">Which product families received the most patches?</h2>
+        <p>As expected, most patches this month were concentrated in the Windows and Office families.</p>
+        <div class="cve-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>CVE count</th>
+              </tr>
+            </thead>
+            <tbody>
+              {products.map((p) => (
+                <tr>
+                  <td>{p.name}</td>
+                  <td>{p.count}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>In CrowdStrike's categorisation, Windows stood out with 804, Extended Security Updates (ESU) with 706 and Microsoft Office with 281 vulnerabilities.</li>
+          <li>By attack technique, elevation of privilege (EoP) vulnerabilities make up about 42.6% of the total and remote code execution (RCE) 29.5–29.6%.</li>
+        </ul>
+
+        <h2 class="h-sm">Which other critical vulnerabilities matter?</h2>
+        <p>
+          Apart from the zero-days, there are a few more critical vulnerabilities that need
+          attention from an attack surface point of view.
+        </p>
+        <ul>
+          <li>
+            <strong>Windows Hyper-V:</strong> CrowdStrike reports 38 critical CVEs in total,
+            including RCE flaws targeting the hypervisor (CVE-2026-116709, CVE-2026-116711) and
+            CVE-2026-116713, which allows elevation of privilege within the virtualisation
+            boundary. Besides Azure infrastructure, Hyper-V also affects features such as Windows
+            Sandbox and Credential Guard.
+          </li>
+          <li>
+            <strong>Microsoft Office SharePoint (CVE-2026-130196):</strong> scored CVSS 9.8, this
+            flaw allows an unauthenticated attacker to run code through deserialisation of untrusted
+            data and is assessed as “exploitation more likely”.
+          </li>
+          <li>
+            <strong>Attack surface through the preview pane:</strong> CrowdStrike points to five
+            separate code execution vulnerabilities in Visio, PowerPoint, Outlook and Windows Text
+            Shaping that can be triggered through the preview pane; this poses a significant risk
+            for phishing attacks.
+          </li>
+        </ul>
+
+        <h3 class="subheading">CVE-2026-142748 — .NET Framework remote code execution (NemesIIS), CVSS 9.8 / Critical</h3>
+        <p>
+          This vulnerability, named “NemesIIS”, stems from a code injection flaw in the runtime
+          compilation pipeline of the classic .NET Framework (System.Web). Using characters in a
+          specially crafted HTTP request, an unauthenticated attacker can escape the ASP.NET dynamic
+          compiler and run code with the privileges of the IIS worker process.
+        </p>
+        <ul>
+          <li>Affected versions: .NET Framework 3.5, 4.6.2, 4.7, 4.7.1, 4.7.2, 4.8, 4.8.1. <strong>.NET 5+ and .NET Core are not affected.</strong></li>
+          <li>Attack vector: over the network, without authentication or user interaction.</li>
+          <li>The vulnerability met active exploitation attempts within 24 hours of the 8 December disclosure; WatchTowr and GreyNoise observed PoC and scanning traffic.</li>
+          <li>For environments that cannot be patched urgently, the custom rule sets Microsoft published for Azure WAF (Front Door, Application Gateway) should be enabled.</li>
+          <li>Additional temporary measure: setting <code>Switch.System.IO.UseLegacyPathHandling</code> to <code>false</code> in the application configuration file disables the legacy path handling mechanism.</li>
+        </ul>
+
+        <h3 class="subheading">CVE-2026-135353 — Windows OLE remote code execution, CVSS 9.8 / Critical</h3>
+        <p>
+          In the “exploitation more likely” category; the flaw in OLE object processing allows
+          remote code execution.
+        </p>
+
+        <h3 class="subheading">CVE-2026-125570 — Microsoft OpenSSH for Windows remote code execution, CVSS 9.8 / Critical</h3>
+        <p>
+          A stack-based buffer overflow in the OpenSSH server implementation included in Windows
+          allows an unauthenticated attacker to run code on the target system over the network.
+        </p>
+        <ul>
+          <li>Affected platforms: Windows 10 (1809, 21H2, 22H2), Windows 11 (24H2, 25H2, 26H1, 26H2), Windows Server 2019, 2022, 2025.</li>
+          <li>Attack vector: over the network, without authentication or user interaction (CVSS vector: <code>AV:N/AC:L/PR:N/UI:N</code>).</li>
+          <li>As of December 2026 there is no evidence of active exploitation; but since exploit maturity is marked “Unproven”, attacks are considered to be in preparation.</li>
+          <li>Servers that expose SSH to the internet should review network-layer controls limiting SSH port access to trusted sources and prioritise the patch.</li>
+        </ul>
+
+        <h2 class="h-sm">Why is Exchange Server in the spotlight again?</h2>
+        <p>
+          Exchange Server stood out this month not only for the actively exploited zero-day but also
+          for several critical RCE flaws.
+        </p>
+        <ul>
+          <li>CVE-2026-118158 and CVE-2026-132575 are use-after-free flaws scored CVSS 9.8; for CVE-2026-118158 Microsoft states that it is enough for the attacker to send an email with a specially crafted attachment, the server triggering the flaw while indexing attachments.</li>
+          <li>CVE-2026-132569 (heap-based overflow) and CVE-2026-132572 (use-after-free) are critical with a CVSS score of 8.1.</li>
+          <li>According to Tenable, this is the seventh consecutive month in which Exchange Server has been patched, and the product has received 58 CVEs in total since 2022.</li>
+        </ul>
+        <p>
+          With this profile, Exchange servers that face the internet and handle authentication of
+          mail traffic remain a constantly attractive target for attackers.
+        </p>
+
+        <h2 class="h-sm">What should organisations prioritise this month?</h2>
+        <p>
+          Given the large volume, rather than trying to assess vulnerabilities one by one, a fast
+          and comprehensive patch strategy is needed; as SANS ISC also stresses, spend your time
+          patching, not debating.
+        </p>
+        <ul>
+          <li><strong>Urgent rotation:</strong> organisations using Azure API Management Classic tiers (Developer, Basic, Standard, Premium) should immediately rotate all credentials and secrets in APIM and Key Vault.</li>
+          <li><strong>Verify the Exchange mitigation:</strong> teams running on-premises Exchange should check that the Emergency Mitigation Service has automatically applied the mitigation for CVE-2026-145693; if not, enable it manually.</li>
+          <li><strong>Apply the NemesIIS patch (CVE-2026-142748) urgently:</strong> install the December update on all Windows/IIS servers hosting .NET Framework based ASP.NET applications. If patching is not possible, enable the Azure WAF rules and check the <code>UseLegacyPathHandling</code> setting.</li>
+          <li><strong>Review OpenSSH servers (CVE-2026-125570):</strong> Windows systems with SSH enabled should receive the patch; use network access control so that SSH is accepted only from trusted sources.</li>
+          <li><strong>Review physical access controls:</strong> because of the Narrator vulnerability, lock screen security should be reassessed on devices where Microsoft account sign-in is enabled.</li>
+          <li><strong>Monitor Entra synchronisation logs:</strong> watch for “InvalidHardMatch” errors after patching and resolve them following Microsoft's guide.</li>
+          <li><strong>Prioritise Hyper-V and SharePoint servers:</strong> because of critical RCE/EoP flaws, virtualisation infrastructure and SharePoint servers should be validated quickly in test environments and moved to production.</li>
+        </ul>
+
+        <h2 class="h-sm">Conclusion</h2>
+        <p>
+          With both its volume and its actively exploited zero-days, the December 2026 Patch Tuesday
+          closes the year on a busy note. The order of priority for organisations in Turkey is
+          clear: first close the active exploitation in Exchange and Azure API Management, then
+          address the publicly disclosed risks in Entra Connect and Narrator, and finally put
+          components with a broad attack surface, such as Hyper-V and SharePoint, through a full
+          test-to-production cycle.
+        </p>
+
+        <p class="muted small">
+          This article is based on publications by the Microsoft MSRC Security Update Guide,
+          BleepingComputer, SANS Internet Storm Center, CrowdStrike and Tenable. CVE counts and CVSS
+          values may differ from vendor to vendor depending on source methodology.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <BlogAbonelik />
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">CONTACT</span>
+          <h2 class="h">Need help prioritising patches?</h2>
+        </div>
+        <div class="stack stack-8">
+          <p class="lead prose">
+            If you are not sure how much of your inventory is affected by these CVEs, a short
+            conversation is usually enough.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/en/contact/">Request a meeting</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  @import '../../../styles/pages/patch-tuesday.css';
+</style>

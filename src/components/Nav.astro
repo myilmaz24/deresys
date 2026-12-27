@@ -1,31 +1,49 @@
 ---
 import emblem from '../assets/emblem-orange.svg?raw';
 import wordmark from '../assets/word-dark.svg?raw';
-import { solutions } from '../data/menu.mjs';
+import { solutions as solutionsTr } from '../data/menu.mjs';
+import { solutions as solutionsEn } from '../data/menu.en.mjs';
+import { alternates, isEnglish } from '../i18n/index.mjs';
+
+const en = isEnglish(Astro.url.pathname);
+const alt = await alternates(Astro.url.pathname);
+const solutions = en ? solutionsEn : solutionsTr;
+const trHref = alt?.tr ?? '/';
+const enHref = alt?.en ?? '/en/';
+const t = en
+  ? { base: '/en/solutions', home: '/en/', homeLabel: 'DERESYS home', open: 'Open menu', close: 'Close menu', main: 'Main menu', sub: 'Solutions submenu', incident: '24/7 Incident Line', hotline: '/en/hotline/', contact: '/en/contact/', cta: 'Request a meeting' }
+  : { base: '/cozumler', home: '/', homeLabel: 'DERESYS ana sayfa', open: 'Menüyü aç', close: 'Menüyü kapat', main: 'Ana menü', sub: 'Çözümler alt menüsü', incident: '7/24 Olay Hattı', hotline: '/hotline/', contact: '/iletisim', cta: 'Görüşme talep edin' };
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const links = [
-  { href: '/cozumler', label: 'Çözümler', mega: true },
-  { href: '/hakkinda', label: 'Hakkında' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/iletisim', label: 'İletişim' },
-];
+const links = en
+  ? [
+      { href: '/en/solutions', label: 'Solutions', mega: true },
+      { href: '/en/about', label: 'About' },
+      { href: '/en/blog', label: 'Blog' },
+      { href: '/en/contact', label: 'Contact' },
+    ]
+  : [
+      { href: '/cozumler', label: 'Çözümler', mega: true },
+      { href: '/hakkinda', label: 'Hakkında' },
+      { href: '/blog', label: 'Blog' },
+      { href: '/iletisim', label: 'İletişim' },
+    ];
 const isActive = (href) => path === href || path.startsWith(href + '/');
 
 // 7/24 olay müdahale hattı. Bkz. COPY.md — Olay Müdahale Hattı.
 ---
 <header class="nav">
   <div class="wrap nav__inner">
-    <a href="/" class="brand" aria-label="DERESYS ana sayfa">
+    <a href={t.home} class="brand" aria-label={t.homeLabel}>
       <span class="brand__emblem" set:html={emblem} />
       <span class="brand__word" set:html={wordmark} />
     </a>
 
-    <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menüyü aç">
+    <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label={t.open} data-open={t.open} data-close={t.close}>
       <span></span><span></span><span></span>
     </button>
 
-    <nav id="nav-menu" class="nav__menu" aria-label="Ana menü">
+    <nav id="nav-menu" class="nav__menu" aria-label={t.main}>
       <ul class="nav__list">
         {links.map((l) => (
           <li class:list={{ 'has-mega': l.mega }}>
@@ -33,7 +51,7 @@ const isActive = (href) => path === href || path.startsWith(href + '/');
                aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
             {l.mega && (
               <>
-                <button type="button" class="mega__toggle" aria-expanded="false" aria-controls="mega-panel" aria-label="Çözümler alt menüsü">
+                <button type="button" class="mega__toggle" aria-expanded="false" aria-controls="mega-panel" aria-label={t.sub}>
                   <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5.5 7 9l4-3.5" stroke="currentColor" stroke-width="1.6" /></svg>
                 </button>
                 <div class="mega" id="mega-panel">
@@ -41,7 +59,7 @@ const isActive = (href) => path === href || path.startsWith(href + '/');
                     <div class="mega__grid">
                       {solutions.map((g) => (
                         <div class="mega__col">
-                          <a class="mega__head" href={`/cozumler#${g.id}`}>{g.title}</a>
+                          <a class="mega__head" href={`${t.base}#${g.id}`}>{g.title}</a>
                           <ul>
                             {g.items.map((it) => (
                               <li>
@@ -68,10 +86,14 @@ const isActive = (href) => path === href || path.startsWith(href + '/');
         ))}
       </ul>
       <div class="nav__ctas">
-        <a class="btn btn--secondary nav__cta nav__cta--incident" href="/hotline/">
-          7/24 Olay Hattı
+        <div class="lang" role="group" aria-label="Dil / Language">
+          <a href={trHref} lang="tr" hreflang="tr" aria-label="Türkçe" class:list={['lang__item', { 'is-active': !en }]} aria-current={!en ? 'true' : undefined}>TR</a>
+          <a href={enHref} lang="en" hreflang="en" aria-label="English" class:list={['lang__item', { 'is-active': en }]} aria-current={en ? 'true' : undefined}>EN</a>
+        </div>
+        <a class="btn btn--secondary nav__cta nav__cta--incident" href={t.hotline}>
+          {t.incident}
         </a>
-        <a class="btn btn--primary nav__cta" href="/iletisim">Görüşme talep edin</a>
+        <a class="btn btn--primary nav__cta" href={t.contact}>{t.cta}</a>
       </div>
     </nav>
   </div>
@@ -140,7 +162,11 @@ const isActive = (href) => path === href || path.startsWith(href + '/');
     align-items: center;
     gap: var(--space-3);
   }
-  .nav__cta { padding: 10px 18px; }
+  .nav__cta { padding: 10px 18px; white-space: nowrap; }
+  .lang { display: flex; border: 1px solid var(--border-strong); border-radius: var(--radius-control); overflow: hidden; }
+  .lang__item { font-family: var(--font-mono); font-size: var(--text-eyebrow); padding: 8px 10px; color: var(--text-muted); text-decoration: none; }
+  .lang__item:hover { color: var(--text-primary); }
+  .lang__item.is-active { background: var(--bg-surface-2); color: var(--color-accent); }
   .nav__cta--incident { white-space: nowrap; }
 
   .nav__toggle {
@@ -182,6 +208,7 @@ const isActive = (href) => path === href || path.startsWith(href + '/');
     .nav__link.is-active { color: var(--color-accent); }
     .nav__ctas { flex-direction: column; align-items: stretch; gap: var(--space-3); }
     .nav__cta { justify-content: center; }
+    .lang { align-self: flex-start; }
   }
   /* Çözümler mega menüsü */
   .mega__toggle {
@@ -246,7 +273,7 @@ const isActive = (href) => path === href || path.startsWith(href + '/');
   toggle?.addEventListener('click', () => {
     const open = menu.classList.toggle('is-open');
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+    toggle.setAttribute('aria-label', open ? toggle.dataset.close : toggle.dataset.open);
   });
 
   // Çözümler menüsü: üzerine gelince CSS açar; ok düğmesi dokunmatik ve klavye içindir.

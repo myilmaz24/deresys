@@ -1,0 +1,7 @@
+  .wrap { display: grid; gap: var(--space-16); }
+  .block { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-16); align-items: start; }
+  .statement { margin: 0; font-size: 1.25rem; line-height: 1.7; color: var(--color-text, inherit); max-width: 60ch; }
+  @media (max-width: 900px) {
+    .block { grid-template-columns: 1fr; gap: var(--space-4); }
+    .statement { font-size: 1.125rem; }
+  }

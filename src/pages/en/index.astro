@@ -1,0 +1,237 @@
+---
+import Base from '../../layouts/Base.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import emblem from '../../assets/emblem-orange.svg?raw';
+import { getCollection } from 'astro:content';
+import { groupBanners, tehdit, edrNdr } from '../../data/services.en.mjs';
+import { technologies } from '../../data/technologies.mjs';
+
+const latestPosts = (await getCollection('blogEn', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const siteUrl = Astro.site.href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${siteUrl}#org`,
+      name: 'Deresys Siber Güvenlik',
+      legalName: 'Deresys Siber Güvenlik ve Teknoloji Ltd. Şti.',
+      url: siteUrl,
+      logo: `${siteUrl}apple-touch-icon.png`,
+      email: 'info@deresys.com.tr',
+      telephone: '+905521238956',
+      address: { '@type': 'PostalAddress', addressLocality: 'Gölbaşı', addressRegion: 'Ankara', addressCountry: 'TR' },
+      areaServed: 'TR',
+      foundingDate: '2026',
+      knowsAbout: ['SOC consulting', 'AI SOC', 'Incident response', 'Threat hunting', 'Detection engineering', 'SIEM', 'SOAR', 'vCISO'],
+    },
+    { '@type': 'WebSite', '@id': `${siteUrl}#site`, url: siteUrl, name: 'Deresys', inLanguage: 'en', publisher: { '@id': `${siteUrl}#org` } },
+  ],
+};
+
+const slogans = [
+  'Enterprise Cyber Security for Businesses of Every Size.',
+  'Smarter Security Decisions for People, AI and Technology.',
+  'Understand Better. Decide Faster. Stay Safer.',
+];
+
+// TODO: kaynak doğrulanmadan yayınlanmamalı
+const stats = [
+  { value: 63, text: '63% of organisations worldwide experienced a significant cyber security incident last year.' },
+  { value: 56, text: 'AI-based attacks worldwide rose by 56% compared with the previous year.' },
+  { value: 25, text: 'At least 25% of malicious attackers have built AI into their methods.' },
+];
+
+const services = [
+  {
+    code: 'CS',
+    thumb: groupBanners.danismanlik.thumb,
+    thumbAlt: groupBanners.danismanlik.imageAlt,
+    title: 'Consulting Services',
+    body: 'We measure your security maturity, build your incident response readiness and take on information security governance as your vCISO.',
+    note: 'Incident response readiness, strategy and roadmap, SOC, vCISO, AI security and AI SOC consulting.',
+    href: '/en/solutions#danismanlik',
+  },
+  {
+    code: 'ES',
+    thumb: groupBanners.operasyonel.thumb,
+    thumbAlt: groupBanners.operasyonel.imageAlt,
+    title: 'Engineering Services',
+    body: 'We deploy, integrate and operate your security platforms, and validate your detection coverage through testing.',
+    note: 'SIEM / SOAR, cyber detection, SOC deployment and integration, detection and response services.',
+    href: '/en/solutions#muhendislik',
+  },
+  {
+    code: 'SS',
+    thumb: tehdit.thumb,
+    thumbAlt: tehdit.imageAlt,
+    title: 'Specialized Security Services',
+    body: 'We look for signs of a breach, hunt for threats and stand by you during incident response.',
+    note: 'Compromise Assessment, Incident Response and Threat Hunting.',
+    href: '/en/solutions#ozel',
+  },
+  {
+    code: 'TS',
+    thumb: edrNdr.thumb,
+    thumbAlt: edrNdr.imageAlt,
+    title: 'Technology Solutions',
+    body: 'Third-party cyber security solutions, in a line of business run separately from consulting.',
+    note: 'Apire, Binalyze AIR, CyberFortress, ICS Fusion, OctoXLabs, OSM and Priam AVA.',
+    href: '/en/solutions#teknoloji',
+  },
+];
+---
+<Base
+  title="Deresys Cyber Security · SOC, AI SOC and Incident Response"
+  description="Deresys, based in Ankara, provides SOC consulting, AI SOC, incident response and detection engineering services."
+>
+  <JsonLd slot="head" data={schema} />
+  <section class="hero">
+    <div class="hero__mark" aria-hidden="true" set:html={emblem} />
+    <div class="wrap hero__inner">
+      <div class="hero__grid">
+        <div class="hero__text">
+          <span class="eyebrow eyebrow--accent">SECURE, SMART, CONTINUOUS</span>
+          <h1 class="display hero__title">
+            <span class="rotator" data-rotator>
+              {slogans.map((t, i) => (
+                <span class={`rotator__item${i === 0 ? ' is-active' : ''}`} aria-hidden={i === 0 ? undefined : 'true'}>{t}</span>
+              ))}
+            </span>
+          </h1>
+          <p class="lead hero__lead">
+            Deresys helps organisations run their cyber security investments <mark class="hl">more effectively and efficiently</mark>,
+            and delivers services to that end.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/en/contact/">Request a meeting</a>
+            <a class="arrow-link" href="/en/hotline/">Under attack? 24/7 line: +90 552 123 89 56</a>
+          </div>
+        </div>
+        <figure class="hero__figure">
+          <img src="/gorseller/hero-analist.webp" alt="Security specialist analysing data at a screen at night" width="740" height="493" fetchpriority="high" decoding="async" />
+        </figure>
+      </div>
+
+      <ul class="stats" aria-label="Industry figures">
+        {stats.map((st) => (
+          <li class="stat">
+            <span class="stat__num"><span data-count={st.value}>{st.value}</span>%</span>
+            <span class="stat__txt">{st.text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="svc-list">
+        {services.map((s) => (
+          <a class="card card--ray svc" href={s.href}>
+            <img class="svc__thumb post-thumb" src={s.thumb} alt={s.thumbAlt} width="480" height="270" loading="lazy" decoding="async" />
+            <div class="svc__body">
+              <span class="eyebrow eyebrow--accent">{s.code}</span>
+              <h2 class="h-sm">{s.title}</h2>
+              <p class="muted small">{s.body}</p>
+              <p class="dim small">{s.note}</p>
+            </div>
+            <span class="svc__foot arrow-link">
+              Details
+              <svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5"
+                      stroke-linecap="square" />
+              </svg>
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <div class="vendors" aria-label="Technologies we support">
+        <div class="vendors__track">
+          {[0, 1].map((n) => (
+            <ul class="vendors__row" aria-hidden={n === 1 ? 'true' : undefined}>
+              {technologies.map((t) => <li>{t.name}</li>)}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">BLOG</span>
+          <h2 class="h">Articles</h2>
+          <a class="split__thumb-link" href="/en/blog/" tabindex="-1" aria-hidden="true">
+            <img class="split__thumb post-thumb" src="/gorseller/articles-thumb-en.webp" alt="" width="480" height="270" loading="lazy" decoding="async" />
+          </a>
+        </div>
+        <div class="stack stack-8">
+          <p class="lead prose">
+            If you want to see how we work, read the blog. We write about detection rules,
+            SIEM content management, incident response practice and compliance frameworks.
+          </p>
+          <div class="stack stack-4 blog-teaser">
+            {latestPosts.map((post) => (
+              <a class="teaser-post" href={`/en/blog/${post.slug}/`}>
+                <span class="dim small"><time datetime={post.data.pubDate.toISOString()}>{dateFmt.format(post.data.pubDate)}</time></span>
+                <span class="teaser-post__title">{post.data.title}</span>
+              </a>
+            ))}
+          </div>
+          <a class="arrow-link" href="/en/blog/">
+            All posts
+            <svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="square" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">CONTACT</span>
+          <h2 class="h">Explore our solutions</h2>
+          <a class="split__thumb-link" href="/en/contact/" tabindex="-1" aria-hidden="true">
+            <img class="split__thumb post-thumb" src="/gorseller/contact-thumb-en.webp" alt="" width="480" height="270" loading="lazy" decoding="async" />
+          </a>
+        </div>
+        <div class="stack stack-8">
+          <p class="lead prose">
+            If you are not sure which service suits you, a short meeting is usually enough.
+            We listen to where you are now and talk about where it makes sense to start.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/en/contact/">Request a meeting</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import '../../scripts/index';
+  </script>
+</Base>
+
+<style>
+  @import '../../styles/pages/index.css';
+</style>

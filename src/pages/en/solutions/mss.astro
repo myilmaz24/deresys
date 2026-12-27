@@ -1,0 +1,82 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Cta from '../../../components/Cta.astro';
+
+const steps = [
+  { code: '1', title: 'Scope and access', body: 'Together we decide which systems (Splunk, IBM QRadar and, at later stages, your EDR, firewall and DLP solutions) are in scope. Access is always read-only; we have no permission to change, delete or update configuration on your systems.' },
+  { code: '2', title: 'Initial assessment (baseline)', body: 'Before the service starts we carry out a thorough initial assessment of your environment. It gives a clear picture of where you stand and a point of comparison for later reports.' },
+  { code: '3', title: 'Ongoing monitoring', body: 'At regular intervals (daily and weekly) we connect to your systems and check two layers: operational health (are your systems running, is data flow interrupted, are you nearing capacity or licence limits) and security posture (are your detection rules and policies current, which MITRE ATT&CK techniques are still blind spots).' },
+  { code: '4', title: 'Reporting and advice', body: 'We share findings regularly: a daily status summary, a weekly analysis and a monthly executive review. For a critical finding we propose a concrete, actionable step; you always decide when and how to apply it.' },
+];
+---
+<Base
+  title="MSS — Security Technology Management and Monitoring | DERESYS"
+  description="Security technology management and monitoring for your Splunk and IBM QRadar environments; periodic health checks and MITRE ATT&CK detection coverage analysis."
+>
+  <PageHead
+    eyebrow="MSS · OPERATIONAL SERVICES"
+    title="Security technology management and monitoring"
+    lead="Make sure your security investments are really working."
+  />
+
+  <section class="section">
+    <div class="wrap stack stack-12">
+      <div class="block" id="sorun">
+        <h2 class="h-sm block__title">The problem</h2>
+        <p class="muted">
+          Most organisations invest heavily in security tools such as SIEM, EDR and DLP. Yet nobody
+          systematically tracks whether these tools are working properly, whether their rules are
+          still current, or which threat techniques you remain exposed to. It is one of the most
+          common blind spots through which security investments quietly lose value.
+        </p>
+      </div>
+
+      <div class="block" id="bu-ne-degil">
+        <h2 class="h-sm block__title">This is not a SOC service</h2>
+        <div class="stack stack-4">
+          <p class="muted">
+            Under MSS, DERESYS does not commit to 24/7 real-time monitoring or incident response; for
+            incidents, the <a class="link" href="/en/hotline/">Incident Response Line</a> is a separate
+            service. We never access your systems with write or change privileges — we only observe,
+            verify and report. Decisions and implementation always remain with you.
+          </p>
+          <p class="muted">
+            If you are planning to build a SOC, or want an independent view of how effective your
+            current SOC/MSSP is, that is covered by our <a href="/en/solutions/soc-consulting/#assure">SOC
+            Consulting</a> service.
+          </p>
+        </div>
+      </div>
+
+      <div class="block" id="nasil-calisiyoruz">
+        <h2 class="h-sm block__title">How we work</h2>
+        <div class="stack stack-8 steps">
+          {steps.map((s) => (
+            <div class="step">
+              <span class="eyebrow eyebrow--accent">{s.code}</span>
+              <h3 class="subheading">{s.title}</h3>
+              <p class="muted">{s.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="block" id="kimler-icin">
+        <h2 class="h-sm block__title">Who it is for</h2>
+        <p class="muted">
+          Designed for medium and large organisations that have invested in enterprise SIEM platforms
+          such as Splunk and IBM QRadar and have their own IT/security team, but limited specialist
+          capacity to keep these tools healthy at all times.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+  <Cta />
+</Base>
+
+<style>
+  @import '../../../styles/pages/cozumler-mss.css';
+</style>

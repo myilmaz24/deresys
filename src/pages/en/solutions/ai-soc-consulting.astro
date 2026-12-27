@@ -1,0 +1,31 @@
+---
+import ServicePage from '../../../layouts/ServicePage.astro';
+
+const service = {
+  "metaTitle": "AI SOC Consulting",
+  "description": "AI readiness assessment and AI SOC transformation consulting for security operations centres.",
+  "eyebrow": "CONSULTING SERVICES",
+  "title": "AI SOC consulting",
+  "lead": "We help your SOC work with AI in a way that is measurable, human-approved and compliant with regulation. The two services are designed as a single path.",
+  "componentsTitle": "Service scope",
+  "components": [
+    {
+      "code": "SOC-AIR",
+      "title": "Readiness and maturity assessment",
+      "body": "Answers with evidence where to place AI and under which conditions: readiness scorecard, use case portfolio, baseline metrics, regulatory constraint map, business case and roadmap."
+    },
+    {
+      "code": "SOC-AIX",
+      "title": "AI SOC transformation consulting",
+      "body": "The move from shadow mode to controlled autonomy: target operating model, guardrail policy, authority records and KPI dashboard."
+    }
+  ],
+  "related": {
+    "text": "This page describes the consulting service. If you want us to run your SOC operations:",
+    "label": "Deresys AI SOC",
+    "href": "/en/solutions/ai-soc/"
+  },
+  "note": "We do not select or sell a platform in this service; the choice is yours. Deresys has a technical service partnership with Priam Cyber AI."
+};
+---
+<ServicePage service={service} />

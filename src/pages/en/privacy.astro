@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Draft from '../../components/Draft.astro';
+---
+<Base title="Privacy Notice (KVKK) | DERESYS">
+  <PageHead eyebrow="LEGAL" title="Privacy Notice (KVKK)" />
+
+  <section class="section">
+    <div class="wrap stack stack-8">
+      <Draft label="TO BE COMPLETED" need={'This is a legal text and is not drafted speculatively. It cannot be prepared without: registered company name, full address, MERSIS number and data controller contact details.'} />
+      <div class="note">
+        <span class="eyebrow">ALSO TO BE CLARIFIED</span>
+        <p class="muted small">
+          Where form data is stored, the retention period and any transfer abroad.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  @import '../../styles/pages/kvkk.css';
+</style>

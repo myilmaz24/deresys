@@ -180,35 +180,5 @@ const cves = [
 </Base>
 
 <style>
-  .tldr {
-    background: var(--bg-surface-1);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-card);
-    padding: var(--card-padding);
-  }
-  .tldr .eyebrow { display: block; margin-bottom: var(--space-4); }
-  .tldr ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-3); }
-
-  .cve-table { overflow-x: auto; }
-  .cve-table table { width: 100%; border-collapse: collapse; font-size: 0.92em; }
-  .cve-table th, .cve-table td {
-    text-align: left;
-    padding: var(--space-4) var(--space-5, 16px);
-    border-bottom: 1px solid var(--border-subtle);
-    vertical-align: top;
-  }
-  .cve-table th { font-weight: 600; }
-  .cve-table a { color: var(--color-accent); }
-
-  .split {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: var(--space-16);
-    align-items: start;
-  }
-  .split .eyebrow { margin-bottom: var(--space-4); }
-
-  @media (max-width: 900px) {
-    .split { grid-template-columns: 1fr; gap: var(--space-8); }
-  }
+  @import '../../styles/pages/patch-tuesday.css';
 </style>

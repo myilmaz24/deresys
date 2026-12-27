@@ -1,0 +1,88 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import SupportedTechnologies from '../../../components/SupportedTechnologies.astro';
+import { solutions } from '../../../data/menu.en.mjs';
+
+const aisoc = {
+  eyebrow: 'NEW · AI SOC',
+  title: 'Deresys AI SOC',
+  body: 'An AI-assisted SOC operating model with 24/7 human-in-the-loop coverage. L1 triage runs autonomously with Priam Cyber AI’s AVA product; verification, response and decision authority stay with the Deresys team.',
+  href: '/en/solutions/ai-soc/',
+};
+---
+<Base
+  title="Solutions — Cyber Security Services and Solutions | DERESYS"
+  description="Consulting services, engineering services, specialized security services and technology solutions."
+>
+  <PageHead
+    eyebrow="SOLUTIONS"
+    title="Cyber security solutions"
+    lead="Our solutions fall under four headings: consulting services, engineering services, specialized security services and technology solutions."
+  />
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <a class="aisoc card--ray" href={aisoc.href}>
+        <div class="aisoc__main">
+          <span class="eyebrow eyebrow--accent">{aisoc.eyebrow}</span>
+          <h2 class="h-sm">{aisoc.title}</h2>
+          <p class="muted aisoc__body">{aisoc.body}</p>
+        </div>
+        <span class="arrow-link aisoc__go">
+          Details
+          <svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+          </svg>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section">
+    <div class="wrap stack stack-12">
+      {solutions.map((g) => (
+        <div class="group" id={g.id}>
+          <h2 class="h-sm group__title">{g.title}</h2>
+          {g.id === 'teknoloji' && <p class="dim small">Product supply is a line of business run separately from our consulting services.</p>}
+          <ul class="grid">
+            {g.items.map((it) => it.points ? (
+              <li class="tile" id={it.id}>
+                <h3 class="subheading">{it.title}</h3>
+                <span class="eyebrow eyebrow--accent">{it.sub}</span>
+                <ul class="tile__points muted small">
+                  {it.points.map((t) => <li>{t}</li>)}
+                </ul>
+                <span class="tile__more">
+                  {it.detail && <a href={it.detail.href}>{it.detail.label}</a>}
+                  {it.site && <a href={`https://${it.site}`} target="_blank" rel="noopener noreferrer">{it.site}</a>}
+                  <a href="/en/contact/">Get information</a>
+                </span>
+              </li>
+            ) : (
+              <li class="tile">
+                <a class="tile__main" href={it.href}>
+                  <span class="subheading">{it.title}</span>
+                  <span class="muted small">{it.sub}</span>
+                </a>
+                {it.more && (
+                  <span class="tile__more">
+                    {it.more.map((m) => <a href={m.href}>{m.label}</a>)}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <SupportedTechnologies />
+</Base>
+
+<style>
+  @import '../../../styles/pages/cozumler-index.css';
+</style>

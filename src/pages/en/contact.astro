@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+---
+<Base title="Contact | DERESYS" description="Meeting requests and contact details.">
+  <PageHead
+    eyebrow="CONTACT"
+    title="Contact"
+    lead="If you are not sure which service suits you, a short meeting is usually enough. We listen to where you are now and talk about where it makes sense to start."
+  />
+
+  <section class="section">
+    <div class="wrap contact">
+      <div class="contact__form">
+        <h2 class="h-sm">Meeting request</h2>
+        <p id="c-success" class="form-success" hidden>
+          We have received your request. We will get back to you as soon as possible.
+        </p>
+        <form id="c-form" class="form-grid" method="post" action="https://formsubmit.co/info@deresys.com.tr">
+          <input type="hidden" name="_subject" value="New meeting request (EN) — deresys.com.tr" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_next" value="https://deresys.com.tr/en/contact/?gonderildi=1" />
+          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="field">
+            <label for="c-name">Full name</label>
+            <input id="c-name" name="ad" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="c-org">Organisation</label>
+            <input id="c-org" name="kurum" type="text" autocomplete="organization" required />
+          </div>
+          <div class="field">
+            <label for="c-mail">Email</label>
+            <input id="c-mail" name="eposta" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="c-tel">Phone <span class="dim">(optional)</span></label>
+            <input id="c-tel" name="telefon" type="tel" autocomplete="tel" />
+          </div>
+          <div class="field field--full">
+            <label for="c-msg">Message</label>
+            <textarea id="c-msg" name="mesaj" required></textarea>
+          </div>
+          <div class="field--full">
+            <button class="btn btn--primary" type="submit">Send</button>
+          </div>
+        </form>
+        <p class="form-note">
+          The information you leave is used only to reply to your request.
+          <a class="link" href="/en/privacy/">Privacy Notice</a>
+        </p>
+      </div>
+
+      <aside class="contact__side">
+        <h2 class="h-sm">Direct contact</h2>
+        <dl class="dl">
+          <dt class="eyebrow">EMAIL</dt>
+          <dd><a class="link" href="mailto:info@deresys.com.tr">info@deresys.com.tr</a></dd>
+          <dt class="eyebrow">PHONE</dt>
+          <dd><a class="link" href="tel:+905521238956">+90 552 123 89 56</a></dd>
+          <dt class="eyebrow">ADDRESS</dt>
+          <dd>Deresys Siber Güvenlik - Gölbaşı/Ankara, Türkiye</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  @import '../../styles/pages/iletisim.css';
+</style>
+
+<script>
+  import '../../scripts/iletisim';
+</script>

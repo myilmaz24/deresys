@@ -1,0 +1,179 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import BlogAbonelik from '../../../components/BlogAbonelik.astro';
+
+const cves = [
+  {
+    id: 'CVE-2026-68820',
+    title: 'Windows Ancillary Function Driver for WinSock — Elevation of Privilege',
+    cvss: '7.0',
+    note: 'Confirmed as actively exploited; added to the CISA KEV list on 11 August 2026.',
+  },
+  {
+    id: 'CVE-2026-62737',
+    title: 'Windows Kernel — Elevation of Privilege',
+    cvss: '7.8',
+    note: 'Proof of concept (PoC) published. Root cause: untrusted pointer dereference.',
+  },
+  {
+    id: 'CVE-2026-62832',
+    title: 'Windows User Profile Service — Elevation of Privilege',
+    cvss: '7.8',
+    note: 'A low-privileged authenticated attacker can load another user’s registry hive and gain administrator rights without user interaction.',
+  },
+];
+---
+<Base
+  title="Patch Tuesday: August 2026 — Priority Vulnerabilities | DERESYS Blog"
+  description="The August 2026 Patch Tuesday released 398 CVEs and 3 zero-days. We set out which three to prioritise."
+  image="/blog/patch-tuesday-agustos-2026/cover.png"
+>
+  <PageHead
+    eyebrow="BLOG — THREAT INTELLIGENCE"
+    title="Patch Tuesday: August 2026 — priority vulnerabilities"
+    lead="This month's Patch Tuesday arrived with 398 CVEs, three of them zero-days. If your patching capacity is limited, here is where to start."
+  />
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <img
+        class="article__cover"
+        src="/blog/patch-tuesday-agustos-2026/cover.png"
+        alt="August 2026 Patch Tuesday priority vulnerabilities"
+      />
+      <article class="stack stack-8 prose">
+        <p class="muted small">
+          Published: 23 August 2026 · Sources: Microsoft Security Response Center (MSRC), announcement of 11 August 2026; CISA KEV entry
+        </p>
+
+        <div class="tldr">
+          <span class="eyebrow eyebrow--accent">TL;DR</span>
+          <ul>
+            <li>The Patch Tuesday of 11 August 2026 released 398 CVEs in total, 3 of them zero-days.</li>
+            <li>169 CVEs are elevation of privilege and 110 are RCE (remote code execution).</li>
+            <li>If your patching capacity is constrained, prioritise the three zero-days below.</li>
+          </ul>
+        </div>
+
+        <p>
+          August was not a quiet month by volume. Microsoft's cumulative update this month contains
+          398 CVEs, three of which are marked as zero-days — meaning that at the moment the patch
+          was released they were either being actively exploited or proof of concept (PoC) code was
+          already public. We recommend narrowing the patch window for the Windows systems in your
+          inventory.
+        </p>
+
+        <h2 class="h-sm">Look at these first</h2>
+        <p class="muted">
+          The three CVEs below are the vulnerabilities to assess first in this month's release.
+          What they have in common: all three provide local elevation of privilege and make the
+          attacker's next step after initial access easier.
+        </p>
+
+        <div class="cve-table">
+          <table>
+            <thead>
+              <tr>
+                <th>CVE</th>
+                <th>Affected component</th>
+                <th>CVSS</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              {cves.map((c) => (
+                <tr>
+                  <td>
+                    <a href={`https://msrc.microsoft.com/update-guide/vulnerability/${c.id}`} target="_blank" rel="noopener noreferrer">
+                      {c.id}
+                    </a>
+                  </td>
+                  <td>{c.title}</td>
+                  <td>{c.cvss}</td>
+                  <td class="muted small">{c.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subheading">CVE-2026-68820 — active exploitation in the WinSock driver</h3>
+        <p>
+          This is the most urgent item on the list. By targeting the Windows Ancillary Function
+          Driver for WinSock, attackers can elevate to administrator on the local machine, and this
+          exploitation has already been seen in the field — the CVE was added to CISA's Known
+          Exploited Vulnerabilities (KEV) catalogue on 11 August 2026. Security researchers link
+          the activity to the Lazarus group. Although the CVSS score (7.0) does not look high on its
+          own, active exploitation puts this CVE at the top; prioritise the August 2026 cumulative
+          update on all affected Windows 10, Windows 11 and Windows Server versions.
+        </p>
+
+        <h3 class="subheading">CVE-2026-62737 — published PoC in the Kernel</h3>
+        <p>
+          No active exploitation has been reported yet for this elevation of privilege
+          vulnerability in the Windows Kernel, but proof of concept code is already public; the
+          root cause is an untrusted pointer dereference, classified as CWE-822. Because a
+          published PoC often turns into working exploit code within days, we advise against
+          postponing this CVE even though its scope is narrower than the other two.
+        </p>
+
+        <h3 class="subheading">CVE-2026-62832 — no user interaction required</h3>
+        <p>
+          This vulnerability in the Windows User Profile Service allows a low-privileged but
+          authenticated attacker to gain administrator rights by loading another user's registry
+          hive — with no user interaction needed. Elevation of privilege vulnerabilities that need
+          no user interaction are the best suited to automation; so even though its CVSS score
+          (7.8) matches the others, we rate its operational risk as high.
+        </p>
+
+        <h2 class="h-sm">What to do</h2>
+        <p>
+          Closing all 398 CVEs in one go is not realistic for most teams. If your capacity is
+          limited, we would suggest this order: first CVE-2026-68820, which is listed in CISA KEV
+          and actively exploited, then CVE-2026-62737 with its published PoC, and finally
+          CVE-2026-62832, which can be exploited without interaction. Do not neglect to include the
+          remaining 169 elevation of privilege and 110 remote code execution CVEs in your standard
+          patch cycle — this month's volume is high, but the priority list is short.
+        </p>
+
+        <p class="muted small">
+          This article is based on Microsoft's security update announcement of 11 August 2026 and
+          CISA's Known Exploited Vulnerabilities (KEV) catalogue.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <BlogAbonelik />
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">CONTACT</span>
+          <h2 class="h">Need help prioritising patches?</h2>
+        </div>
+        <div class="stack stack-8">
+          <p class="lead prose">
+            If you are not sure how much of your inventory is affected by these CVEs, a short
+            conversation is usually enough.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/en/contact/">Request a meeting</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  @import '../../../styles/pages/patch-tuesday.css';
+</style>

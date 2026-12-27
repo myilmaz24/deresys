@@ -1,0 +1,366 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import BlogAbonelik from '../../../components/BlogAbonelik.astro';
+
+const cves = [
+  {
+    id: 'CVE-2026-85880',
+    title: 'Windows Advanced Local Procedure Call (ALPC) — Elevation of Privilege',
+    cvss: '7.8*',
+    note: 'Exploitation Detected, listed in CISA KEV. Affects Windows Server 2019 and Windows 10 Version 1809 systems. Priority: Urgent.',
+  },
+  {
+    id: 'CVE-2026-81963',
+    title: 'Windows Update Stack — Elevation of Privilege',
+    cvss: '7.8*',
+    note: 'Exploitation Detected, listed in CISA KEV. Affects Windows Server 2025 Server Core and Windows 11 Version 25H2 systems. Priority: Urgent.',
+  },
+];
+
+const dist = [
+  { family: 'Windows', count: 724 },
+  { family: 'Office', count: 111 },
+  { family: 'SQL', count: 62 },
+  { family: 'Developer Tools', count: 22 },
+  { family: 'SharePoint Server', count: 16 },
+  { family: 'Azure', count: 12 },
+  { family: 'Skype for Business', count: 10 },
+  { family: 'Exchange Server', count: 9 },
+  { family: 'Other', count: 9 },
+];
+---
+<Base
+  title="Patch Tuesday: September 2026 — Priority Vulnerabilities | DERESYS Blog"
+  description="The September 2026 Patch Tuesday released 975 CVEs and 2 actively exploited Windows elevation of privilege zero-days. Priority order and deployment checklist."
+  image="/blog/patch-tuesday-eylul-2026/cover.png"
+>
+  <PageHead
+    eyebrow="BLOG — THREAT INTELLIGENCE"
+    title="Patch Tuesday: September 2026 — priority vulnerabilities"
+    lead="This month's Patch Tuesday arrived with 975 CVEs, two of them actively exploited Windows elevation of privilege zero-days. If your patching capacity is limited, here is where to start."
+  />
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <img
+        class="article__cover"
+        src="/blog/patch-tuesday-eylul-2026/cover.png"
+        alt="September 2026 Patch Tuesday priority vulnerabilities"
+      />
+      <article class="stack stack-8 prose">
+        <p class="muted small">
+          Published: 17 September 2026 · Source: Microsoft Security Update Guide — September 2026 release notes, released 8 September 2026
+        </p>
+
+        <div class="tldr">
+          <span class="eyebrow eyebrow--accent">TL;DR</span>
+          <ul>
+            <li>The September 2026 Patch Tuesday released 975 Microsoft CVEs in total.</li>
+            <li>Microsoft states that active exploitation has been detected for two of them: CVE-2026-85880 and CVE-2026-81963 (both Windows elevation of privilege).</li>
+            <li>If your patching capacity is constrained, focus first on these two zero-days and on quickly verifying the affected systems.</li>
+          </ul>
+        </div>
+
+        <p>
+          According to the current release notes, Microsoft's September 2026 updates cover 975
+          Microsoft CVEs; in addition, 25 non-Microsoft CVEs were republished during the month, so
+          figures can differ between sources. September is a high-priority patching period not only
+          because of the high CVE volume but because of two actively exploited Windows
+          vulnerabilities — Microsoft's release notes confirm that the two zero-days have been used
+          in attacks. That requires the relevant systems to be handled ahead of the standard patch
+          schedule, regardless of CVSS score. In this article we summarise which systems to check
+          first under the September 2026 Patch Tuesday, why the two zero-days take priority and how
+          a controlled enterprise deployment can be planned.
+        </p>
+
+        <h2 class="h-sm">Why is the September 2026 Patch Tuesday high priority?</h2>
+        <p>
+          Microsoft's September 2026 release notes, as updated on 17 September, contain 975
+          Microsoft CVEs in total. While a large share of the vulnerabilities is concentrated in
+          the Windows product family, there are also updates for Office, SQL, SharePoint, Exchange
+          Server, Skype for Business, Azure and developer tools. No organisation is expected to be
+          affected by all 975 CVEs; the right approach is to make exposure concrete by identifying
+          the products and versions that match your asset inventory.
+        </p>
+
+        <div class="cve-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Product family</th>
+                <th>Vulnerabilities addressed</th>
+              </tr>
+            </thead>
+            <tbody>
+              {dist.map((d) => (
+                <tr>
+                  <td>{d.family}</td>
+                  <td>{d.count}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p class="muted small">
+          The figures in this table reflect the vulnerability distribution by product family
+          published in Microsoft's release notes.
+        </p>
+
+        <p>The main risk indicators this month are:</p>
+        <ul>
+          <li>There are two cases of active exploitation confirmed by Microsoft.</li>
+          <li>The affected components span Windows client and server environments.</li>
+          <li>The high volume of vulnerabilities on the Windows side shows that the update scope is broad.</li>
+          <li>Enterprise workloads such as SQL Server, Exchange Server and SharePoint Server may need separate testing and change processes.</li>
+          <li>Microsoft's release notes list known issues for some KB packages; it is important to check these before deployment.</li>
+        </ul>
+
+        <h2 class="h-sm">Look at these first</h2>
+        <p class="muted">
+          Active exploitation information shows not that attackers could use a vulnerability in
+          theory but that they are using it in practice. In risk ranking, therefore, a “critical”
+          label or CVSS score should not be decisive on its own. The two flaws below, which carry an
+          active attack signal, should be closed quickly on the organisation's exposed systems.
+        </p>
+
+        <div class="cve-table">
+          <table>
+            <thead>
+              <tr>
+                <th>CVE</th>
+                <th>Affected component</th>
+                <th>CVSS</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              {cves.map((c) => (
+                <tr>
+                  <td>
+                    <a href={`https://msrc.microsoft.com/update-guide/vulnerability/${c.id}`} target="_blank" rel="noopener noreferrer">
+                      {c.id}
+                    </a>
+                  </td>
+                  <td>{c.title}</td>
+                  <td>{c.cvss}</td>
+                  <td class="muted small">{c.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p class="muted small">
+          * Independent patch tracking sources list the CVSS value of both flaws as 7.8 and state
+          that both appear in CISA's Known Exploited Vulnerabilities (KEV) catalogue. An
+          organisation's primary reference should nevertheless be Microsoft's official guidance by
+          product and version; the platforms affected by these CVEs and the deployment information
+          should be checked regularly through the Microsoft Security Update Guide.
+        </p>
+
+        <h3 class="subheading">Which systems does CVE-2026-85880 affect?</h3>
+        <p>
+          CVE-2026-85880 is an actively exploited elevation of privilege vulnerability in the
+          Windows ALPC component. ALPC is a mechanism used for local communication between Windows
+          components; vulnerabilities of this kind usually matter after the attacker has obtained
+          initial access to the target system. An attacker who has got in through phishing, malware,
+          a compromised user account or another vulnerability, for example, may aim to move from a
+          low-privileged position to higher privileges.
+        </p>
+        <p>According to Microsoft's September release notes, this vulnerability affects the following platforms:</p>
+        <ul>
+          <li>Windows 10 Version 1809 — 32-bit systems</li>
+          <li>Windows 10 Version 1809 — x64 systems</li>
+          <li>Windows Server 2019</li>
+          <li>Windows Server 2019 Server Core installation</li>
+        </ul>
+        <p>
+          Assets running Windows Server 2019 workloads and Windows 10 Version 1809 in particular
+          should therefore be identified quickly. Systems that have long run older versions because
+          of life cycle, compatibility or application dependencies are more likely to be overlooked
+          in patch operations. The initial assessment needs to answer these questions:
+        </p>
+        <ul>
+          <li>Are there Windows Server 2019 or Server Core installations in the environment?</li>
+          <li>Are endpoints running Windows 10 Version 1809 still active?</li>
+          <li>Do these systems host internet-facing services, administrator access or critical application workloads?</li>
+          <li>Has suspicious privilege escalation behaviour been investigated in the endpoint detection and response solution?</li>
+          <li>Has the installation status of the September 2026 update been verified on the relevant systems?</li>
+        </ul>
+
+        <h3 class="subheading">Why should CVE-2026-81963 be handled as a priority?</h3>
+        <p>
+          CVE-2026-81963 is an elevation of privilege vulnerability affecting the Windows Update
+          Stack component and reported as actively exploited. The Windows Update Stack consists of
+          the operating system components related to update processes. Flaws targeting update
+          infrastructure can be valuable in attackers' chains for gaining high privileges or
+          disabling security controls — so the words “update component” do not reduce the
+          operational significance of the vulnerability; on the contrary, they make patch
+          verification more critical.
+        </p>
+        <p>Microsoft's release notes list the affected platforms as:</p>
+        <ul>
+          <li>Windows Server 2025 Server Core installation</li>
+          <li>Windows 11 Version 25H2 — ARM64 systems</li>
+          <li>Windows 11 Version 25H2 — x64 systems</li>
+        </ul>
+        <p>
+          For this CVE, organisations need to make their Windows Server 2025 Server Core systems in
+          particular visible. Because Server Core deployments run without a graphical interface, in
+          some environments they may be managed differently from standard inventory, user
+          experience or manual check processes. The recommended order of priority for this
+          vulnerability is:
+        </p>
+        <ol>
+          <li>Identify Windows Server 2025 Server Core systems.</li>
+          <li>Filter Windows 11 Version 25H2 devices from the inventory.</li>
+          <li>Test the update first on a representative pilot group.</li>
+          <li>Roll out in waves, starting with non-critical production systems.</li>
+          <li>Bring forward the defined maintenance windows for business-critical servers.</li>
+          <li>After deployment, verify patch compliance through the central management console or vulnerability management tool.</li>
+        </ol>
+
+        <h2 class="h-sm">How should organisations prioritise patching?</h2>
+        <p>
+          The high CVE volume in September calls for a risk-based ordering rather than tackling all
+          flaws at once. The first step of the patch operation is not to focus on the total CVE count
+          in external sources but to determine which of these CVEs match the products, versions and
+          workloads in the organisation's inventory. The recommended prioritisation model can be
+          applied as follows:
+        </p>
+        <ol>
+          <li>
+            <strong>Actively exploited vulnerabilities:</strong> identify the systems affected by
+            CVE-2026-85880 and CVE-2026-81963, patch them in the shortest possible maintenance
+            window and review past activity.
+          </li>
+          <li>
+            <strong>Internet-facing or identity-connected systems:</strong> assess Exchange Server,
+            SharePoint Server, SQL Server and internet-accessible Windows workloads in a separate
+            risk tier.
+          </li>
+          <li>
+            <strong>Servers supporting critical business processes:</strong> speed up the test plan
+            for systems supporting production, finance, ERP, human resources, file sharing and
+            authentication workloads.
+          </li>
+          <li>
+            <strong>Large endpoint groups:</strong> deploy Windows client updates through pilot
+            rings; widen the rollout while monitoring compatibility issues.
+          </li>
+          <li>
+            <strong>Remaining product families:</strong> run the usual change management process
+            for Office, developer tools, Azure-related components and other Microsoft workloads.
+          </li>
+        </ol>
+        <p>
+          This approach helps keep the balance between security and operations teams. The goal is
+          not to push every update at once without control, but to reduce exposure time against
+          actively exploited flaws while preserving business continuity.
+        </p>
+
+        <h2 class="h-sm">What checks should be done before deployment?</h2>
+        <p>
+          Microsoft's September 2026 release notes contain known issue entries for several KB
+          packages for Exchange Server, SQL Server and Windows Server. These entries do not mean
+          every organisation will have problems; but they should be checked by product and version
+          before the update packages are applied. The deployment plan should include:
+        </p>
+        <ul>
+          <li>An up-to-date, verified asset inventory</li>
+          <li>Operating system, version and architecture information</li>
+          <li>Critical application dependencies</li>
+          <li>A rollback or recovery plan</li>
+          <li>Pilot device and pilot server groups</li>
+          <li>System health and performance monitoring thresholds</li>
+          <li>Post-patch verification criteria</li>
+          <li>Change management and maintenance window approvals</li>
+        </ul>
+        <p>
+          Especially for enterprise applications such as Exchange, SQL and SharePoint, service
+          access, authentication, data connections, mail flow, document access and application logs
+          should be checked after the update. In Windows client environments, network connectivity,
+          VPN, printers, security agents, BitLocker status, corporate applications and user logon
+          should be included in the basic test scenarios.
+        </p>
+
+        <h2 class="h-sm">What should be verified after patching?</h2>
+        <p>
+          It is not enough for the patch to appear installed; it must also be verified that services
+          and security controls work as expected. After deployment, the security team should monitor
+          the compliance rate and potential indicators of attack. Particularly with actively
+          exploited elevation of privilege vulnerabilities, not only update success but also signals
+          that the vulnerability may have been abused before patching should be investigated. We
+          recommend the following steps after patching:
+        </p>
+        <ul>
+          <li>Report asset update compliance centrally.</li>
+          <li>Track devices that failed, are pending or require a restart.</li>
+          <li>Review unusual logon and permission change events on privileged accounts.</li>
+          <li>In your EDR/XDR platform, investigate suspicious processes, service creation, disabling of security controls and changes to the local administrators group.</li>
+          <li>Document functional test results for critical applications.</li>
+          <li>Define temporary risk-reducing controls for systems that cannot be patched.</li>
+          <li>Manage exception records, owners and target closure dates.</li>
+        </ul>
+        <p>
+          For a system that cannot be patched, rather than accepting the risk, compensating
+          measures such as network segmentation, restricting administrator access, endpoint
+          monitoring, attack surface reduction rules and strict access controls should be put in
+          place.
+        </p>
+
+        <h2 class="h-sm">What do we recommend to organisations for September 2026?</h2>
+        <p>
+          The right approach this month is to deal with the two actively exploited Windows
+          vulnerabilities immediately and manage the rest with an inventory-based plan.
+          CVE-2026-85880 and CVE-2026-81963 should come first in the September 2026 Patch Tuesday
+          process — Microsoft's statement that it has detected active exploitation of these flaws
+          means that patch delay buys threat actors time. The broad, Windows-heavy update set should
+          then be assessed together with Office, SQL Server, Exchange Server, SharePoint Server and
+          developer tools. Success in patch management is not measured only by “the update was
+          deployed”: inventory visibility, correct prioritisation, controlled testing, fast rollout,
+          operational verification and security monitoring must be carried out together.
+        </p>
+
+        <p class="muted small">
+          This article is based on the Microsoft September 2026 Security Updates release notes, the
+          Microsoft Security Update Guide and current independent patch tracking data.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <BlogAbonelik />
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">CONTACT</span>
+          <h2 class="h">Need help prioritising patches?</h2>
+        </div>
+        <div class="stack stack-8">
+          <p class="lead prose">
+            If you are not sure how much of your inventory is affected by these CVEs, a short
+            conversation is usually enough.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/en/contact/">Request a meeting</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  @import '../../../styles/pages/patch-tuesday.css';
+</style>

@@ -1,0 +1,41 @@
+---
+import ServicePage from '../../../layouts/ServicePage.astro';
+
+const service = {
+  "metaTitle": "AI Security Consulting",
+  "description": "Governance, risk and security assessment of machine learning and LLM based systems.",
+  "eyebrow": "CONSULTING SERVICES",
+  "title": "AI security consulting",
+  "lead": "We assess the governance, risk and security posture of your classical machine learning models and LLM-based applications.",
+  "componentsTitle": "Service scope",
+  "components": [
+    {
+      "code": "H1",
+      "title": "Governance and risk assessment",
+      "body": "Assessment of governance controls, risk and impact assessment."
+    },
+    {
+      "code": "H2",
+      "title": "Architecture, data and model review",
+      "body": "Architecture, data and model controls; RAG and agent permissions in LLM applications."
+    },
+    {
+      "code": "H3",
+      "title": "Penetration testing",
+      "body": "Infrastructure, API, authentication and secrets management; injection testing in LLM applications. Carried out with a subcontractor under Deresys supervision."
+    },
+    {
+      "code": "H4",
+      "title": "Red team",
+      "body": "Scenario-based prompt injection, jailbreak, data extraction, agent privilege abuse and adversarial input testing."
+    },
+    {
+      "code": "H5",
+      "title": "Mapping and reporting",
+      "body": "Mapping of findings to MITRE ATLAS and OWASP, report, action plan and review meeting."
+    }
+  ],
+  "note": "This service is not a certification audit or a legal opinion. Remediation of findings is out of scope; remediation recommendations are provided."
+};
+---
+<ServicePage service={service} />

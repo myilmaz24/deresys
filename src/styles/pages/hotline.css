@@ -1,0 +1,13 @@
+  .head-follow { margin-top: var(--space-6); }
+  .call { display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; }
+  .call__number {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.1;
+    color: var(--color-accent);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .block { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-16); align-items: start; }
+  ul.prose { padding-left: 1.1em; display: grid; gap: var(--space-2); }
+  @media (max-width: 900px) { .block { grid-template-columns: 1fr; gap: var(--space-6); } }

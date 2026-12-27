@@ -32,3 +32,15 @@ Astro + Cloudflare Pages. Kaynaklar: `CONTEXT.md` (doğrulanmış gerçekler),
 
 `@fontsource` paketlerinden self-host edilir. latin-ext alt kümesi
 Türkçe glifler (ş ğ İ ı ö ü ç) için zorunludur, kaldırılmamalıdır.
+
+## İki dil (TR / EN)
+
+- Türkçe adresler kökte, İngilizce sayfalar `src/pages/en/` altında (`/en/...`).
+- Sayfa eşleşmeleri `src/i18n/index.mjs` içindedir (hreflang ve TR|EN geçişi
+  buradan beslenir). Yeni sayfa eklerken İngilizcesini ve eşleşmesini de ekleyin.
+- Menü ve hizmet metinleri: `src/data/menu.en.mjs`, `src/data/services.en.mjs`.
+- Yeni blog yazısı: `src/content/blog/` ve `src/content/blogEn/` içine birer dosya;
+  İngilizce dosyadaki `tr:` alanı Türkçe yazının dosya adıdır.
+- Patch Tuesday sayfaları `.astro` olduğu için eşleşmesi `index.mjs` içine, listesi
+  `src/pages/en/blog/index.astro` içine elle eklenir.
+- Sayfa stilleri `src/styles/pages/`, scriptler `src/scripts/` altında ortaktır.

@@ -1,0 +1,94 @@
+---
+import Base from '../../../layouts/Base.astro';
+import HeroBanner from '../../../components/HeroBanner.astro';
+import { banners } from '../../../data/services.en.mjs';
+import Cta from '../../../components/Cta.astro';
+---
+<Base
+  image={banners.olayMudahalesi.image}
+  title="Incident Response Readiness and Exercises | DERESYS"
+  description="Incident response readiness: readiness project, tabletop exercise and response line."
+>
+  <HeroBanner
+    image={banners.olayMudahalesi.image}
+    imageAlt={banners.olayMudahalesi.imageAlt}
+    eyebrow="IR · CONSULTING SERVICES"
+    title="Incident response readiness"
+    lead="In theory, response starts when ransomware is noticed. In practice, the first day goes on the question of whom to call, collecting quotes and negotiating a contract. All of that time is lost: memory contents and short-retention logs disappear, the attacker keeps spreading, and the legal notification clock is running. A response process that works during an incident is built before the incident."
+  />
+
+  <section class="section">
+    <div class="wrap stack stack-12">
+      <div class="block">
+        <span></span>
+        <p class="muted">Having an incident right now? Go to the <a class="link" href="/en/solutions/incident-response/">incident response</a> page.</p>
+      </div>
+
+      <div class="block" id="om-1">
+        <div class="block__head">
+          <span class="eyebrow eyebrow--accent">IR-1</span>
+          <h2 class="h-sm">Incident response training</h2>
+        </div>
+        <div class="stack stack-3">
+          <p class="muted">
+            Does your team know what to do in the first 60 minutes? A three-day, hands-on,
+            lab-intensive course; the detailed programme is now under the Cyber Security Academy.
+          </p>
+          <a class="arrow-link" href="/en/solutions/incident-response-training/">
+            Incident Response Training
+            <svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="block" id="om-2">
+        <div class="block__head">
+          <span class="eyebrow eyebrow--accent">IR-2</span>
+          <h2 class="h-sm">Incident response readiness project</h2>
+        </div>
+        <p class="muted">
+          Over 6–8 weeks we prepare the policy, role and escalation matrix, communication plan and
+          KVKK notification flow; we write playbooks for five scenarios, run an evidence readiness
+          gap analysis and produce an Incident Card distributed to the whole team.
+        </p>
+      </div>
+
+      <div class="block" id="om-3">
+        <div class="block__head">
+          <span class="eyebrow eyebrow--accent">IR-3</span>
+          <h2 class="h-sm">Tabletop exercise</h2>
+        </div>
+        <p class="muted">
+          Two sessions a year: one with the technical team, one with management and the crisis desk.
+          Each uses a scenario specific to your organisation, timed injects and measurement of
+          decision times, and ends with a prioritised action list.
+        </p>
+      </div>
+
+      <div class="block" id="om-4">
+        <div class="block__head">
+          <span class="eyebrow eyebrow--accent">IR-4</span>
+          <h2 class="h-sm">Incident response line</h2>
+        </div>
+        <div class="stack stack-6">
+          <p class="muted">Our incident response line is open 24/7: +90 552 123 89 56. No subscription is required; response is charged per incident.</p>
+          <a class="arrow-link" href="/en/hotline/">
+            Incident Response Line
+            <svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+  <Cta />
+</Base>
+
+<style>
+  @import '../../../styles/pages/cozumler-olay-mudahalesi.css';
+</style>

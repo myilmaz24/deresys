@@ -84,43 +84,5 @@ const aisoc = {
 </Base>
 
 <style>
-  /* AISOC öne çıkan kart */
-  .aisoc {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-8);
-    background: var(--bg-surface-1);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-card);
-    padding: var(--space-10) var(--card-padding);
-    text-decoration: none;
-    color: inherit;
-    transition: background-color 140ms ease, border-color 140ms ease;
-  }
-  a.aisoc:hover { background: var(--bg-surface-2); border-color: var(--color-accent); }
-  .aisoc__main { max-width: none; flex: 1 1 auto; }
-  .aisoc__body { margin-top: var(--space-3); }
-  .aisoc__go { flex-shrink: 0; }
-
-  .group { display: flex; flex-direction: column; gap: var(--space-4); }
-  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--grid-gap); }
-  .tile {
-    display: flex; flex-direction: column; gap: var(--space-3);
-    background: var(--bg-surface-1); border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-card); padding: var(--space-6);
-  }
-  .tile__points { margin: 0; padding-left: 1.1em; display: grid; gap: var(--space-2); }
-  .tile__more { margin-top: auto; }
-  .tile:target { border-color: var(--color-accent); }
-  .tile:hover { border-color: var(--color-accent); }
-  .tile__main { display: flex; flex-direction: column; gap: var(--space-2); text-decoration: none; }
-  .tile__more { display: flex; flex-wrap: wrap; gap: var(--space-3); font-size: var(--text-body-sm); color: var(--text-secondary); }
-
-  @media (max-width: 900px) {
-    .aisoc { padding: var(--space-8) var(--space-6); }
-    .grid { grid-template-columns: 1fr; }
-  }
+  @import '../../styles/pages/cozumler-index.css';
 </style>

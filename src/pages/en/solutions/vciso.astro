@@ -1,0 +1,90 @@
+---
+import Base from '../../../layouts/Base.astro';
+import HeroBanner from '../../../components/HeroBanner.astro';
+import { banners } from '../../../data/services.en.mjs';
+import Cta from '../../../components/Cta.astro';
+
+const tiers = [
+  { code: '1', title: 'Outsourced CISO', body: 'We work as your company’s de facto CISO: policy set, management of risk analysis, coordination of penetration testing and internal audit, incident response plan and regular reporting to the board.', fit: 'For mid-sized companies without a formal CISO that fall under capital markets (SPK), energy (EPDK) or critical infrastructure rules.' },
+  { code: '2', title: 'CISO Advisory', body: 'We provide a second pair of eyes, regulatory expertise and project-based support to your existing security team, and review policy and procedure drafts.', fit: 'For banks and large organisations with their own IT/security teams.' },
+  { code: '3', title: 'Board Advisory', body: 'Without replacing the CISO, we give your board or audit committee periodic, clear cyber risk briefings tied to regulation.', fit: 'For banks, boards of listed companies and large organisations.' },
+];
+---
+<Base
+  image={banners.vciso.image}
+  title="vCISO Service | DERESYS"
+  description="vCISO service: information security governance through Outsourced CISO, CISO advisory and board advisory models."
+>
+  <HeroBanner
+    image={banners.vciso.image}
+    imageAlt={banners.vciso.imageAlt}
+    eyebrow="vCISO"
+    title="vCISO"
+    lead="You may not have the budget for a full-time CISO, yet responsibility for information security governance remains yours. DERESYS takes on that responsibility in one of three models, according to your needs."
+  />
+
+  <section class="section">
+    <div class="wrap stack stack-12">
+      <div class="block" id="neden">
+        <h2 class="h-sm block__title">Why vCISO</h2>
+        <div class="stack stack-4">
+          <p class="muted">
+            Turkish regulations from the capital markets board (SPK), the banking regulator (BDDK),
+            the Cyber Security Law and the energy regulator (EPDK) hold organisations accountable for
+            information security at senior management level. Outside banking, none of them explicitly
+            requires a full-time CISO with a formal title — but all of them expect someone to actually
+            carry that responsibility.
+          </p>
+        </div>
+      </div>
+
+      <div class="block" id="modeller">
+        <h2 class="h-sm block__title">Three models</h2>
+        <div class="stack stack-8 tiers">
+          {tiers.map((t) => (
+            <div class="tier">
+              <span class="eyebrow eyebrow--accent">Model {t.code}</span>
+              <h3 class="subheading">{t.title}</h3>
+              <p class="muted">{t.body}</p>
+              <p class="dim small">{t.fit}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="block" id="kapsam-disi">
+        <h2 class="h-sm block__title">Out of scope</h2>
+        <div class="stack stack-3">
+          <p class="muted">
+            We do not request write or change access to your systems; technical implementation stays
+            with your own team or with our MSS service under a separate contract.
+          </p>
+          <p class="muted">
+            This service does not replace legal advice; our regulatory assessments are technical and
+            operational in nature. The decision and signature on official notifications and
+            declarations to regulators always remain yours; we only support the process.
+          </p>
+          <p class="muted">
+            For work requiring independent assessment, such as risk analysis and penetration testing,
+            we coordinate with third-party providers; we do not carry out these processes ourselves.
+          </p>
+        </div>
+      </div>
+
+      <div class="block" id="kimler-icin">
+        <h2 class="h-sm block__title">Who it is for</h2>
+        <p class="muted">
+          Which model suits you depends on the regulation that applies to your organisation and the
+          size of your current security team. We work that out together.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+  <Cta />
+</Base>
+
+<style>
+  @import '../../../styles/pages/cozumler-vciso.css';
+</style>

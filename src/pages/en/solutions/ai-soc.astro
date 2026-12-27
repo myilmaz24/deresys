@@ -1,0 +1,175 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Cta from '../../../components/Cta.astro';
+import JsonLd from '../../../components/JsonLd.astro';
+
+const faq = [
+  { q: 'What is Deresys AI SOC?', a: 'A SOC operating model in which L1 triage runs autonomously with Priam Cyber AI’s AVA product, while verification, response and decision authority stay with the Deresys team.' },
+  { q: 'Is there a human on duty around the clock?', a: 'No. The AI decision layer runs continuously. The Deresys team works during business hours (09:00–18:00 Türkiye time, UTC+3); outside those hours, cases are escalated when necessary.' },
+  { q: 'Who is it for?', a: 'Organisations planning to build a SOC, or wanting to reduce the triage load of their current SOC or MSSP.' },
+];
+
+const siteUrl = Astro.site.href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'Deresys AI SOC',
+      url: `${siteUrl}en/solutions/ai-soc/`,
+      serviceType: 'AI-assisted SOC operations',
+      provider: { '@type': 'Organization', '@id': `${siteUrl}#org`, name: 'Deresys Siber Güvenlik', url: siteUrl },
+      areaServed: 'TR',
+    },
+    { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ],
+};
+
+const flow = [
+  { code: '1', title: 'Source', body: 'SIEM, EDR and the customer’s detection infrastructure generate the signal.' },
+  { code: '2', title: 'L1 triage (AVA)', body: 'Priam Cyber AI’s AVA product evaluates the signal autonomously and produces accuracy and confidence scores.' },
+  { code: '3', title: 'Escalation decision', body: 'If the score threshold is exceeded, an L2 analyst steps in; if not, the customer is notified directly.' },
+  { code: '4', title: 'Sampling', body: 'The Verification and Follow-up Analyst (L1.5) audits a sample of the cases AVA closed — quality assurance without repeating AVA’s work.' },
+];
+
+const roles = [
+  { code: 'L1', title: 'AI SOC — Priam AVA', body: 'Focus: autonomous triage, first decision.', fit: 'Decision authority: closing false positives, P3/P4 — within AVA’s own model.' },
+  { code: 'L1.5', title: 'Verification and Follow-up Analyst — Agent Validator', body: 'Focus: audits AVA decisions by sampling and in the P2/INCONCLUSIVE queue; first contact with the customer; log source health.', fit: 'Decision authority: false positive approval, P2 notification, P3/P4 closure.' },
+  { code: 'L2', title: 'Response and Detection Engineer — Investigation Coordinator', body: 'Focus: response to verified incidents, detection tuning, MITRE ATT&CK coverage map, onboarding.', fit: 'Decision authority: the action list pre-approved by the customer; tuning changes follow the customer’s procedure.' },
+  { code: 'L3', title: 'Incident Responder, SOC Manager', body: 'Focus: scope and customer decisions, approval to move into incident response.', fit: 'Decision authority: final accountability.' },
+];
+
+const rollout = [
+  { code: '1', title: 'Assess the current state', body: 'We identify data sources, critical assets, processes and expertise gaps.' },
+  { code: '2', title: 'Start with a low-impact scenario', body: 'A pilot with no direct response actions is chosen, such as alert enrichment or incident summarisation.' },
+  { code: '3', title: 'Recommendations only at first', body: 'System output is compared with analyst assessment; omissions and errors are reviewed.' },
+  { code: '4', title: 'Enable approved actions', body: 'Authority limits, the approval owner, exceptions and the rollback method are defined.' },
+  { code: '5', title: 'Expand scope by measuring', body: 'If quality and business impact are acceptable, autonomy is increased; human approval is kept for critical decisions.' },
+];
+
+const boundaries = ['Least privilege', 'Risk-based human approval', 'Critical asset exceptions', 'Audit trail', 'Rollback / stop', 'Agent and data security'];
+---
+<Base
+  title="Deresys AI SOC — AI-Assisted SOC Operating Model | DERESYS"
+  description="A 24/7 human-in-the-loop AI SOC operating model: L1 triage runs autonomously with Priam Cyber AI's AVA; verification, response and decision authority stay with Deresys."
+>
+  <JsonLd slot="head" data={schema} />
+  <PageHead
+    eyebrow="AI SOC · OPERATIONAL SERVICES"
+    title="Deresys AI SOC"
+    lead="An AI-assisted SOC operating model with 24/7 human-in-the-loop coverage. L1 triage runs autonomously; verification, response and decision authority stay with the Deresys team."
+  />
+
+  <section class="section">
+    <div class="wrap stack stack-12">
+      <div class="block" id="model">
+        <h2 class="h-sm block__title">The model</h2>
+        <p class="muted">
+          This is an AI SOC model we operate on the technical service partnership we established with
+          Priam Cyber AI in November 2026. L1 triage is carried out autonomously by Priam’s AVA product;
+          the Deresys team takes on what AVA does not produce or what the customer needs to know —
+          verification, customer communication, incident response and detection engineering. In this
+          model Deresys is both Priam’s technical service partner and the party delivering the service
+          to the customer. The principle is simple: AI first (Priam AVA), then people.
+          This page describes the operating service; if you want to transform your own SOC, see
+          <a class="link" href="/en/solutions/ai-soc-consulting/">AI SOC consulting</a>.
+        </p>
+      </div>
+
+      <div class="block" id="akis">
+        <h2 class="h-sm block__title">How the flow works</h2>
+        <div class="stack stack-8 steps">
+          {flow.map((s) => (
+            <div class="step">
+              <span class="eyebrow eyebrow--accent">{s.code}</span>
+              <h3 class="subheading">{s.title}</h3>
+              <p class="muted">{s.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="block" id="roller">
+        <h2 class="h-sm block__title">Roles and decision authority</h2>
+        <div class="stack stack-8 steps">
+          {roles.map((r) => (
+            <div class="step">
+              <span class="eyebrow eyebrow--accent">{r.code}</span>
+              <h3 class="subheading">{r.title}</h3>
+              <p class="muted">{r.body}</p>
+              <p class="dim small">{r.fit}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="block" id="kapsama">
+        <h2 class="h-sm block__title">24/7 coverage</h2>
+        <p class="muted">
+          L1 (AVA) is always active and autonomous. Outside business hours, cases are escalated to the
+          Deresys team when necessary. During business hours (09:00–18:00 Türkiye time, UTC+3) L1.5 and
+          L2 are at work; P1/P2 always take priority. By “24/7 human-in-the-loop” we do not mean a
+          continuous human watch — it is the combination of a continuous AI decision layer, human
+          verification and response during business hours, and partner escalation in the on-call
+          system outside them.
+        </p>
+      </div>
+
+      <div class="block" id="sinirlar">
+        <h2 class="h-sm block__title">Non-negotiable boundaries</h2>
+        <div class="stack stack-4">
+          <ul class="prose muted boundaries">
+            {boundaries.map((b) => <li>{b}</li>)}
+          </ul>
+          <p class="dim small">
+            Handover to the human team is defined for cases of lost connectivity or missing data. The
+            processing of sensitive data is assessed together with KVKK (the Turkish data protection
+            law) and the relevant sector obligations.
+          </p>
+        </div>
+      </div>
+
+      <div class="block" id="gecis">
+        <h2 class="h-sm block__title">Controlled transition</h2>
+        <div class="stack stack-8 steps">
+          {rollout.map((s) => (
+            <div class="step">
+              <span class="eyebrow eyebrow--accent">{s.code}</span>
+              <h3 class="subheading">{s.title}</h3>
+              <p class="muted">{s.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="block" id="kimler-icin">
+        <h2 class="h-sm block__title">Who it is for</h2>
+        <p class="muted">
+          Organisations that plan to build a SOC or want to reduce the triage load of their current
+          SOC/MSSP, and want to introduce automation within auditable, reversible limits without
+          removing people from the process.
+        </p>
+      </div>
+
+      <div class="block" id="sss">
+        <h2 class="h-sm block__title">Frequently asked questions</h2>
+        <div class="stack stack-8 steps">
+          {faq.map((f) => (
+            <div class="step">
+              <h3 class="subheading">{f.q}</h3>
+              <p class="muted">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+  <Cta />
+</Base>
+
+<style>
+  @import '../../../styles/pages/cozumler-ai-soc.css';
+</style>

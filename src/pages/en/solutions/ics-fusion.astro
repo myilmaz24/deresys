@@ -1,0 +1,30 @@
+---
+import ServicePage from '../../../layouts/ServicePage.astro';
+
+const service = {
+  "metaTitle": "ICS Fusion — OT and IoT Security",
+  "description": "Asset visibility, risk and compliance platforms for industrial and cyber-physical environments.",
+  "eyebrow": "TECHNOLOGY SOLUTIONS",
+  "title": "ICS Fusion",
+  "lead": "Asset visibility, risk intelligence and compliance management for OT, ICS and IoT environments.",
+  "componentsTitle": "Products",
+  "components": [
+    {
+      "code": "CORE",
+      "title": "ICSFusion CORE",
+      "body": "Passive and active asset discovery, industrial protocol inspection, anomaly detection, vulnerability and risk context. SOC and SIEM integration."
+    },
+    {
+      "code": "SMART",
+      "title": "FusionSMART",
+      "body": "Discovery and profiling of connected devices with agentless, safe active scanning; detection of vulnerabilities, misconfigurations and weak authentication."
+    },
+    {
+      "code": "GRC",
+      "title": "FusionGRC",
+      "body": "Risk register, control mapping and continuous compliance monitoring for cyber-physical environments (IEC 62443, NIS2, ISO 27001)."
+    }
+  ]
+};
+---
+<ServicePage service={service} />

@@ -1,0 +1,154 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Cta from '../../../components/Cta.astro';
+
+const days = [
+  {
+    code: 'Day 1',
+    title: 'Endpoint forensics',
+    items: [
+      { name: 'Lab 0 — Evidence collection and integrity', dur: '90 min', body: 'Targeted evidence collection from a live system, priority order from volatile to persistent, disk imaging, hash calculation and completing the chain of custody record.' },
+      { name: 'Incident 1 — Unauthorised access via remote desktop', dur: '120 min', body: 'Access was gained through password guessing against a remote desktop service exposed to the internet, followed by movement inside the network. Questions to answer: when and from which address was the first successful logon, which account was used, which second system did the attacker move to.' },
+      { name: 'Incident 2 — Persistence and execution artefacts', dur: '150 min', body: 'Persistence was established on the system and various tools were run. Participants work out what ran, when and in which user context; timestamp tampering and deleted artefacts are also examined.' },
+      { name: 'Timeline consolidation', dur: '60 min', body: 'The outputs of Incidents 1 and 2 are merged into a single timeline; time zone differences, clock drift and conflicting records are assessed.' },
+    ],
+  },
+  {
+    code: 'Day 2',
+    title: 'Memory, malware and network',
+    items: [
+      { name: 'Incident 3 — A memory-only implant', dur: '150 min', body: 'The memory image of a system hosting an in-memory implant that leaves no meaningful trace on disk is examined. It shows concretely which findings would have been lost if the system had been powered off.' },
+      { name: 'Incident 4 — Malware triage and command line analysis', dur: '120 min', body: 'Rapid triage of a suspicious file obtained during response and decoding of obfuscated command line content. The aim is not reverse engineering but extracting information fast enough to decide on the response.' },
+      { name: 'Incident 5 — Command and control traffic and data exfiltration', dur: '150 min', body: 'The attacker’s external communication and data exfiltration are examined through network traffic and security device logs: which address is being contacted, how much data left, is a data breach notification required.' },
+    ],
+  },
+  {
+    code: 'Day 3',
+    title: 'Identity, scale and capstone case',
+    items: [
+      { name: 'Incident 6 — Microsoft 365 account takeover', dur: '120 min', body: 'A user account has been taken over, a mailbox rule created and a fraudulent payment instruction sent through a supplier thread. Whether a personal data breach notification is required is also assessed.' },
+      { name: 'Incident 7 — Log analysis at scale and detection rule writing', dur: '120 min', body: 'On an enterprise-scale log platform, the goal is to extract pre-ransomware activity from thousands of events; findings are mapped to an attacker technique framework and a detection rule is written.' },
+      { name: 'Incident 8 — Capstone: an end-to-end ransomware case', dur: '150 min', body: 'A previously unseen incident with a mixed evidence set (memory, event logs, file system, network, cloud audit logs). Groups build the full timeline in limited time, determine the root cause and deliver a five-minute management briefing.' },
+    ],
+  },
+];
+---
+<Base
+  title="Incident Response Training | DERESYS Cyber Security Academy"
+  description="Three-day, lab-intensive, hands-on cyber incident response training — IR-1."
+>
+  <PageHead
+    eyebrow="IR-1 · CYBER SECURITY ACADEMY"
+    title="Incident response training"
+    lead="Does your team know what to do in the first 60 minutes? A three-day, lab-intensive, hands-on cyber incident response course."
+  />
+
+  <section class="section">
+    <div class="wrap stack stack-12">
+      <div class="block" id="tasarim">
+        <h2 class="h-sm block__title">Design principle</h2>
+        <div class="stack stack-4">
+          <p class="muted">
+            This is a practical course: roughly 20% instruction and 80% lab work. Over three days,
+            participants investigate eight separate incidents on their own machines using real
+            artefacts. Each incident comes with its own evidence set and ends with concrete
+            questions: where was the entry point, which account was compromised, when and how far
+            did the attacker get, how was persistence established, did data leave.
+          </p>
+          <p class="muted">
+            Instruction blocks are short and always precede a lab. A findings form is completed at
+            the end of each incident: finding, supporting artefact, confidence level. By the end of
+            the three days each participant has eight completed forms and two full timelines.
+          </p>
+        </div>
+      </div>
+
+      {days.map((d) => (
+        <div class="block" id={d.code.toLowerCase().replace(' ', '-')}>
+          <div class="day__head">
+            <span class="eyebrow eyebrow--accent">{d.code}</span>
+            <h2 class="h-sm">{d.title}</h2>
+          </div>
+          <div class="stack stack-6 day__items">
+            {d.items.map((it) => (
+              <div class="case">
+                <div class="case__head">
+                  <span class="case__name">{it.name}</span>
+                  <span class="dim small case__dur">{it.dur}</span>
+                </div>
+                <p class="muted small">{it.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      <div class="block" id="katilimci">
+        <h2 class="h-sm block__title">Participants and prerequisites</h2>
+        <div class="stack stack-4">
+          <p class="muted">
+            Audience: security operations analysts, system and network administrators, information
+            security specialists, incident response team candidates. Group size 8–14; labs are done
+            individually and the capstone case in groups of 3–4.
+          </p>
+          <p class="muted">
+            Prior knowledge: Windows Server and directory service administration, basic networking,
+            command line use. No forensics experience is required.
+          </p>
+          <p class="muted">
+            <strong>Technical requirement (critical):</strong> one laptop per participant with at
+            least 16 GB of memory (32 GB preferred), at least 150 GB of free disk space,
+            virtualisation enabled and administrator rights. Machines are prepared against a
+            checklist at least one week before the course; an unprepared machine loses the first
+            day’s lab.
+          </p>
+        </div>
+      </div>
+
+      <div class="block" id="ciktilar">
+        <h2 class="h-sm block__title">Deliverables</h2>
+        <ul class="prose muted">
+          <li>Course material set and lab guides</li>
+          <li>Evidence sets and answer keys for the eight incidents</li>
+          <li>Quick reference cards: collection order, artefact map, common queries</li>
+          <li>Completed findings forms and two full timelines</li>
+          <li>Capstone assessment and a capability summary for your organisation</li>
+        </ul>
+      </div>
+
+      <div class="block" id="degerlendirme">
+        <h2 class="h-sm block__title">Assessment</h2>
+        <p class="muted">
+          Progress is tracked through the findings form after each incident. Results are not reported
+          per person; only aggregate results and areas for development are shared with your
+          organisation.
+        </p>
+      </div>
+
+      <div class="block" id="ilgili">
+        <h2 class="h-sm block__title">Related service</h2>
+        <div class="stack stack-3">
+          <p class="muted">
+            Training is only one part of incident response readiness. For the readiness project,
+            tabletop exercise and response line, see the incident response readiness page under
+            Consulting Services.
+          </p>
+          <a class="arrow-link" href="/en/solutions/incident-readiness/">
+            Incident Response Readiness
+            <svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+  <Cta />
+</Base>
+
+<style>
+  @import '../../../styles/pages/cozumler-olay-mudahale-egitimi.css';
+</style>

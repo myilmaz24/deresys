@@ -1,7 +1,9 @@
 ---
+import { isEnglish } from '../i18n/index.mjs';
 // COPY.md bu bölümlerde yalnızca "[CTA: Görüşme talep edin]" diyor.
 // Başlık veya açıklama metni uydurulmaz.
-const { href = '/iletisim', label = 'Görüşme talep edin' } = Astro.props;
+const en = isEnglish(Astro.url.pathname);
+const { href = en ? '/en/contact/' : '/iletisim', label = en ? 'Request a meeting' : 'Görüşme talep edin' } = Astro.props;
 ---
 <section class="cta-band">
   <div class="wrap">

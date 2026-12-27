@@ -1,0 +1,128 @@
+---
+import Base from '../../../layouts/Base.astro';
+import HeroBanner from '../../../components/HeroBanner.astro';
+import Cta from '../../../components/Cta.astro';
+import JsonLd from '../../../components/JsonLd.astro';
+import { banners } from '../../../data/services.en.mjs';
+
+const phases = [
+  { code: '1', title: 'Detection and triage', body: 'We confirm the incident, determine severity and initial scope, and give urgent isolation guidance to stop evidence loss.' },
+  { code: '2', title: 'Scoping and evidence collection', body: 'We collect evidence from volatile to persistent, and lay out the entry point, compromised accounts, spread and data exfiltration on a timeline.' },
+  { code: '3', title: 'Containment', body: 'We present options for isolation, account resets and cutting off attacker access, together with their business impact. The decision rests with your management.' },
+  { code: '4', title: 'Eradication and recovery', body: 'We identify persistence mechanisms and define the conditions under which a system can be considered clean.' },
+  { code: '5', title: 'Closure', body: 'We report the root cause and update playbooks in a lessons-learned session.' },
+];
+
+const types = [
+  'Ransomware and destructive malware',
+  'Email and account compromise',
+  'Server and endpoint breach',
+  'Data leakage and the KVKK (Turkish data protection law) notification process',
+  'Compromise of internet-facing systems',
+  'Technical investigation and evidence work in insider incidents',
+];
+
+const outputs = ['Technical incident report', 'Root cause analysis', 'Executive summary', 'Indicators of compromise and detection rule package', 'Evidence inventory'];
+
+const faq = [
+  { q: 'What should we do first if we suspect an attack?', a: 'Do not rush to clean or rebuild systems; evidence in memory and logs can be lost. Inform the authorised decision maker and reach the response team.' },
+  { q: 'Who carries out the response?', a: 'Deresys handles evidence collection, analysis and guidance. Changes to systems are made by your team; isolation and business impact decisions rest with your management.' },
+  { q: 'What is out of scope?', a: 'Ransom negotiation and payment brokering, system rebuilds and restore-from-backup operations, court expert opinions and continuous monitoring are out of scope.' },
+];
+
+const siteUrl = Astro.site.href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'Deresys Incident Response',
+      url: `${siteUrl}en/solutions/incident-response/`,
+      serviceType: 'Cyber incident response',
+      provider: { '@type': 'Organization', '@id': `${siteUrl}#org`, name: 'Deresys Siber Güvenlik', url: siteUrl },
+      areaServed: 'TR',
+    },
+    { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ],
+};
+
+const whatsapp = `https://wa.me/905521238956?text=${encodeURIComponent('Hello, I would like to request incident response support.')}`;
+---
+<Base
+  image={banners.olayMudahalesi.image}
+  title="Cyber Incident Response | DERESYS"
+  description="Incident response for ransomware, account compromise and data leakage: triage, evidence collection, containment, eradication and reporting."
+>
+  <JsonLd slot="head" data={schema} />
+  <HeroBanner
+    image={banners.olayMudahalesi.image}
+    imageAlt={banners.olayMudahalesi.imageAlt}
+    eyebrow="SPECIALIZED SECURITY SERVICES"
+    title="Incident response"
+    lead="When you suspect an attack, we confirm the incident, determine its scope, and guide containment and recovery. Evidence first, cleanup second."
+  />
+
+  <section class="section">
+    <div class="wrap stack stack-12">
+      <div class="block">
+        <h2 class="h-sm">If you have an incident</h2>
+        <div class="stack stack-4">
+          <p class="muted">Our <a class="link" href="/en/hotline/">incident response line</a> is open 24/7: <a class="link" href="tel:+905521238956">+90 552 123 89 56</a></p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href={whatsapp} target="_blank" rel="noopener">Request incident response</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="block" id="surec">
+        <h2 class="h-sm">Response process</h2>
+        <div class="steps">
+          {phases.map((p) => (
+            <div class="step">
+              <span class="eyebrow eyebrow--accent">{p.code}</span>
+              <h3 class="subheading">{p.title}</h3>
+              <p class="muted">{p.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="block" id="olay-tipleri">
+        <h2 class="h-sm">Incident types covered</h2>
+        <ul class="prose muted">{types.map((t) => <li>{t}</li>)}</ul>
+      </div>
+
+      <div class="block" id="ciktilar">
+        <h2 class="h-sm">Deliverables</h2>
+        <ul class="prose muted">{outputs.map((o) => <li>{o}</li>)}</ul>
+      </div>
+
+      <div class="block" id="sss">
+        <h2 class="h-sm">Frequently asked questions</h2>
+        <div class="steps">
+          {faq.map((f) => (
+            <div class="step">
+              <h3 class="subheading">{f.q}</h3>
+              <p class="muted">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="block">
+        <h2 class="h-sm">Before an incident</h2>
+        <p class="muted">
+          For policy, role matrix, playbooks and exercises, see
+          <a class="link" href="/en/solutions/incident-readiness/">incident response readiness</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+  <Cta />
+</Base>
+
+<style>
+  @import '../../../styles/pages/cozumler-incident-response.css';
+</style>

@@ -1,0 +1,408 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import BlogAbonelik from '../../../components/BlogAbonelik.astro';
+
+const zeroDays = [
+  {
+    id: 'CVE-2026-96951',
+    title: 'Windows Shell — Security Feature Bypass (MOTW)',
+    cvss: '8.8',
+    note: 'Actively exploited, listed in CISA KEV. Patching deadline for US federal agencies is 16 October 2026. Priority: Urgent, same day.',
+  },
+  {
+    id: 'CVE-2026-108398',
+    title: '.NET Framework — WDAC Security Feature Bypass',
+    cvss: '8.8',
+    note: 'Publicly disclosed, no active exploitation confirmed at release. Microsoft assessment: Exploitation Less Likely. Priority in environments using WDAC.',
+  },
+  {
+    id: 'CVE-2026-92707',
+    title: 'MessagePack-CSharp / SignalR — Denial of Service',
+    cvss: '5.3',
+    note: 'Publicly disclosed, no evidence of a functional exploit. Check request size and rate limits on exposed SignalR endpoints.',
+  },
+];
+
+const severity = [
+  { level: 'Critical', count: '~69' },
+  { level: 'Important', count: '~1,337' },
+  { level: 'Low', count: '~1' },
+];
+
+const impact = [
+  { type: 'Elevation of Privilege (EoP)', count: '677', share: '48%' },
+  { type: 'Remote Code Execution (RCE)', count: '317', share: '22%' },
+  { type: 'Information Disclosure', count: '254', share: '18%' },
+  { type: 'Denial of Service (DoS)', count: '73', share: '5%' },
+  { type: 'Security Feature Bypass', count: '40', share: '3%' },
+  { type: 'Tampering and Spoofing', count: '57', share: '4%' },
+];
+
+const products = [
+  { name: 'Windows', count: '~1,102', note: 'By far the largest group' },
+  { name: 'Office (Excel, Word, Outlook)', count: '134', note: 'The Outlook Reading Pane RCE cluster is a priority' },
+  { name: 'SharePoint Server', count: '36', note: 'Internet-facing deployments are critical' },
+  { name: 'SQL Server', count: '22', note: 'Put production clusters in a separate test ring' },
+  { name: 'Azure', count: '15', note: 'Match against your workload inventory' },
+  { name: 'Exchange Server', count: '7', note: 'Mail infrastructure is a high-value target' },
+  { name: 'Defender', count: '4', note: 'Endpoint protection layer' },
+];
+---
+<Base
+  title="Patch Tuesday: October 2026 — 1,414 entries and 3 zero-days | DERESYS Blog"
+  description="The October 2026 Patch Tuesday released a record 1,414 security entries and 3 zero-days. Same-day action for the actively exploited CVE-2026-96951 and a risk-based patch plan."
+  image="/blog/patch-tuesday-ekim-2026/cover.png"
+>
+  <PageHead
+    eyebrow="BLOG — THREAT INTELLIGENCE"
+    title="Patch Tuesday: October 2026 — 1,414 entries and 3 zero-days"
+    lead="Microsoft's largest monthly security update to date. The number is big, but this month there is really one question: has CVE-2026-96951 been patched?"
+  />
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <img
+        class="article__cover"
+        src="/blog/patch-tuesday-ekim-2026/cover.png"
+        alt="October 2026 Patch Tuesday: 1,414 entries and 3 zero-days"
+      />
+      <article class="stack stack-8 prose">
+        <p class="muted small">
+          Published: 13 October 2026 · Category: Patch Management, Threat Intelligence · Sources: Microsoft Security Update Guide, CISA KEV and independent researcher publications
+        </p>
+
+        <div class="tldr">
+          <span class="eyebrow eyebrow--accent">TL;DR</span>
+          <ul>
+            <li>1,414 security entries were released; the largest monthly Patch Tuesday in Microsoft's history.</li>
+            <li>The only flaw actively exploited and added to CISA KEV: CVE-2026-96951 (Windows Shell, MOTW bypass). Its patch should be deployed the same day.</li>
+            <li>There are two more publicly disclosed zero-days: CVE-2026-108398 (WDAC bypass) and CVE-2026-92707 (DoS). Active exploitation has not been confirmed for either.</li>
+            <li>There are about 69 critical and 1,337 important entries. The largest categories are Elevation of Privilege and Remote Code Execution.</li>
+            <li>Affected areas: Windows (~1,102), Office (134), SharePoint (36), Exchange (7).</li>
+          </ul>
+        </div>
+
+        <h2 class="h-sm">Why is this month different?</h2>
+        <p>
+          The October 2026 Patch Tuesday is the largest monthly security update Microsoft has ever
+          released. Microsoft's official Security Update Guide inventory holds 1,414 security
+          entries: 1,413 CVEs assigned directly by Microsoft and one republished third-party flaw
+          (Raw Image Extension, CVE-2026-21413). Vendor reports may show figures ranging from 1,407
+          to 1,416; the difference comes from scoping methodologies.
+        </p>
+        <p>
+          Having broken the record with 975 CVEs in September 2026, Microsoft left that figure
+          behind this month. In this period, referred to in the industry as the “vulnpocalypse”
+          era, AI-assisted vulnerability research is rapidly increasing the number of flaws
+          discovered. That is both a prioritisation challenge and a chance to test patching
+          maturity.
+        </p>
+
+        <h2 class="h-sm">Which categories do the flaws fall into?</h2>
+        <div class="cve-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Severity</th>
+                <th>Count</th>
+              </tr>
+            </thead>
+            <tbody>
+              {severity.map((s) => (
+                <tr>
+                  <td>{s.level}</td>
+                  <td>{s.count}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">
+          The distribution is based on Tenable's scope of 1,407 CVEs. Microsoft did not publish a
+          single severity table with the same methodology for the official inventory of 1,414.
+        </p>
+
+        <div class="cve-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Impact type</th>
+                <th>Count</th>
+                <th>Share</th>
+              </tr>
+            </thead>
+            <tbody>
+              {impact.map((i) => (
+                <tr>
+                  <td>{i.type}</td>
+                  <td>{i.count}</td>
+                  <td>{i.share}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Almost half of the flaws (48%) are Elevation of Privilege. These flaws do not compromise a
+          system on their own; but an attacker who has gained initial access uses them to reach
+          SYSTEM or administrator privileges, gain persistence or move laterally in the network.
+        </p>
+
+        <h2 class="h-sm">This month's zero-days</h2>
+        <p>
+          The three zero-days carry different risk profiles. One is being actively used in real
+          attacks; the other two were publicly disclosed before a patch was available, but there is
+          currently no evidence of a functional exploit.
+        </p>
+
+        <div class="cve-table">
+          <table>
+            <thead>
+              <tr>
+                <th>CVE</th>
+                <th>Affected component</th>
+                <th>CVSS</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              {zeroDays.map((c) => (
+                <tr>
+                  <td>
+                    <a href={`https://msrc.microsoft.com/update-guide/vulnerability/${c.id}`} target="_blank" rel="noopener noreferrer">
+                      {c.id}
+                    </a>
+                  </td>
+                  <td>{c.title}</td>
+                  <td>{c.cvss}</td>
+                  <td class="muted small">{c.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subheading">CVE-2026-96951 — Windows Shell (CISA KEV, actively exploited)</h3>
+        <p>
+          The most critical flaw this month. Microsoft and CISA confirmed that it has been used in
+          real attacks; the flaw was added to CISA's Known Exploited Vulnerabilities (KEV)
+          catalogue the same day, and 16 October 2026 was set as the patching deadline for US
+          federal agencies.
+        </p>
+        <p>
+          The attacker uses a specially crafted file that bypasses the Mark of the Web (MOTW)
+          protection Windows applies to files downloaded from the internet. MOTW is a critical layer
+          that triggers Office Protected View, SmartScreen warnings and browser download warnings.
+          When this layer is disabled:
+        </p>
+        <ul>
+          <li>Protection mechanisms do not kick in when the user opens a malicious attachment or link.</li>
+          <li>Exploitation can occur over the network, with low complexity and without additional privileges.</li>
+          <li>The effectiveness of phishing and social engineering attacks rises directly.</li>
+        </ul>
+        <p>
+          <strong>Action:</strong> Deploy the patch to all supported Windows clients and servers the
+          same day.
+        </p>
+
+        <h3 class="subheading">CVE-2026-108398 — .NET Framework (WDAC bypass, publicly disclosed)</h3>
+        <p>
+          Disclosed publicly before the patch; no active exploitation or working PoC code was
+          confirmed at release. Microsoft rated it “Exploitation Less Likely”. An authenticated,
+          low-privileged attacker can bypass the Windows Defender Application Control (WDAC) policy
+          by getting a specially crafted .NET assembly loaded in a protected process. Because WDAC
+          is a layer that blocks unauthorised software from running, bypassing it can be a powerful
+          step in broader attack chains.
+        </p>
+        <p>
+          <strong>Action:</strong> Prioritise .NET updates in environments using WDAC.
+        </p>
+
+        <h3 class="subheading">CVE-2026-92707 — MessagePack / SignalR (DoS, publicly disclosed)</h3>
+        <p>
+          A weakness in the deserialisation behaviour of the MessagePack library can lead to
+          excessive resource consumption or to the service stopping. .NET applications using
+          SignalR for real-time communication may be affected.
+        </p>
+        <p>
+          <strong>Action:</strong> Inventory your MessagePack dependencies, confirm updates with
+          application owners, and review request size and rate limit protections on exposed
+          endpoints.
+        </p>
+
+        <h2 class="h-sm">Which products and components stand out?</h2>
+        <p>
+          Most entries are concentrated in Windows; but infrastructure products such as Exchange and
+          SharePoint also need attention.
+        </p>
+        <div class="cve-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Product / component</th>
+                <th>CVE</th>
+                <th>Priority note</th>
+              </tr>
+            </thead>
+            <tbody>
+              {products.map((p) => (
+                <tr>
+                  <td>{p.name}</td>
+                  <td>{p.count}</td>
+                  <td class="muted small">{p.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subheading">Notable high-priority flaws</h3>
+        <ul>
+          <li>
+            <strong>Active Directory Domain Services — CVE-2026-70229 (RCE, CVSS 8.1):</strong>
+            Microsoft labelled it “Exploitation More Likely”. Because it carries a risk of remote
+            code execution in identity infrastructure, domain controllers should be patched quickly.
+          </li>
+          <li>
+            <strong>Exchange Server — CVE-2026-70571 (RCE) and CVE-2026-70279 (Spoofing):</strong>
+            Internet-accessible Exchange servers and hybrid configurations should be included in
+            priority checks.
+          </li>
+          <li>
+            <strong>Network services — DHCP, QUIC and MSMQ:</strong> for Windows DHCP Server
+            (CVE-2026-96934), Microsoft QUIC (CVE-2026-100219, reported CVSS 9.8) and Message
+            Queuing (CVE-2026-100202), put the relevant server roles on an accelerated test and
+            deployment plan.
+          </li>
+          <li>
+            <strong>Outlook / Office — Reading Pane cluster:</strong> it was reported that in some
+            Outlook RCE scenarios code can run simply by viewing a malicious email in the Reading
+            Pane. Move corporate Outlook clients into an accelerated patch ring; review additional
+            scanning, sandbox and macro policies at the email gateway.
+          </li>
+        </ul>
+
+        <h2 class="h-sm">Risk-based prioritisation</h2>
+        <p>
+          Patching 1,414 entries in CVSS order is not operationally sustainable. The ordering below
+          offers a risk-focused approach.
+        </p>
+
+        <h3 class="subheading">P0 — Same day / first 24 hours</h3>
+        <p>CVE-2026-96951 requires urgent action.</p>
+        <ul>
+          <li>Deploy the patch to all supported Windows clients and servers.</li>
+          <li>Give priority to endpoints that receive external files via email, Teams or the browser.</li>
+          <li>
+            Hunt for threats before and after patching: look for internet-downloaded archive/ISO/LNK/Office
+            files without the MOTW marker, executions that bypass SmartScreen or Protected View, and
+            unusual <code>Zone.Identifier</code> ADS behaviour.
+          </li>
+          <li>In EDR, query suspicious child processes spawned by Office and Outlook, LOLBin use and abnormal file execution chains.</li>
+          <li>Send users a targeted awareness message: do not open unexpected files, take MOTW warnings seriously.</li>
+        </ul>
+        <p>
+          Applying the patch does not remove a compromise that may already have occurred. Activate
+          your threat hunting and incident response procedures together with the KEV patch.
+        </p>
+
+        <h3 class="subheading">P1 — 48–72 hours</h3>
+        <p>Core infrastructure and internet-facing systems:</p>
+        <ul>
+          <li>Prioritise Exchange, SharePoint, AD DS, DHCP, QUIC/HTTP/3 and MSMQ roles by exposure.</li>
+          <li>Review external access points, WAF/reverse proxy rules and unnecessary services.</li>
+          <li>Deploy .NET updates for environments using WDAC (CVE-2026-108398).</li>
+          <li>Inventory SignalR/MessagePack dependencies and confirm package update status with application owners.</li>
+          <li>Move corporate Outlook clients into an accelerated patch ring; review additional scanning and macro policies at the email security gateway.</li>
+        </ul>
+
+        <h3 class="subheading">P2 — Planned maintenance window</h3>
+        <ul>
+          <li>
+            <strong>Risk cohort approach:</strong> this month Microsoft suggested grouping file
+            systems/storage/backup together with Office document and mail clients as common
+            assessment areas. Using this grouping is more practical than ranking 1,414 entries one
+            by one by CVSS.
+          </li>
+          <li>Match SQL Server, Azure workload, developer tool and Defender updates to your asset inventory and test them with a pilot group followed by broad deployment.</li>
+          <li>
+            <strong>Define success criteria:</strong> update compliance rate, number of devices
+            awaiting restart, bringing KEV-scope assets to zero, failed KB installations and smoke
+            test results for critical business applications.
+          </li>
+        </ul>
+
+        <h2 class="h-sm">End of support warning</h2>
+        <p>
+          For unsupported operating systems, decide on a strategy before patching. This month pay
+          particular attention to:
+        </p>
+        <ul>
+          <li><strong>Windows 11 24H2 Home/Pro:</strong> security update support has ended.</li>
+          <li><strong>Windows 10 Enterprise LTSB 2016:</strong> the support window has closed.</li>
+          <li><strong>Windows Server 2012/2012 R2:</strong> the final Extended Security Updates (ESU) period has also ended.</li>
+        </ul>
+        <p>
+          Waiting for patches is no longer an option for these systems. Make an upgrade plan, apply
+          network segmentation and application allowlisting, reduce access; isolate unsupported
+          systems on the network and record them in the corporate risk register.
+        </p>
+
+        <h2 class="h-sm">Conclusion: not “how many flaws?” but “which one tonight?”</h2>
+        <p>
+          The real message of the October 2026 Patch Tuesday is less about the number than about
+          prioritisation discipline. 1,414 entries is not a volume a single team can close in one
+          night. The right question is not “how many flaws are there” but “which one can be
+          exploited tonight, and am I ready for it”.
+        </p>
+        <p>
+          This month's answer is clear: CVE-2026-96951 is being actively exploited, is listed in
+          CISA KEV and bypasses MOTW protection with a single user interaction. That requires
+          same-day action. The remaining 1,400-plus entries should be handled systematically
+          according to your asset inventory, exposure and risk appetite. CVSS alone does not set
+          priority; the KEV entry, Microsoft's “Exploitation More Likely” assessment, internet
+          exposure and infrastructure impact should be weighed together.
+        </p>
+
+        <p class="muted small">
+          This article is based on the Microsoft October 2026 Security Update Guide, CISA KEV and
+          publications by independent security researchers. CVSS values and flaw counts may differ
+          slightly from vendor to vendor depending on source methodology.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <BlogAbonelik />
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">CONTACT</span>
+          <h2 class="h">Need help prioritising patches?</h2>
+        </div>
+        <div class="stack stack-8">
+          <p class="lead prose">
+            If you are not sure how much of your inventory is affected by these CVEs, a short
+            conversation is usually enough.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/en/contact/">Request a meeting</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  @import '../../../styles/pages/patch-tuesday.css';
+</style>

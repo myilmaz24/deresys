@@ -1,0 +1,36 @@
+---
+import ServicePage from '../../../layouts/ServicePage.astro';
+
+const service = {
+  "metaTitle": "Cyber Detection (Detection Engineering)",
+  "description": "Assessment, development, test validation and improvement of detection rules.",
+  "eyebrow": "ENGINEERING SERVICES",
+  "title": "Cyber detection",
+  "lead": "We consider an untested rule a rule that does not work. We write your detection rules against priority attack techniques, validate them with controlled tests and report the result with evidence.",
+  "componentsTitle": "Service components",
+  "components": [
+    {
+      "code": "1",
+      "title": "Assessment",
+      "body": "Mapping existing rules to MITRE ATT&CK, priority technique list, parsing checks on log sources and a first round of testing."
+    },
+    {
+      "code": "2",
+      "title": "Development",
+      "body": "Rule writing starting with priority scenarios, playbook mapping and acceptance tests."
+    },
+    {
+      "code": "3",
+      "title": "Validation",
+      "body": "Controlled tests in an approved test window; scoring of outcome, latency and alert quality."
+    },
+    {
+      "code": "4",
+      "title": "Optimization",
+      "body": "Monitoring of false positive rate, alert volume and analyst workload; threshold and exception tuning, retesting of changed rules."
+    }
+  ],
+  "note": "The service does not promise full visibility or zero breaches; coverage is reported only for techniques that can be tested."
+};
+---
+<ServicePage service={service} />

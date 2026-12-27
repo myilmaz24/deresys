@@ -25,6 +25,7 @@ export async function GET({ site }) {
     `## Operasyonel hizmet\n${link('Deresys AI SOC', '/cozumler/ai-soc')}: L1 triyajı Priam AVA ile otonom yürütülen; doğrulama, müdahale ve karar yetkisi Deresys ekibinde kalan SOC işletim modeli. Deresys ekibi mesai içinde (09:00-18:00) çalışır; mesai dışında gerekli durumlarda eskalasyon yapılır.`,
     `## Blog\n${posts.join('\n')}`,
     `## Kurumsal\n${link('Hakkında', '/hakkinda')}\n${link('İletişim', '/iletisim')}`,
+    `## English\n${link('Home', '/en')}\n${link('Solutions', '/en/solutions')}\n${link('24/7 Incident Response Line', '/en/hotline')}\n${link('Incident Response', '/en/solutions/incident-response')}\n${link('Deresys AI SOC', '/en/solutions/ai-soc')}\n${link('Blog', '/en/blog')}\n${link('Contact', '/en/contact')}`,
   ].join('\n\n');
 
   return new Response('\uFEFF' + body + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

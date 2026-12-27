@@ -9,26 +9,32 @@ import '@fontsource/jetbrains-mono/500.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { alternates, isEnglish } from '../i18n/index.mjs';
 
 const { title, description, image } = Astro.props;
+const en = isEnglish(Astro.url.pathname);
+const alt = await alternates(Astro.url.pathname);
 const ogImage = image ? new URL(image, Astro.site) : null;
 const canonical = Astro.url.pathname.startsWith('/404') ? null : new URL(Astro.url.pathname, Astro.site);
 ---
 <!DOCTYPE html>
-<html lang="tr">
+<html lang={en ? 'en' : 'tr'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {canonical && <link rel="canonical" href={canonical} />}
     {canonical && <meta property="og:url" content={canonical} />}
+    {alt && <link rel="alternate" hreflang="tr" href={new URL(alt.tr, Astro.site)} />}
+    {alt && <link rel="alternate" hreflang="en" href={new URL(alt.en, Astro.site)} />}
+    {alt && <link rel="alternate" hreflang="x-default" href={new URL(alt.tr, Astro.site)} />}
     {description && <meta name="description" content={description} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
-    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale" content={en ? 'en_US' : 'tr_TR'} />
     <meta property="og:type" content="website" />
     {ogImage && <meta property="og:image" content={ogImage} />}
     <slot name="head" />
@@ -36,7 +42,7 @@ const canonical = Astro.url.pathname.startsWith('/404') ? null : new URL(Astro.u
     {ogImage && <meta name="twitter:image" content={ogImage} />}
   </head>
   <body>
-    <a class="skip-link" href="#main">İçeriğe geç</a>
+    <a class="skip-link" href="#main">{en ? 'Skip to content' : 'İçeriğe geç'}</a>
     <Nav />
     <main id="main">
       <slot />

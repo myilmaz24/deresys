@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Draft from '../../components/Draft.astro';
+---
+<Base title="Products | DERESYS" description="Supply of third-party cyber security products.">
+  <PageHead eyebrow="PRODUCTS" title="Products" lead="We supply cyber security products from third-party vendors.">
+    <p class="muted prose head-follow">
+      This line of business runs separately from our consulting services.
+    </p>
+  </PageHead>
+
+  <section class="section">
+    <div class="wrap stack stack-12">
+      <div class="block">
+        <h2 class="h-sm">Product groups</h2>
+        <Draft label="TO BE COMPLETED" need="Which vendors and product categories. Vendors without a reseller agreement are not named." />
+      </div>
+
+      <div class="block">
+        <h2 class="h-sm">Supply request</h2>
+        <div class="stack stack-6">
+          <p class="muted prose">If you would like a quote for a specific product, please get in touch.</p>
+          <div class="btn-row"><a class="btn btn--secondary" href="/en/contact/">Contact</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  @import '../../styles/pages/urunler.css';
+</style>

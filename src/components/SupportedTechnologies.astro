@@ -1,4 +1,5 @@
 ---
+import { isEnglish } from '../i18n/index.mjs';
 import { technologies } from '../data/technologies.mjs';
 import ibm from '../assets/logos/ibm.svg?raw';
 import splunk from '../assets/logos/splunk.svg?raw';
@@ -6,7 +7,8 @@ import paloalto from '../assets/logos/paloalto.svg?raw';
 import crowdstrike from '../assets/logos/crowdstrike.svg?raw';
 
 const logos = { ibm, splunk, paloalto, crowdstrike };
-const { title = 'Destek verdiğimiz teknolojiler' } = Astro.props;
+const en = isEnglish(Astro.url.pathname);
+const { title = en ? 'Technologies we support' : 'Destek verdiğimiz teknolojiler' } = Astro.props;
 ---
 <section class="tech" aria-labelledby="tech-title">
   <div class="wrap">
@@ -22,7 +24,7 @@ const { title = 'Destek verdiğimiz teknolojiler' } = Astro.props;
         </li>
       ))}
     </ul>
-    <p class="tech__note">Marka adları ve logoları ilgili sahiplerine aittir.</p>
+    <p class="tech__note">{en ? 'Brand names and logos belong to their respective owners.' : 'Marka adları ve logoları ilgili sahiplerine aittir.'}</p>
   </div>
 </section>
 

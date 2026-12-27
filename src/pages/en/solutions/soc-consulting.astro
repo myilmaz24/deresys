@@ -1,0 +1,72 @@
+---
+import Base from '../../../layouts/Base.astro';
+import HeroBanner from '../../../components/HeroBanner.astro';
+import { banners } from '../../../data/services.en.mjs';
+import Cta from '../../../components/Cta.astro';
+
+const services = [
+  { id: 'build-e', code: 'BUILD/E', title: 'SOC/MSSP build consulting — for integrators', body: 'We help integrators, distributors and prospective MSSPs that sell security products such as SIEM, EDR or NDR build a sellable, repeatable service on top of them: from the service catalogue and tier definitions to the SLA set, from the shift and role model to playbooks, from detection engineering to customer onboarding.', fit: 'A fit when: you can install the product but cannot sell the service; you have no answer when your customer asks “who is going to watch this?”. Typical duration: 8–12 weeks; a standalone 3–5 day entry scope is also available just to assess your current service maturity.' },
+  { id: 'build-k', code: 'BUILD/K', title: 'SOC build consulting — for organisations', body: 'We do not reduce a SOC to a product purchase: we plan it end to end, from the sourcing decision (build / buy / hybrid) to log source prioritisation, from a MITRE ATT&CK based detection strategy to the operating model and architecture.', fit: 'A fit when: a new CISO has been appointed, or an audit finding or SIEM licence renewal has put the SOC decision on the table. Typical duration: 8–14 weeks; a standalone 1–2 week entry scope is also available for the sourcing decision only (build / buy / hybrid).' },
+  { id: 'assure', code: 'ASSURE', title: 'Independent SOC/MDR effectiveness audit', body: 'We independently test the detections produced by your SOC, MDR or managed security provider: which log sources are actually flowing, which attack techniques can be seen, would a controlled test have been noticed had it been a real attack, is the SLA in your contract actually met. Your provider is told the audit is taking place; test scenarios and timing are not shared.', fit: 'A fit when: your contract renewal is a few months away, you missed an incident, or you are not sure the report you receive really says anything. Typical duration: 3–5 weeks; a standalone 5–7 day entry scope is also available for controlled validation testing only.' },
+  { id: 'pulse', code: 'PULSE', title: 'Periodic cyber health check', body: 'For organisations without a SOC/MDR budget: the same control set — from endpoint health to identity and directory hygiene, from the external attack surface to backup resilience — is run again in every cycle, ending with a one-page scorecard and a prioritised action plan.', fit: 'A fit when: you have no budget for SOC/MDR, but a KVKK audit, a customer security questionnaire or a cyber insurance process requires you to answer “where do you stand?”. Taken as a subscription in quarterly or monthly cycles; the first cycle can also be tried as a one-off.' },
+];
+---
+<Base
+  image={banners.socDanismanligi.image}
+  title="SOC Consulting | DERESYS"
+  description="SOC/MSSP build consulting, independent SOC/MDR effectiveness audit and periodic cyber health check: four services to support your decisions on building, auditing and sustaining a SOC."
+>
+  <HeroBanner
+    image={banners.socDanismanligi.image}
+    imageAlt={banners.socDanismanligi.imageAlt}
+    eyebrow="SOC · CONSULTING SERVICES"
+    title="SOC consulting"
+    lead="Deresys does not sell SOC. It measures whether your SOC works, gets it built and makes sure real value comes out of the service you buy — with four separate services to suit your situation."
+  />
+
+  <section class="section">
+    <div class="wrap stack stack-12">
+      <div class="block" id="hizmetler">
+        <h2 class="h-sm block__title">Four services</h2>
+        <div class="stack stack-8 tiers">
+          {services.map((s) => (
+            <div class="tier" id={s.id}>
+              <span class="eyebrow eyebrow--accent">{s.code}</span>
+              <h3 class="subheading">{s.title}</h3>
+              <p class="muted">{s.body}</p>
+              <p class="dim small">{s.fit}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="block" id="pulse-nedir">
+        <h2 class="h-sm block__title">SOC-PULSE is not an MDR</h2>
+        <p class="muted">
+          We do not commit to continuous monitoring, alert response SLAs or an incident response
+          service — PULSE is a point-in-time check repeated each cycle. If a finding amounts to an
+          incident, it is handled under a separate incident response scope. This boundary is not
+          commercial; it is an ethical necessity so that the customer does not believe they are more
+          protected than they are.
+        </p>
+      </div>
+
+      <div class="block" id="kapsam-disi">
+        <h2 class="h-sm block__title">Out of scope</h2>
+        <p class="muted">
+          None of the four services covers day-to-day operation after deployment: we do not commit to
+          24/7 real-time monitoring or alert response, and we do not access your systems with write or
+          change privileges. A need for continuous monitoring is addressed under{' '}
+          <a href="/en/solutions/mss/">MSS</a>, a separate service.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+  <Cta />
+</Base>
+
+<style>
+  @import '../../../styles/pages/cozumler-soc-danismanligi.css';
+</style>

@@ -1,0 +1,156 @@
+---
+import Base from '../../../layouts/Base.astro';
+import HeroBanner from '../../../components/HeroBanner.astro';
+import { banners } from '../../../data/services.en.mjs';
+import Cta from '../../../components/Cta.astro';
+
+const checklist = [
+  'Someone is responsible for security, but security is not that person’s main job.',
+  'A customer or business partner sent you a security questionnaire and you were not sure what the right answer was.',
+  'You have decided on ISO 27001 certification but do not know where to start.',
+  'You received an audit finding and need a plan to close the findings.',
+  'You spend money on security but have no number showing whether the spending works.',
+  'A past consulting report is still sitting in a folder.',
+  'You have a security team, but no shared measure showing where you are heading.',
+];
+
+const steps = [
+  { code: '1', title: 'We measure', body: 'Using the Deresys Security Controls (DGK), we score 99 controls across 18 domains on evidence — on output you can show, not on statements. At the end of this four person-day exercise you have your maturity score, priority findings and a 12-month roadmap.' },
+  { code: '2', title: 'We build the roadmap', body: 'Findings are prioritised by criticality and business impact (P1/P2/P3) and spread across quarters. Each item has a written owner, dependency and acceptance criterion.' },
+  { code: '3', title: 'We execute', body: 'According to the package you choose, we move the roadmap forward together through regular contact, written reporting and periodic management presentations. Every closed item is verified with evidence and rescored — because the party that measures is the party that executes, findings do not get lost in between.' },
+  { code: '4', title: 'We measure again every year', body: 'Same control set, same scale. Progress is shown not by opinion but by the difference between two numbers.' },
+];
+
+const packages = [
+  { code: 'OP-1', name: 'Basic', temas: 'Once a quarter', rapor: 'Monthly summary', yonetim: 'Twice a year', yanit: '48 hours', alan: '4' },
+  { code: 'OP-2', name: 'Regular', temas: 'Once a month', rapor: 'Monthly report', yonetim: 'Quarterly', yanit: '24 hours', alan: '8' },
+  { code: 'OP-3', name: 'Active', temas: 'Every 2 weeks', rapor: 'Fortnightly note', yonetim: 'Quarterly + committee', yanit: '8 hours', alan: '16' },
+  { code: 'OP-4', name: 'Embedded', temas: 'Once a week', rapor: 'Weekly', yonetim: 'Monthly + committee', yanit: '4 hours', alan: '18 (all)' },
+];
+const pkgRows = [
+  { label: 'Contact', key: 'temas' },
+  { label: 'Reporting', key: 'rapor' },
+  { label: 'Management briefing', key: 'yonetim' },
+  { label: 'Response time', key: 'yanit' },
+  { label: 'Domains covered in 12 months', key: 'alan' },
+];
+
+const outputs = [
+  { name: 'Maturity scorecard', body: 'explains security to the board on a single page' },
+  { name: 'Control-level findings register', body: 'the technical team’s work list' },
+  { name: 'Prioritised roadmap', body: 'the basis for budget and schedule decisions' },
+  { name: 'Risk register', body: 'the first document asked for in an audit' },
+  { name: 'Framework compliance matrix', body: 'the score mapped to ISO, NIST CSF, CIS and KVKK; direct input for questionnaires and tender files' },
+  { name: 'Periodic management report', body: 'proof that the programme is moving forward' },
+];
+---
+<Base
+  image={banners.olgunluk.image}
+  title="Cyber Security Maturity Program | DERESYS"
+  description="A cyber security maturity program that measures 99 controls in 18 domains with the Deresys Security Controls (DGK), turns the result into a prioritised roadmap and measures again every year."
+>
+  <HeroBanner
+    image={banners.olgunluk.image}
+    imageAlt={banners.olgunluk.imageAlt}
+    eyebrow="OP · MATURITY PROGRAM"
+    title="Cyber security maturity program"
+    lead="The Deresys Cyber Security Maturity Program measures your organisation’s security maturity against 99 controls, turns the gaps into a 12-month roadmap, delivers that roadmap with you and measures again a year later with the same control set."
+  />
+
+  <section class="section">
+    <div class="wrap stack stack-12">
+      <div class="block" id="bu-size-mi">
+        <h2 class="h-sm block__title">Is this page for you?</h2>
+        <div class="stack stack-4">
+          <p class="muted">If any of the following describes you, this programme is for you:</p>
+          <ul class="prose muted checklist">
+            {checklist.map((c) => <li>{c}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <div class="block" id="cerceve">
+        <h2 class="h-sm block__title">The framework</h2>
+        <div class="stack stack-4">
+          <p class="muted">
+            What we sell is not consulting hours but the difference between two measurements. The
+            measurement is based on the Deresys Security Controls (DGK): a framework covering 99
+            controls in 18 control domains, scored on an evidence-based six-level maturity scale.
+            Statements earn no points; every control needs evidence that can be shown.
+          </p>
+          <p class="muted">
+            Your score is delivered mapped to ISO/IEC 27001:2022, NIST CSF 2.0, CIS Controls v8.1,
+            KVKK and Turkey’s Cyber Security Law No. 7545 — so a single measurement serves the
+            auditor, the insurer, the customer questionnaire and the regulator.
+          </p>
+        </div>
+      </div>
+
+      <div class="block" id="surec">
+        <h2 class="h-sm block__title">How it works</h2>
+        <div class="stack stack-8 steps">
+          {steps.map((s) => (
+            <div class="step">
+              <span class="eyebrow eyebrow--accent">{s.code}</span>
+              <h3 class="subheading">{s.title}</h3>
+              <p class="muted">{s.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="block" id="paketler">
+        <h2 class="h-sm block__title">Packages</h2>
+        <div class="stack stack-4">
+          <p class="muted">
+            All four packages run the same control set and produce the same report types. What differs
+            is contact frequency, reporting period and the number of control domains that can actually
+            be worked on in a quarter — we do not make it cheaper by narrowing the scope.
+          </p>
+          <div class="pkg-table-wrap">
+            <table class="pkg-table">
+              <thead>
+                <tr>
+                  <th scope="col"></th>
+                  {packages.map((p) => (
+                    <th scope="col">
+                      <span class="pkg-code">{p.code}</span>
+                      <span class="dim small">{p.name}</span>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {pkgRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.label}</th>
+                    {packages.map((p) => <td>{p[row.key]}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="dim small">Prices are not listed on this page; we work out together which package suits you.</p>
+        </div>
+      </div>
+
+      <div class="block" id="ciktilar">
+        <h2 class="h-sm block__title">Deliverables</h2>
+        <div class="stack stack-4">
+          <ul class="prose muted">
+            {outputs.map((o) => <li><strong>{o.name}</strong> — {o.body}</li>)}
+          </ul>
+          <p class="dim small">All deliverables belong to your organisation.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="rule" />
+  <Cta />
+</Base>
+
+<style>
+  @import '../../../styles/pages/cozumler-olgunluk-programi.css';
+</style>

@@ -1,0 +1,122 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import BlogAbonelik from '../../../components/BlogAbonelik.astro';
+import { getCollection } from 'astro:content';
+
+const collectionPosts = (await getCollection('blogEn', ({ data }) => !data.draft)).map((post) => ({
+  href: `/en/blog/${post.slug}/`,
+  title: post.data.title,
+  description: post.data.description,
+  pubDate: post.data.pubDate,
+  tags: post.data.tags,
+  image: post.data.image,
+  imageAlt: post.data.imageAlt,
+}));
+
+// Yazılar bazen içerik koleksiyonundaki markdown yerine, tablo/CTA gibi özel bir
+// yerleşim gerektirdiği için doğrudan src/pages/blog/ altında .astro sayfası olarak
+// yazılıyor (örn. aylık Patch Tuesday özetleri). Listede görünmeleri için burada
+// elle ekleniyor.
+const customPosts = [
+  {
+    href: '/en/blog/patch-tuesday-december-2026/',
+    title: 'Patch Tuesday: December 2026 — 1,329 CVEs and 4 zero-days',
+    description: "The December 2026 Patch Tuesday shipped 1,329 CVEs and 4 zero-days. A priority plan for active exploitation in Exchange and Azure API Management, NemesIIS (.NET Framework) and OpenSSH.",
+    pubDate: new Date('2026-12-08'),
+    tags: ['Threat Intelligence'],
+    image: '/blog/patch-tuesday-aralik-2026/cover.png',
+    imageAlt: 'December 2026 Patch Tuesday: 1,329 CVEs and 4 zero-days',
+  },
+  {
+    href: '/en/blog/patch-tuesday-october-2026/',
+    title: 'Patch Tuesday: October 2026 — 1,414 records and 3 zero-days',
+    description: "The October 2026 Patch Tuesday shipped a record 1,414 security records and 3 zero-days. Same-day action for the actively exploited CVE-2026-96951, and a risk-based patch plan.",
+    pubDate: new Date('2026-10-13'),
+    tags: ['Threat Intelligence'],
+    image: '/blog/patch-tuesday-ekim-2026/cover.png',
+    imageAlt: 'October 2026 Patch Tuesday: 1,414 records and 3 zero-days',
+  },
+  {
+    href: '/en/blog/patch-tuesday-september-2026/',
+    title: 'Patch Tuesday: September 2026 — priority vulnerabilities',
+    description: "The September 2026 Patch Tuesday shipped 975 CVEs and 2 actively exploited Windows elevation of privilege zero-days. Priority order and deployment checklist.",
+    pubDate: new Date('2026-09-17'),
+    tags: ['Threat Intelligence'],
+    image: '/blog/patch-tuesday-eylul-2026/cover.png',
+    imageAlt: 'September 2026 Patch Tuesday priority vulnerabilities',
+  },
+  {
+    href: '/en/blog/patch-tuesday-august-2026/',
+    title: 'Patch Tuesday: August 2026 — priority vulnerabilities',
+    description: "The August 2026 Patch Tuesday shipped 398 CVEs and 3 zero-days. We picked out the three to prioritise.",
+    pubDate: new Date('2026-08-23'),
+    tags: ['Threat Intelligence'],
+    image: '/blog/patch-tuesday-agustos-2026/cover.png',
+    imageAlt: 'August 2026 Patch Tuesday priority vulnerabilities',
+  },
+];
+
+const posts = [...collectionPosts, ...customPosts]
+  .sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
+
+// İlk açılışta 4 sütun x 2 satır = 8 yazı (en yeni 8); "Daha fazla göster" her seferinde 8 yazı daha açar.
+const PAGE_SIZE = 8;
+
+const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base
+  title="Blog — Technical Cyber Security Content | DERESYS"
+  description="Technical articles on detection rules, SIEM content management, incident response and compliance frameworks."
+>
+  <PageHead
+    eyebrow="BLOG"
+    title="Blog"
+    compact
+    lead="Deresys cyber security analysis and articles"
+  />
+
+  <section class="section section--grid">
+    <div class="wrap wrap--wide">
+      <div class="grid" id="blog-grid" data-page-size={PAGE_SIZE}>
+        {posts.map((post, i) => (
+          <a class="tile card--ray" href={post.href} hidden={i >= PAGE_SIZE} data-extra={i >= PAGE_SIZE ? '' : undefined}>
+            {post.image && (
+              <img class="post-thumb" src={post.image} alt={post.imageAlt || post.title} loading={i < 2 ? 'eager' : 'lazy'} />
+            )}
+            <div class="tile__main">
+              <span class="eyebrow eyebrow--accent">
+                <time datetime={post.pubDate.toISOString()}>{dateFmt.format(post.pubDate)}</time>
+                {post.tags?.length > 0 && <> · {post.tags.join(', ')}</>}
+              </span>
+              <h2 class="tile__title">{post.title}</h2>
+              <p class="muted tile__desc">{post.description}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      {posts.length > PAGE_SIZE && (
+        <div class="more">
+          <button id="blog-more" class="btn btn--secondary" type="button">Show more</button>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <BlogAbonelik />
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../../../scripts/blog';
+</script>
+
+<style>
+  @import '../../../styles/pages/blog.css';
+</style>

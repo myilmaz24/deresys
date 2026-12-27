@@ -1,0 +1,10 @@
+  .block { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-16); align-items: start; }
+  .block__title { padding-top: 2px; }
+  .day__head { display: flex; flex-direction: column; gap: var(--space-3); }
+  .day__items { border-top: 1px solid var(--border-subtle); padding-top: var(--space-6); }
+  .case { display: flex; flex-direction: column; gap: var(--space-2); }
+  .case__head { display: flex; justify-content: space-between; gap: var(--space-4); align-items: baseline; }
+  .case__name { font-weight: var(--weight-medium); color: var(--text-primary); }
+  .case__dur { white-space: nowrap; }
+  ul.prose { padding-left: 1.1em; display: grid; gap: var(--space-2); }
+  @media (max-width: 900px) { .block { grid-template-columns: 1fr; gap: var(--space-6); } }
